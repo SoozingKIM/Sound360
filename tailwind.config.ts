@@ -8,6 +8,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        polysansBulky: ['var(--font-polysans-bulky)'],
+        polysansMedian: ['var(--font-polysans-median)'],
+        polysansNeutral: ['var(--font-polysans-neutral)'],
+        polysansSlim: ['var(--font-polysans-slim)'],
+      },
       colors: {
         background: 'var(--backgrounds)',
         foreground: 'var(--foreground)',
