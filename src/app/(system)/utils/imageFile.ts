@@ -1,4 +1,4 @@
-'use server'
+'use server';
 
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -14,19 +14,21 @@ export async function imgUpload(formData: FormData): Promise<void> {
     throw new Error('No File Uploaded');
   }
   const data = await file.arrayBuffer();
-  await fs.writeFile(`${process.cwd()}/src/app/tmp/${file.name}`, Buffer.from(data));
+  await fs.writeFile(
+    `${process.cwd()}/src/app/tmp/${file.name}`,
+    Buffer.from(data)
+  );
 }
 
 export async function imgGet(): Promise<ImageFile[]> {
   'use server';
   const tmpDir = path.join(process.cwd(), 'src/app/tmp');
   const files = await fs.readdir(tmpDir);
-  return files.map(file => ({
+  return files.map((file) => ({
     name: file,
-    path: `/api/images?file=${file}`
+    path: `/api/images?file=${file}`,
   }));
 }
-
 
 export async function imgDelete(fileName: string) {
   try {

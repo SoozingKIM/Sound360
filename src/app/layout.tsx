@@ -63,10 +63,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang='en'
       className={`w-screen h-screen ${polysansBulky.className}  ${polysansBulky.variable} ${polysansNeutral.className} ${polysansNeutral.variable} ${polysansMedian.variable} ${polysansMedian.className}  ${polysansSlim.className}  ${polysansSlim.variable}`}
     >
-      <body className="m-0 p-0 ">{children}</body>
+      <body className='m-0 p-0 '>{children}</body>
     </html>
   );
 }

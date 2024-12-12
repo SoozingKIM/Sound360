@@ -19,9 +19,9 @@ export default function DeleteButton({ fileName }: DeleteButtonProps) {
   };
 
   return (
-    <button 
+    <button
       onClick={handleDelete}
-      className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full"
+      className='absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full'
     >
       Delete
     </button>

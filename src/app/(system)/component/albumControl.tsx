@@ -1,4 +1,4 @@
-import { imgUpload,imgGet } from '../utils/imageFile';
+import { imgUpload, imgGet } from '../utils/imageFile';
 import DeleteButton from './DeleteButton';
 import Image from 'next/image';
 
@@ -7,27 +7,23 @@ export default async function AlbumControl() {
   const images = await imgGet();
 
   return (
-    <div className="w-screen h-screen flex flex-col justify-center items-center gap-4">
+    <div className='w-screen h-screen flex flex-col justify-center items-center gap-4'>
       <form action={imgUpload}>
-        <input
-          type="file"
-          name="file"
-          accept={'.png,.jpg,.jpeg,.webp'}
-        />
-        <button className="bg-slate-500 py-2 w-40 rounded-lg cursor-pointer">
+        <input type='file' name='file' accept={'.png,.jpg,.jpeg,.webp'} />
+        <button className='bg-slate-500 py-2 w-40 rounded-lg cursor-pointer'>
           Upload Images
         </button>
       </form>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className='grid grid-cols-3 gap-4'>
         {images.map((image) => (
-          <div key={image.name} className="relative">
+          <div key={image.name} className='relative'>
             <Image
-              src={image.path} 
+              src={image.path}
               alt={image.name}
               width={256}
               height={256}
-              className="object-cover"
+              className='object-cover'
               unoptimized
               priority
             />

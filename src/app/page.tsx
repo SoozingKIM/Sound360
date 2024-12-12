@@ -57,16 +57,16 @@ export default function Home() {
       {/* <NavBar //>/ */}
       <video
         autoPlay
-        width="100%"
-        height="100%"
-        preload="auto"
+        width='100%'
+        height='100%'
+        preload='auto'
         muted
         loop
-        className="absolute top-0 left-0 object-cover z-[-1]"
+        className='absolute top-0 left-0 object-cover z-[-1]'
       >
-        <source src="/video/video.mp4" type="video/mp4" />
+        <source src='/video/video.mp4' type='video/mp4' />
       </video>
-      <div className="flex flex-col w-full h-screen justify-center items-center bg-black bg-opacity-40">
+      <div className='flex flex-col w-full h-screen justify-center items-center bg-black bg-opacity-40'>
         {/* <Image
           src="/logo/Audiosphere_signature-white.png"
           width={174}
@@ -74,39 +74,39 @@ export default function Home() {
           alt="main-logo"
         ></Image> */}
 
-        <h1 className="font-polysansBulky text-[5rem] normal  _italic text-white m-0">
+        <h1 className='font-polysansBulky text-[5rem] normal  _italic text-white m-0'>
           SOUND360
         </h1>
-        <div className="flex gap-52 m-20">
+        <div className='flex gap-52 m-20'>
           <Link
-            className="flex justify-center items-center w-32 h-10 rounded-md no-underline text-yellow-300 bg-white/40 backdrop-blur-sm "
-            href="https://www.sound360studio.com/"
+            className='flex justify-center items-center w-32 h-10 rounded-md no-underline text-yellow-300 bg-white/40 backdrop-blur-sm '
+            href='https://www.sound360studio.com/'
             // as="/studio"
           >
             Sutdio
           </Link>
           <Link
-            className="flex justify-center items-center w-32 h-10 rounded-md no-underline text-yellow-300 bg-white/40 backdrop-blur-sm "
-            href="/delivery"
+            className='flex justify-center items-center w-32 h-10 rounded-md no-underline text-yellow-300 bg-white/40 backdrop-blur-sm '
+            href='/delivery'
           >
             유통
           </Link>
         </div>
       </div>
 
-      <div className="flex justify-center items-center h-48 w-full bg-yellow-100">
+      <div className='flex justify-center items-center h-48 w-full bg-yellow-100'>
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
       </div>
-      <div className="flex justify-center items-center h-48 w-full bg-yellow-200">
+      <div className='flex justify-center items-center h-48 w-full bg-yellow-200'>
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
       </div>
-      <div className="flex justify-center items-center h-48 w-full bg-yellow-300">
+      <div className='flex justify-center items-center h-48 w-full bg-yellow-300'>
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
         우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
@@ -115,18 +115,18 @@ export default function Home() {
 
       <div ref={container}>
         <div
-          className="a w-96 h-96 bg-slate-500 flex justify-center items-center mb-24 "
+          className='a w-96 h-96 bg-slate-500 flex justify-center items-center mb-24 '
           ref={container}
         >
           a
         </div>
         <div
-          className="b w-96 h-96 bg-slate-200 flex justify-center items-center mb-24"
+          className='b w-96 h-96 bg-slate-200 flex justify-center items-center mb-24'
           ref={container}
         >
           b
         </div>
-        <div className="c w-96 h-96 bg-slate-800 flex justify-center items-center mb-24">
+        <div className='c w-96 h-96 bg-slate-800 flex justify-center items-center mb-24'>
           c
         </div>
       </div>
