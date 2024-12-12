@@ -1,14 +1,25 @@
+import { imgGet } from '@/app/(system)/utils/imageFile';
 import Image from 'next/image';
 
-export default function ImageTemplate() {
+export default async function ImageTemplate() {
+  const images = await imgGet();
   return (
     <>
-      <Image
-        src="https://drive.google.com/uc?export=view&id=AKGpihZ5RNk5FJgVpUzXmNW_F3tenQdsmOK9fJoTkFU-p6jn88j4vYlG0lXBdnBwjiAiaABkFM3V1JhNPth_GCKiY0q-xslXRymK7_Q"
-        alt="Picture of the author"
-        width={500}
-        height={500}
-      />
+      <div className="grid grid-cols-3 gap-4">
+        {images.map((image) => (
+          <div key={image.name} className="relative">
+            <Image
+              src={image.path} 
+              alt={image.name}
+              width={256}
+              height={256}
+              className="object-cover"
+              unoptimized
+              priority
+            />
+          </div>
+        ))}
+      </div>
     </>
   );
 }
