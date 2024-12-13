@@ -14,13 +14,14 @@ const config = {
   database,
 };
 
-export const query = async (sql: string, params: unknown[]) => {
+export const query = async (sql: string, params: string[]) => {
   const conn = await mysql.createConnection(config); // 커넥션 맺기
   try {
-      // const [results, fields] = await conn.execute(sql, params);
-      const [results] = await conn.execute(sql, params);
-      return results;
+    const [results] = await conn.execute(sql, params);
+    return results;
   } catch (error) {
+    console.error('Database query error:', error);
+    throw error;
   } finally {
     conn.destroy();
   }
