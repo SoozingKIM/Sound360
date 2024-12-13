@@ -6,8 +6,12 @@ export async function GET() {
   try {
     const result = await query('SELECT * FROM sound360.album', []);
     return NextResponse.json(result);
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to fetch data' }, { status: 500 });
+  } catch (error: unknown) {
+    console.error('Error fetching data:', error);
+    return NextResponse.json(
+      { error: 'Failed to fetch data' },
+      { status: 500 }
+    );
   }
 }
 
@@ -24,8 +28,12 @@ export async function POST(request: Request) {
     const result = await query(sql, params);
 
     return NextResponse.json(result);
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to insert data' }, { status: 500 });
+  } catch (error: unknown) {
+    console.error('Error creating data:', error);
+    return NextResponse.json(
+      { error: 'Failed to create data' },
+      { status: 500 }
+    );
   }
 }
 
@@ -43,8 +51,12 @@ export async function PUT(request: Request) {
     const result = await query(sql, params);
 
     return NextResponse.json(result);
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to update data' }, { status: 500 });
+  } catch (error: unknown) {
+    console.error('Error updating data:', error);
+    return NextResponse.json(
+      { error: 'Failed to update data' },
+      { status: 500 }
+    );
   }
 }
 
@@ -58,7 +70,11 @@ export async function DELETE(request: Request) {
     const result = await query(sql, params);
 
     return NextResponse.json(result);
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to delete data' }, { status: 500 });
+  } catch (error: unknown) {
+    console.error('Error deleting data:', error);
+    return NextResponse.json(
+      { error: 'Failed to delete data' },
+      { status: 500 }
+    );
   }
 }

@@ -1,57 +1,73 @@
 import { query } from '@/lib/db';
 import { NextResponse } from 'next/server';
 
-export async function GET(_, { params:{id} }: { params: { id: string } }) {
+// 에러 타입 정의
+interface DatabaseError {
+  message: string;
+  code?: string;
+  errno?: number;
+  sqlState?: string;
+  sqlMessage?: string;
+}
+
+interface AlbumData {
+  id: number;
+  title: string;
+  description?: string;
+  created_at?: string;
+  updated_at?: string;
+  [key: string]: unknown;
+}
+
+export async function GET(
+  request: Request,
+  { params }: { params: { id: string } }
+): Promise<NextResponse<AlbumData | { error: string }>> {
   try {
-    console.log('Requested ID:', id);
+    console.log('Requested ID:', params.id);
 
-    // 데이터베이스 연결 테스트
-    // const testResult = await query('SHOW TABLES', []);
-    // console.log('Database connection test:', testResult);
-
-    // SQL 쿼리에 매개변수를 배열로 전달
-    const sql=`SELECT * FROM album WHERE album_upc = ?`;
-    const result = await query(sql, [id]);
+    const sql = `SELECT * FROM album WHERE album_upc = ?`;
+    const result = await query(sql, [params.id]);
     console.log('Query result:', result);
-    console.log('Real result:', NextResponse.json(result));
 
     if (!result) {
       return NextResponse.json({ error: 'No data found' }, { status: 404 });
     }
 
     return NextResponse.json(result);
-  } catch (error: any) {
-    // 더 자세한 에러 정보 로깅
-    console.error('Database Error:', {
-      message: error.message,
-      code: error.code,
-      errno: error.errno,
-      sqlState: error.sqlState,
-      sqlMessage: error.sqlMessage,
-    });
-
+  } catch (error: unknown) {
+    console.error('Error fetching album:', error);
     return NextResponse.json(
-      {
-        error: 'Database error',
-        details: error.message,
-        code: error.code,
-      },
+      { error: 'Failed to fetch album' },
       { status: 500 }
     );
   }
 }
 
-
-export async function DELETE(request: Request,{ params }: { params: { id: string } }) {
+export async function DELETE(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
   try {
-    const { id } =params;
+    const { id } = params;
 
     const sql = `DELETE FROM sound360.album WHERE album_upc = ?`;
-    // const params = [album_upc];
     const result = await query(sql, [id]);
 
     return NextResponse.json(result);
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to delete data' }, { status: 500 });
+  } catch (error: unknown) {
+    const dbError = error as DatabaseError;
+    console.error('Database Error:', {
+      message: dbError.message,
+      code: dbError.code,
+      errno: dbError.errno,
+      sqlState: dbError.sqlState,
+      sqlMessage: dbError.sqlMessage,
+    });
+
+    return NextResponse.json(
+      { error: 'Failed to delete data', details: dbError.message },
+      { status: 500 }
+    );
   }
 }

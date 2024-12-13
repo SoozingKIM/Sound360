@@ -35,7 +35,8 @@ export async function imgDelete(fileName: string) {
     const filePath = path.join(process.cwd(), 'src/app/tmp', fileName);
     await fs.unlink(filePath);
     return { success: true };
-  } catch (error) {
-    return { error: 'Failed to delete file' };
+  } catch (error: unknown) {
+    console.error('Error processing image file:', error);
+    throw new Error(`Failed to process image file: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
 }

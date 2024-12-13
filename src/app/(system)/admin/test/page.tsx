@@ -2,8 +2,17 @@
 
 import { useState } from 'react';
 
+interface Sound360Data {
+  id: number;
+  title?: string;
+  description?: string;
+  created_at?: string;
+  updated_at?: string;
+  [key: string]: unknown;
+}
+
 export default function TestPage() {
-  const [data, setData] = useState<any[]>([]);
+  const [data, setData] = useState<Sound360Data[]>([]);
 
   const fetchData = async () => {
     try {

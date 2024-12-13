@@ -1,7 +1,18 @@
 import { query } from '@/lib/db';
 import { NextResponse } from 'next/server';
 
-export async function GET() {
+interface GalleryData {
+  id: number;
+  album_id: number;
+  image_url: string;
+  created_at?: string;
+  updated_at?: string;
+  [key: string]: unknown;
+}
+
+export async function GET(
+  request: Request
+): Promise<NextResponse<GalleryData[] | { error: string }>> {
   try {
     // 간단한 쿼리로 테스트
     // const testResult = await query('SHOW TABLES', []);
@@ -17,22 +28,10 @@ export async function GET() {
     }
 
     return NextResponse.json(result);
-  } catch (error:any) {
-    // 더 자세한 에러 정보 로깅
-    console.error('Database Error:', {
-      message: error.message,
-      code: error.code,
-      errno: error.errno,
-      sqlState: error.sqlState,
-      sqlMessage: error.sqlMessage,
-    });
-
+  } catch (error: unknown) {
+    console.error('Error:', error);
     return NextResponse.json(
-      {
-        error: 'Database error',
-        details: error.message,
-        code: error.code,
-      },
+      { error: 'Failed to fetch gallery data' },
       { status: 500 }
     );
   }
