@@ -1,17 +1,8 @@
 import { query } from '@/lib/db';
 import { NextResponse } from 'next/server';
 
-interface GalleryData {
-  id: number;
-  album_id: number;
-  image_url: string;
-  created_at?: string;
-  updated_at?: string;
-  [key: string]: unknown;
-}
 
-export async function GET(
-) {
+export async function GET() {
   try {
     // 간단한 쿼리로 테스트
     // const testResult = await query('SHOW TABLES', []);

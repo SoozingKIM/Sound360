@@ -1,15 +1,6 @@
 import { query } from '@/lib/db';
 import { NextResponse } from 'next/server';
 
-interface AlbumData {
-  id: number;
-  title: string;
-  description?: string;
-  created_at?: string;
-  updated_at?: string;
-  [key: string]: unknown;
-}
-
 export async function GET(){
   try {
     // 간단한 쿼리로 테스트
