@@ -10,19 +10,10 @@ interface DatabaseError {
   sqlMessage?: string;
 }
 
-interface AlbumData {
-  id: number;
-  title: string;
-  description?: string;
-  created_at?: string;
-  updated_at?: string;
-  [key: string]: unknown;
-}
-
 export async function GET(
-  request: Request,
+  _,
   { params }: { params: { id: string } }
-): Promise<NextResponse<AlbumData | { error: string }>> {
+){
   try {
     console.log('Requested ID:', params.id);
 

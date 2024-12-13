@@ -9,8 +9,8 @@ interface DeleteButtonProps {
 export default function DeleteButton({ fileName }: DeleteButtonProps) {
   const handleDelete = async () => {
     const result = await imgDelete(fileName);
-    if (result.error) {
-      console.error(result.error);
+    if (!result) {
+      console.error(result);
     } else {
       console.log('File deleted successfully');
       // 필요한 경우 여기서 페이지 새로고침이나 상태 업데이트를 수행

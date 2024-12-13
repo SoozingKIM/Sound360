@@ -28,7 +28,7 @@ export async function GET(){
 
 export async function POST(
   request: Request
-): Promise<NextResponse<{ success: boolean } | { error: string }>> {
+){
   try {
     const { album_upc, album_title, artist_name, image_path, album_description, release_date, display_order, is_public } = await request.json();
 
