@@ -10,9 +10,7 @@ interface AlbumData {
   [key: string]: unknown;
 }
 
-export async function GET(
-  request: Request
-): Promise<NextResponse<AlbumData[] | { error: string }>> {
+export async function GET(){
   try {
     // 간단한 쿼리로 테스트
     // const testResult = await query('SHOW TABLES', []);

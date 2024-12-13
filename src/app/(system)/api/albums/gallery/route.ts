@@ -11,8 +11,7 @@ interface GalleryData {
 }
 
 export async function GET(
-  request: Request
-): Promise<NextResponse<GalleryData[] | { error: string }>> {
+) {
   try {
     // 간단한 쿼리로 테스트
     // const testResult = await query('SHOW TABLES', []);
