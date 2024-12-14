@@ -9,13 +9,13 @@ interface DatabaseError {
   sqlMessage?: string;
 }
 
-export async function GET(_,{params:{id}}: {params:{id:string}}) {
+export async function GET(_, { params: { id } }: { params: { id: string } }) {
   try {
     // 간단한 쿼리로 테스트
     // const testResult = await query('SHOW TABLES', []);
     // console.log('Database connection test:', testResult);
     const columns = `album_upc, album_title, artist_name, image_path, release_date, album_description`;
-    const sql=`SELECT ${columns} FROM album WHERE album_upc = ?`;
+    const sql = `SELECT ${columns} FROM album WHERE album_upc = ?`;
     const result = await query(sql, [id]);
     console.log('Query result:', result);
     console.log('Real result:', NextResponse.json(result));

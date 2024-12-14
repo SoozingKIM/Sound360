@@ -37,6 +37,8 @@ export async function imgDelete(fileName: string) {
     return { success: true };
   } catch (error: unknown) {
     console.error('Error processing image file:', error);
-    throw new Error(`Failed to process image file: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    throw new Error(
+      `Failed to process image file: ${error instanceof Error ? error.message : 'Unknown error'}`
+    );
   }
 }

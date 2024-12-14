@@ -1,13 +1,13 @@
 import { query } from '@/lib/db';
 import { NextResponse } from 'next/server';
 
-export async function GET(){
+export async function GET() {
   try {
     // 간단한 쿼리로 테스트
     // const testResult = await query('SHOW TABLES', []);
     // console.log('Database connection test:', testResult);
 
-    const sql=`SELECT * FROM album`;
+    const sql = `SELECT * FROM album`;
     const result = await query(sql, []);
     console.log('Query result:', result);
     console.log('Real result:', NextResponse.json(result));
@@ -26,17 +26,33 @@ export async function GET(){
   }
 }
 
-export async function POST(
-  request: Request
-){
+export async function POST(request: Request) {
   try {
-    const { album_upc, album_title, artist_name, image_path, album_description, release_date, display_order, is_public } = await request.json();
+    const {
+      album_upc,
+      album_title,
+      artist_name,
+      image_path,
+      album_description,
+      release_date,
+      display_order,
+      is_public,
+    } = await request.json();
 
     const sql = `
       INSERT INTO sound360.album (album_upc, album_title, artist_name, image_path, album_description, release_date, display_order, is_public)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `;
-    const params = [album_upc, album_title, artist_name, image_path, album_description, release_date, display_order, is_public];
+    const params = [
+      album_upc,
+      album_title,
+      artist_name,
+      image_path,
+      album_description,
+      release_date,
+      display_order,
+      is_public,
+    ];
     const result = await query(sql, params);
 
     return NextResponse.json(result);
@@ -48,4 +64,3 @@ export async function POST(
     );
   }
 }
-

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 export default function NavBar() {
-  const menu = ['Promotion', 'Album', 'Contact'];
+  const menu = ['Promotion', 'Albums', 'Contact'];
   return (
     <>
       <div className='sticky top-0 z-50'>
@@ -20,7 +20,7 @@ export default function NavBar() {
               <Link
                 key={i}
                 className=' text-white mx-1 px-2 py-6'
-                href={`../delivery/${m.toLowerCase()}`}
+                href={`/delivery/${m.toLowerCase()}`}
               >
                 {m}
               </Link>

@@ -10,10 +10,7 @@ interface DatabaseError {
   sqlMessage?: string;
 }
 
-export async function GET(
-  _,
-  { params }: { params: { id: string } }
-){
+export async function GET(_, { params }: { params: { id: string } }) {
   try {
     console.log('Requested ID:', params.id);
 
