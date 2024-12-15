@@ -10,4 +10,8 @@ export async function getAlbums() {
   }
 }
 
-// export async function getAlbumDetail(params: type) {}
+export async function getAlbumDetail(id: string | number) {
+  const res = await fetch(`${URL}/photos/${id}`);
+  const data = await res.json();
+  return data;
+}
