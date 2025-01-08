@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import { Providers } from './providers';
 
 const polysansBulky = localFont({
   src: [
@@ -68,7 +69,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
       lang='en'
       className={`w-screen h-screen ${polysansBulky.className} ${polysansBulky.variable} ${polysansNeutral.className} ${polysansNeutral.variable} ${polysansMedian.variable} ${polysansMedian.className} ${polysansSlim.className} ${polysansSlim.variable}`}
     >
-      <body className='m-0 p-0'>{children}</body>
+      <body className='m-0 p-0'>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
