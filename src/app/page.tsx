@@ -1,10 +1,12 @@
 'use client';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 import { useEffect, useRef } from 'react';
 // import { ReactLenis } from 'lenis/react';
 import Lenis from 'lenis';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 // import Image from 'next/image';
 // import NavBar from '@/components/navbar';
 import Link from 'next/link';

@@ -3,10 +3,10 @@ export default function Button({ id, name, onClick, color }) {
     <>
       <li key={id} className='list-none'>
         <button
-          className={`px-[22px] py-[6px] border-white ${color} rounded-3xl border  duration-500`}
+          className={` px-[20px] py-[6px] border-1 border-[#ffffff2c] ${color} rounded-xl border  duration-500`}
           onClick={onClick}
         >
-          <p className='text-[20px]'>{name}</p>
+          <p className='text-[18px]'>{name}</p>
         </button>
       </li>
     </>

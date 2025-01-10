@@ -13,8 +13,11 @@ const config: Config = {
     screens: {
       '2xl': '1400px',
       xl: '1280px',
+      '2lg': '1130px',
       lg: '1024px',
+      '2md': '930px',
       md: '768px',
+      '2sm': '680px',
       sm: '640px',
     },
     extend: {
@@ -27,6 +30,19 @@ const config: Config = {
       colors: {
         background: 'var(--backgrounds)',
         foreground: 'var(--foreground)',
+      },
+      boxShadow: {
+        'card-inset':
+          'rgba(255, 255, 255, 0.1) 0px 1px 1.1px 0px inset, rgba(0, 0, 0, 0.15) 0px -1px 4px 0px inset',
+      },
+      keyframes: {
+        spinGradients: {
+          '0%': { transform: 'rotate(0deg) scale(2)' },
+          '100%': { transform: 'rotate(1turn) scale(2)' },
+        },
+      },
+      animation: {
+        spinGradients: 'spinGradients 4s linear infinite',
       },
     },
   },
