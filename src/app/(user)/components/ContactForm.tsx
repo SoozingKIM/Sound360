@@ -27,20 +27,25 @@ export default function ContactForm() {
   };
 
   return (
-    <div className='_flex _w-full max-w-[1600px] _bg-slate-200'>
-      <form action={formAction} onSubmit={handleSubmit}>
-        {actionState?.message ?? `문의하세요`}
-        <div className='flex flex-col w-full _max-w-[3000px] justify-center gap-4 _bg-slate-600 px-8'>
+    <div className='_flex w-full max-w-[880px] _bg-slate-200'>
+      <form
+        action={formAction}
+        onSubmit={handleSubmit}
+        className='w-full h-full flex flex-col justify-center items-center _py-20'
+      >
+        {actionState?.message ?? (
+          <h1 className='text-3xl'>음원 유통 신청하기</h1>
+        )}
+        <div className='flex flex-col w-full max-w-[1780px] justify-center gap-4 _bg-slate-600 px-10 py-10'>
           {/* Name 입력 필드 */}
           <FormInputBox
             type='text'
             name='name'
             text='Artist Name *'
             justifyCenter
-            // onChange={(e) => setName(e.target.value)} // name 값 업데이트
           />
-          <div className='grid grid-cols-2 gap-5'>
-            <div className='flex flex-col gap-8'>
+          <div className='grid grid-cols-2 gap-5 w-full'>
+            <div className='flex flex-col gap-5 w-full'>
               <FormInputBox
                 type='number'
                 name='phone'
@@ -49,10 +54,10 @@ export default function ContactForm() {
                 justifyCenter
               />
               <FormInputBox type='text' name='sns' text='SNS *' justifyCenter />
-              <div className='flex flex-col gap-2 items-center pointer-events-auto'>
+              <div className='flex flex-col gap-2 items-center pointer-events-auto h-full w-full'>
                 <label
                   htmlFor='text'
-                  className={`text-md ${isTextareaDisabled ? 'text-zinc-600' : ''}`}
+                  className={`text-xl ${isTextareaDisabled ? 'text-zinc-600' : ''}`}
                 >
                   PR
                 </label>
@@ -63,19 +68,16 @@ export default function ContactForm() {
                     name
                       ? `아티스트 ${name}님에 대한 소개를 해주세요!`
                       : '아티스트 정보를 먼저 입력해주세요.'
-                  } // name 값을 placeholder로 표시
-                  disabled={isTextareaDisabled} // name이 비어 있으면 비활성화
+                  }
+                  disabled={isTextareaDisabled}
                   className={`text-[#c0c0c0] w-96 bg-[#31313171] border-1 p-3 ${
                     isTextareaDisabled ? 'opacity-50 cursor-not-allowed' : ''
-                  } h-full resize-none overflow-auto`}
-                  // onWheel={(e) => {
-                  //   e.stopPropagation;
-                  // }}
+                  } h-full w-full resize-none overflow-auto `}
                   tabIndex={0}
                 />
               </div>
             </div>
-            <div className='flex flex-col gap-8'>
+            <div className='flex flex-col gap-5'>
               <FormInputBox
                 type='email'
                 name='email'
@@ -99,7 +101,6 @@ export default function ContactForm() {
                   type='url'
                   name='music'
                   text='Music URL *'
-                  // className='z'
                   justifyCenter
                 />
               </div>
@@ -122,8 +123,27 @@ export default function ContactForm() {
             </div>
             <div></div>
           </div>
+          <div className='flex justify-center items-center w-full h-full'>
+            <div className='relative group'>
+              {/* 그라디언트 블러 효과 */}
+              <div className='absolute -inset-0.5 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] rounded-full blur-lg opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100'></div>
+
+              {/* 버튼 */}
+              <button
+                type='submit'
+                className='relative flex justify-center items-center w-[120px] h-[60px] rounded-full bg-[#f2f2f2] transition-all duration-500 ease-in-out overflow-hidden'
+              >
+                {/* 내부 그라디언트 배경 */}
+                <div className='absolute inset-0 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] opacity-0 group-hover:opacity-100 transition-opacity duration-500'></div>
+
+                {/* 콘텐츠 */}
+                <div className='relative z-10 flex flex-col justify-center items-center w-[115px] h-[55px] bg-black rounded-full text-[#f2f2f2] text-center text-[24px]'>
+                  <span>전송</span>
+                </div>
+              </button>
+            </div>
+          </div>
         </div>
-        <button type='submit'>전송</button>
       </form>
     </div>
   );

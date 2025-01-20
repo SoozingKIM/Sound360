@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg2"
+   width="2074.6667"
+   height="297.51999"
+   viewBox="0 0 2074.6667 297.51999"
+   sodipodi:docname="tidal.eps"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs6" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1" />
+  <g
+     id="g8"
+     inkscape:groupmode="layer"
+     inkscape:label="ink_ext_XXXXXX"
+     transform="matrix(1.3333333,0,0,-1.3333333,0,297.52)">
+    <g
+       id="g10"
+       transform="scale(0.1)">
+      <path
+         d="m 5684.58,112.57 h -395.79 v 1403.5 H 4777.1 V 1855.3 H 6196.27 V 1516.07 H 5684.58 V 112.57"
+         style="fill:#252323;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path12" />
+      <path
+         d="M 7778.48,112.57 H 7380.46 V 1855.3 h 398.02 V 112.57"
+         style="fill:#252323;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path14" />
+      <path
+         d="m 14802.9,456.379 h 688.5 V 112.43 h -1086.5 v 1742.74 h 398 V 456.379"
+         style="fill:#252323;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path16" />
+      <path
+         d="m 9103.65,1855.3 h 644.78 c 475.77,0 949.17,-252.03 949.17,-866.718 0,-579.34 -464,-876.012 -925.61,-876.012 H 9103.65 Z M 9489.88,454.148 h 246.91 c 332.01,0 553.41,207.122 553.41,536.793 0,313.299 -223.8,525.129 -544.13,525.129 H 9489.88 V 454.148"
+         style="fill:#252323;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path18" />
+      <path
+         d="m 12906.7,112.57 h 437.5 l -717.9,1742.73 h -410.9 L 11490.5,112.57 h 425.6 l 128.5,343.809 h 734.9 z m -755.5,653.371 262.6,681.649 260,-681.649 z"
+         style="fill:#252323;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path20" />
+      <path
+         d="m 2115.65,1601.33 -510.02,-510.17 -510.17,510.17 510.17,509.88 510.02,-509.88"
+         style="fill:#252323;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path22" />
+      <path
+         d="M 2115.65,581.012 1605.63,70.9805 1095.46,581.012 1605.63,1091.16 2115.65,581.012"
+         style="fill:#252323;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path24" />
+      <path
+         d="M 1095.46,1601.33 585.305,1091.16 75.2773,1601.33 585.305,2111.36 1095.46,1601.33"
+         style="fill:#252323;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path26" />
+      <path
+         d="m 3135.84,1601.33 -510.02,-510.17 -510.17,510.17 510.17,510.03 510.02,-510.03"
+         style="fill:#252323;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path28" />
+    </g>
+  </g>
+</svg>
