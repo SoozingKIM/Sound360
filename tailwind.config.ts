@@ -1,4 +1,4 @@
-import { nextui } from '@nextui-org/react';
+import { heroui } from "@heroui/react";
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
@@ -6,8 +6,8 @@ const config: Config = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-    './node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}',
-    // './node_modules/@nextui-org/theme/dist/components/pagination.js',
+    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
+    // './node_modules/@heroui/theme/dist/components/pagination.js',
   ],
   theme: {
     screens: {
@@ -40,13 +40,18 @@ const config: Config = {
           '0%': { transform: 'rotate(0deg) scale(2)' },
           '100%': { transform: 'rotate(1turn) scale(2)' },
         },
+        scrollWatcher: {
+          '0%': { scale: '0 1' },
+          '100%': { scale: '1 1' },
+        },
       },
       animation: {
         spinGradients: 'spinGradients 4s linear infinite',
+        scrollWatcher: 'scrollWatcher linear',
       },
     },
   },
-  plugins: [nextui()],
+  plugins: [heroui()],
   corePlugins: {
     // preflight: false,
   },

@@ -15,7 +15,10 @@ export default function Contact() {
         <section className='w-screen h-full flex justify-center bg-orange-200 px-[40px] py-[80px]'>
           <CompanyInfo />
         </section>
-        <ContactForm />
+        <section className='w-full h-full _bg-slate-400 flex justify-center items-center'>
+          <ContactForm />
+        </section>
+
         <section className='w-full h-full flex bg-zinc-800 py-40 px-10 rounded-t-[50px]'>
           <Faq />
         </section>

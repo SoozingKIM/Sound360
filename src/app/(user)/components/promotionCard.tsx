@@ -15,8 +15,9 @@ export default function PromotionCard({
 
   return (
     <button
-      className={`relative w-full h-[45rem] mb-10 rounded-3xl cursor-pointer transition-all duration-400 ${
-        isDetail ? detailBg : promotionBg      }`}
+      className={`relative w-full h-[45rem] mb-10 rounded-3xl cursor-pointer transition-all duration-400  ${
+        isDetail ? detailBg : promotionBg
+      }`}
       onClick={handleClick}
     >
       {/* Promotion */}

@@ -1,0 +1,94 @@
+/* .scroll-watcher {
+  height: 10px;
+  position: fixed;
+  top: 57%;
+  z-index: 1000;
+  width: 100%;
+  scale: 0 1;
+  background-color: aqua;
+  animation: scroll-watcher linear;
+  animation-timeline: scroll();
+}
+
+@keyframes scroll-watcher {
+  to {
+    scale: 1 1;
+  }
+} */
+
+/* input:empty + input:focus,
+input:focus {
+  background-color: #0074fd;
+} */
+
+/* input:empty {
+  background-color: #ff73e6;
+} */
+
+.scroll-watcher {
+  height: 2px;
+  position: fixed;
+  top: 58%;
+  z-index: 1000;
+  width: 100%;
+  scale: 0 1;
+  /* background-color: aqua; */
+  background: linear-gradient(to right, #ff73e6, #0074fd, #00e8ea);
+  /* background: linear-gradient(
+    to right,
+    #ff73e6,
+    #0074fd,
+    #00e8ea,
+    #f8e715,
+    #4caf50,
+    #ff73e6
+  ); */
+  animation: scroll-watcher linear;
+  animation-timeline: scroll();
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.scroll-watcher.bg-disappear {
+  height: 0;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+@keyframes scroll-watcher {
+  to {
+    scale: 2 1;
+  }
+}
+/* 
+.split .z-40 {
+  transform: translateY(-50%);
+}
+
+.split .z-40:last-child {
+  transform: translateY(50%);
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.visible {
+  visibility: visible;
+}
+
+.move-up {
+  transform: translateY(-100%);
+}
+
+.move-down {
+  transform: translateY(100%);
+}
+
+.transition-transform {
+  transition: transform 0.5s ease;
+}
+
+.transition-opacity {
+  transition: opacity 0.5s ease;
+} */

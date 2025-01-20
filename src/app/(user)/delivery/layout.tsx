@@ -4,9 +4,9 @@ import NavBar from '@/app/(user)/components/navbar';
 export default function Layout({ children }) {
   return (
     <>
-      <NavBar />
+      {/* <NavBar /> */}
       <main className='text-white m-0 p-0'>{children}</main>
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }

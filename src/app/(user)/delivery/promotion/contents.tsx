@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import { FaYoutube } from 'react-icons/fa';
+import { SiDolby } from 'react-icons/si';
 
 const title = 'text-[#858585] text-[24px] _bg-black ';
 const promotion = 'text-black text-[48px] font-bold';
@@ -21,10 +23,15 @@ export function DolbyPromotion() {
             className={`${title} _bg-black h-full relative z-10 flex flex-col justify-center items-center `}
           >
             <div className='_bg-black p-4 pb-5'>
-              <p className='text-2xl'>Dolby Atmos Music</p>
+              <p className='text-2xl flex items-center'>
+                <SiDolby className='mr-2' color='black' />
+                Dolby Atmos Music
+              </p>
             </div>
-            <div className={`${promotion} leading-tight text-white`}>
-              <p>선명한 다차원 사운드 돌비 애트모스 무료 제작</p>
+            <div className={`${promotion} leading-tight text-white `}>
+              <p>
+                선명한 다차원 사운드 <br /> 돌비 애트모스 무료 제작
+              </p>
             </div>
           </div>
         </div>
@@ -66,13 +73,15 @@ export function DolbyPromotionDetail() {
 export function ReferralPromotion() {
   return (
     <>
-      <div className='w-full h-full flex flex-col text-black justify-center items-center relative px-10'>
+      <div className='w-full h-full flex flex-col text-black justify-center items-center relative px-10 pb-32'>
         {/* 제목 */}
         <div className={`${title} _bg-black p-4 pb-5`}>
           <p>Referral Program</p>
         </div>
         <div className={`${promotion} leading-tight`}>
-          <p>동료를 초대하고 결실을 함께 가져요.</p>
+          <p>
+            동료를 초대하고 <br /> 결실을 함께 가져요.
+          </p>
         </div>
 
         {/* White Box */}
@@ -105,16 +114,34 @@ export function ReferralPromotionDetail() {
 export function PlatformPromotion() {
   return (
     <>
-      <div className='w-full h-full flex flex-col text-black justify-center items-center py-20 gap-3'>
-        <div className={`${title} _bg-black `}>
-          <p>Platform Promotion</p>
+      <div className='w-full h-full flex flex-col text-black justify-between items-center py-16 gap-3'>
+        <div className='relative w-full h-32 _bg-white'>
+          <Image
+            src='/image/playlist-top.png'
+            alt='instagram'
+            fill
+            style={{ objectFit: 'contain', objectPosition: 'right bottom' }}
+          />
         </div>
-        <div className={`${promotion} leading-tight`}>
-          <p>
-            Playlist
-            <br />
-            Pitching
-          </p>
+        <div className='flex flex-col gap-3'>
+          <div className={`${title} _bg-black `}>
+            <p>Platform Promotion</p>
+          </div>
+          <div className={`${promotion} leading-tight text-white`}>
+            <p>
+              Playlist
+              <br />
+              Pitching
+            </p>
+          </div>
+        </div>
+        <div className='relative h-32 w-full _h-64 _bg-white'>
+          <Image
+            src='/image/playlist-bottom.png'
+            alt='instagram'
+            fill
+            style={{ objectFit: 'cover', objectPosition: 'left center' }}
+          />
         </div>
         {/* <div className=' w-[300px] _bg-black h-[430px] overflow-hidden'>
           <Image
@@ -204,16 +231,44 @@ export function MagazinePromotionDetail() {
 export function SnsPromotion() {
   return (
     <>
-      <div className='w-full h-full flex flex-col text-black justify-center items-center py-20 gap-3'>
-        <div className={`${title} _bg-black `}>
-          <p>SNS & Event</p>
+      <div className='w-full h-full flex flex-col text-black justify-center items-center px-3'>
+        <div className='flex flex-col mb-10 gap-3'>
+          <div className={`${title} _bg-black `}>
+            <p>SNS & Event</p>
+          </div>
+          <div className={`${promotion} leading-tight  text-white`}>
+            <p>
+              소셜 미디어로
+              <br />
+              다각도의 홍보를.
+            </p>
+          </div>
         </div>
-        <div className={`${promotion} leading-tight`}>
-          <p>
-            소셜 미디어로
-            <br />
-            다각도의 홍보를.
-          </p>
+        <div className='w-full grid grid-cols-3 _bg-red-300 justify-items-center px-5 h-20 py-1'>
+          <div className='relative w-full h-full _bg-white'>
+            <Image
+              src='/image/instagram-icon.png'
+              alt='instagram'
+              fill
+              style={{ objectFit: 'contain', objectPosition: 'center bottom' }}
+            />
+          </div>
+          <div className='relative w-full h-full _bg-white'>
+            <Image
+              src='/image/tiktok-icon.png'
+              alt='instagram'
+              fill
+              style={{ objectFit: 'contain', objectPosition: 'center bottom' }}
+            />
+          </div>
+          <div className='relative w-full h-full _bg-white'>
+            <Image
+              src='/image/facebook-icon.png'
+              alt='instagram'
+              fill
+              style={{ objectFit: 'contain', objectPosition: 'center bottom' }}
+            />
+          </div>
         </div>
         {/* <div className=' w-[300px] bg-black opacity-30 h-[430px] overflow-hidden'>
           <Image
@@ -272,9 +327,12 @@ export function PressPromotionDetail() {
 export function PlaylistPromotion() {
   return (
     <>
-      <div className='w-full h-full flex flex-col text-black justify-center items-center p-20'>
+      <div className='w-full h-full flex flex-col text-black justify-center items-center p-20 gap-3'>
         <div className={`${title} _bg-black `}>
-          <p>Youtube Playlist</p>
+          <p className='flex items-center'>
+            <FaYoutube className='mr-2' color='#ff0000' />
+            Youtube Playlist
+          </p>
         </div>
         <div className={`${promotion} leading-tight`}>
           <p>유명 플레이리스트 채널에 나의 곡이!</p>
@@ -303,7 +361,7 @@ export function PlaylistPromotionDetail() {
 export function SmartlinkPromotion() {
   return (
     <>
-      <div className='w-full h-full flex flex-col text-black justify-between items-center pt-20'>
+      <div className='w-full h-full flex flex-col text-black justify-between items-center pt-20 '>
         <div className='flex flex-col gap-3'>
           <div className={`${title} _bg-black `}>
             <p>Smart Link</p>
@@ -340,7 +398,7 @@ export function SmartlinkPromotionDetail() {
 export function LivecoverPromotion() {
   return (
     <>
-      <div className='w-full h-full flex flex-col text-black justify-center items-center p-20'>
+      <div className='w-full h-full flex flex-col text-black justify-center items-center p-20 gap-3'>
         <div className={`${title} _bg-black `}>
           <p>Live Album Cover</p>
         </div>

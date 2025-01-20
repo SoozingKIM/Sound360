@@ -8,7 +8,7 @@ export default function AlbumsLayout({
   viewer: ReactNode;
 }) {
   return (
-    <div className='h-full w-full justify-center items-center text-center'>
+    <div className='h-full w-screen justify-center items-center text-center'>
       {/* <h1>hello {albumId}</h1> */}
       {/* <div className='text-center border'> */}
       <div>{viewer}</div>

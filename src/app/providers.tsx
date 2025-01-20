@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 // import { ReactLenis } from 'lenis/react';
 import Lenis from 'lenis';
 
-import { NextUIProvider } from '@nextui-org/react';
+import { HeroUIProvider } from "@heroui/react";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   // const container = useRef(null);
@@ -25,5 +25,5 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
     requestAnimationFrame(raf);
   }, []);
-  return <NextUIProvider>{children}</NextUIProvider>;
+  return <HeroUIProvider>{children}</HeroUIProvider>;
 }

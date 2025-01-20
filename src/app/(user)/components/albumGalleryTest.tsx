@@ -48,7 +48,7 @@ export default function AlbumGalleryTest() {
         <div className='grid grid-cols-2 2xl:grid-cols-6  min-[1024px]:grid-cols-5 md:grid-cols-4 sm:grid-cols-3 gap-x-[23px] gap-y-[60px]'>
           {loading ? <p>Loading...</p> : <AlbumList albums={albums} />}
         </div>
-        <div className='flex justify-center mt-32'>
+        <div className='flex justify-center mt-32 mb-20'>
           <PageBtn pageSize={pageSize} />
         </div>
       </div>

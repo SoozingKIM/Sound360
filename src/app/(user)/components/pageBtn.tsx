@@ -6,7 +6,7 @@ import {
   Pagination,
   PaginationItemType,
   PaginationItemRenderProps,
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { usePagination } from '@/hooks/usePagination';
 
 type IconSvgProps = SVGProps<SVGSVGElement>;

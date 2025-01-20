@@ -2,8 +2,8 @@
 import ProcessCard from './processCard';
 
 export default function ProcessList() {
-  const mobile = window.innerWidth;
-
+  // const mobile = window.innerWidth;
+  const mobile = 1000;
   return (
     <>
       {mobile < 450 ? (

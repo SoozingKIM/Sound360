@@ -28,53 +28,53 @@ export default function PromotionList() {
       <PromotionCard
         promotion={<DolbyPromotion />}
         detail={<DolbyPromotionDetail />}
-        promotionBg={'bg-white'}
-        detailBg={'bg-[#4325b2]'}
+        promotionBg={'bg-white '}
+        detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
       />
       <PromotionCard
         promotion={<ReferralPromotion />}
         promotionBg={'bg-white'}
         detail={<ReferralPromotionDetail />}
-        detailBg={'bg-[#4325b2]'}
+        detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
       />
       <div className='grid grid-cols-3 gap-4'>
-        <PromotionCard
-          promotion={<PlatformPromotion />}
-          detail={<PlatformPromotionDetail />}
-          promotionBg={'bg-white'}
-          detailBg={'bg-[#4325b2]'}
-        />
         <PromotionCard
           promotion={<KrPlatformPromotion />}
           detail={<KrPlatformPromotionDetail />}
           promotionBg={'bg-white'}
-          detailBg={'bg-[#4325b2]'}
+          detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
         />
         <PromotionCard
           promotion={<MagazinePromotion />}
           detail={<MagazinePromotionDetail />}
-          promotionBg={'bg-white'}
-          detailBg={'bg-[#4325b2]'}
+          promotionBg={'bg-white '}
+          detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
+        />
+        <PromotionCard
+          promotion={<PlatformPromotion />}
+          detail={<PlatformPromotionDetail />}
+          promotionBg={'bg-[#0E0E0E] border-2 border-[#ffffff6d]'}
+          detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
         />
       </div>
       <div className='grid grid-cols-3 gap-4'>
         <PromotionCard
           promotion={<SnsPromotion />}
           detail={<SnsPromotionDetail />}
-          promotionBg={'bg-white'}
-          detailBg={'bg-[#4325b2]'}
+          promotionBg={'bg-[#0E0E0E] border-2 border-[#ffffff6d]'}
+          detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
         />
         <PromotionCard
           promotion={<SmartlinkPromotion />}
           detail={<SmartlinkPromotionDetail />}
           promotionBg={'bg-white'}
-          detailBg={'bg-[#4325b2]'}
+          detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
         />
         <PromotionCard
           promotion={<PressPromotion />}
           detail={<PressPromotionDetail />}
           promotionBg={'bg-white'}
-          detailBg={'bg-[#4325b2]'}
+          detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
         />
       </div>
 
@@ -82,13 +82,13 @@ export default function PromotionList() {
         promotion={<PlaylistPromotion />}
         detail={<PlaylistPromotionDetail />}
         promotionBg={'bg-white'}
-        detailBg={'bg-[#4325b2]'}
+        detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
       />
       <PromotionCard
         promotion={<LivecoverPromotion />}
         detail={<LivecoverPromotionDetail />}
         promotionBg={'bg-white'}
-        detailBg={'bg-[#4325b2]'}
+        detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
       />
     </div>
   );
