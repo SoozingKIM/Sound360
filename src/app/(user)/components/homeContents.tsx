@@ -4,6 +4,7 @@ import GoToDistribute from './goToDistribute';
 import HomeSummary from './homeSummary';
 import EmailCopyBtn from './emailCopyBtn';
 import HomePromotionList from './homePromotionList';
+import DspCarousel from './dspCarousel';
 
 export default function HomeContents() {
   return (
@@ -103,8 +104,11 @@ export default function HomeContents() {
         </section>
         <section>
           <div className='flex w-screen _h-screen justify-center items-center '>
-            <div className='flex flex-col w-full max-w-[1200px] h-screen _justify-center items-center _bg-slate-500 pt-20 '>
-              <h1 className='text-6xl'>국내, 해외 120여 개 플랫폼에 유통 </h1>
+            <div className='flex flex-col w-full max-w-[1440px] h-screen _justify-center items-center _bg-slate-500 pt-20 '>
+              <h1 className='text-6xl mb-20'>
+                국내, 해외 120여 개 플랫폼에 유통{' '}
+              </h1>
+              <DspCarousel />
             </div>
           </div>
         </section>

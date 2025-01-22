@@ -35,20 +35,6 @@ export function DolbyPromotion() {
             </div>
           </div>
         </div>
-        {/* <div className={`${title} _bg-black `}>
-          <p>Dolby Atmos Music</p>
-        </div>
-        <div className={`${promotion} leading-tight`}>
-          <p>선명한 다차원 사운드 돌비 애트모스 무료 제작</p>
-        </div> */}
-        {/* <div className=' w-[300px] _bg-black h-[430px] overflow-hidden'>
-          <Image
-            src='/image/smartlink-iphone.png'
-            width={300}
-            height={1000}
-            alt='smartlink'
-          />
-        </div> */}
       </div>
     </>
   );
@@ -74,7 +60,6 @@ export function ReferralPromotion() {
   return (
     <>
       <div className='w-full h-full flex flex-col text-black justify-center items-center relative px-10 pb-32'>
-        {/* 제목 */}
         <div className={`${title} _bg-black p-4 pb-5`}>
           <p>Referral Program</p>
         </div>
@@ -424,4 +409,49 @@ export function LivecoverPromotionDetail() {
       <p>스마트링크 프로모션 세부내용</p>
     </>
   );
+}
+
+export function AudiosphrPromotion() {
+  return (
+    <>
+      <div className='w-full h-full flex text-black _justify-center items-end _relative px-10 _py-20  _pb-32 border-2 border-[#ffffff9c] rounded-3xl _bg-sky-700'>
+        <div className='w-full _h-full flex flex-col _justify-between _justify-center _bg-fuchsia-300 mb-20'>
+          <div className='mb-10'>
+            <div className={`${title} _bg-black p-4 pb-5`}>
+              <p>HMD Device Application</p>
+            </div>
+
+            <div className={`${promotion} leading-tight text-white `}>
+              <p>눈과 함께 즐기는 나의 곡.</p>
+            </div>
+          </div>
+
+          {/* White Box */}
+          {/* <div className='absolute w-full bottom-0 left-0 right-0   _bg-yellow-400 px-10'> */}
+          {/* Red Box */}
+
+          <div className='relative  flex justify-center _items-center _w-full  _h-auto _aspect-[3/2] _bg-yellow-400'>
+            {/* <div className='relative w-full h-full'> */}
+            <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-32 w-[300px] h-[250px] rounded-full bg-white opacity-50 blur-3xl animate-pulse z-10'></div>
+
+            <Image
+              src='/image/vision-pro-app.png'
+              alt='hands'
+              width={520}
+              height={420}
+              // fill
+              className='z-20'
+              style={{ objectFit: 'contain', objectPosition: 'center top' }}
+            />
+            {/* </div> */}
+            {/* </div> */}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function AudiosphrPromotionDetail() {
+  return <></>;
 }

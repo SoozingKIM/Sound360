@@ -27,7 +27,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className='_flex w-full max-w-[880px] _bg-slate-200'>
+    <div className='flex justify-center items-center w-full max-w-[880px] _bg-slate-200'>
       <form
         action={formAction}
         onSubmit={handleSubmit}

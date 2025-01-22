@@ -4,11 +4,11 @@
 
 import Album from './albumInfo';
 
-export default function AlbumList({ albums }) {
+export default function AlbumList({ albums, isLoaded }) {
   return (
     <>
       {albums.map((album) => (
-        <Album content={album} />
+        <Album content={album} isLoaded={isLoaded} />
       ))}
     </>
   );

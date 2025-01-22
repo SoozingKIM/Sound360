@@ -12,7 +12,7 @@ export default function Contact() {
           <ProcessList />
         </section>
 
-        <section className='w-screen h-full flex justify-center bg-orange-200 px-[40px] py-[80px]'>
+        <section className='w-screen h-full flex justify-center bg-orange-200 2md:px-[40px] py-[80px] px-[20px]'>
           <CompanyInfo />
         </section>
         <section className='w-screen h-screen _bg-slate-400 flex justify-center items-center'>

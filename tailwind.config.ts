@@ -1,4 +1,5 @@
-import { heroui } from "@heroui/react";
+import { heroui } from '@heroui/react';
+import { transform } from 'next/dist/build/swc';
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
@@ -6,7 +7,7 @@ const config: Config = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
+    './node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}',
     // './node_modules/@heroui/theme/dist/components/pagination.js',
   ],
   theme: {
@@ -44,10 +45,15 @@ const config: Config = {
           '0%': { scale: '0 1' },
           '100%': { scale: '1 1' },
         },
+        loopScroll: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(calc(-100% - 96px))' },
+        },
       },
       animation: {
         spinGradients: 'spinGradients 4s linear infinite',
         scrollWatcher: 'scrollWatcher linear',
+        loopScroll: 'loopScroll 20s linear infinite',
       },
     },
   },

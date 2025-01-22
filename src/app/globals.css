@@ -30,9 +30,13 @@ Link,
 a {
   text-decoration: none;
 }
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .paused {
+    animation-play-state: paused;
   }
 }
 
