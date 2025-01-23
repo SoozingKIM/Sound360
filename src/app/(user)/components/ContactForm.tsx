@@ -8,6 +8,11 @@ import { RadioGroup, Radio } from '@heroui/radio';
 import { Tooltip } from '@heroui/tooltip';
 import { IoIosInformationCircle } from 'react-icons/io';
 
+const boxShadowStyle = {
+  boxShadow: `inset 0 -1px 4px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.1)`,
+  // `, inset 0 1px 1px rgba(255, 255, 255, 0.1)`,
+};
+
 export default function ContactForm() {
   // const [actionState, formAction] = useFormState(sendEmail, null);
   const consoleForm = () => {
@@ -27,125 +32,135 @@ export default function ContactForm() {
   };
 
   return (
-    <div className='flex justify-center items-center w-full max-w-[880px] _bg-slate-200'>
-      <form
-        action={formAction}
-        onSubmit={handleSubmit}
-        className='w-full h-full flex flex-col justify-center items-center _py-20'
+    <>
+      <div
+        style={boxShadowStyle}
+        className='flex justify-center items-center w-full max-w-[840px] bg-[#899fff1a] _bg-[#18181a]  _shadow-big-card-inset rounded-3xl _border-2 _border-[#ffffff14] py-4'
       >
-        {actionState?.message ?? (
-          <h1 className='text-3xl'>음원 유통 신청하기</h1>
-        )}
-        <div className='flex flex-col w-full max-w-[1780px] justify-center gap-4 _bg-slate-600 px-10 py-10'>
-          {/* Name 입력 필드 */}
-          <FormInputBox
-            type='text'
-            name='name'
-            text='Artist Name *'
-            justifyCenter
-          />
-          <div className='grid grid-cols-2 gap-5 w-full'>
-            <div className='flex flex-col gap-5 w-full'>
-              <FormInputBox
-                type='number'
-                name='phone'
-                text='Phone *'
-                className='[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'
-                justifyCenter
-              />
-              <FormInputBox type='text' name='sns' text='SNS *' justifyCenter />
-              <div className='flex flex-col gap-2 items-center pointer-events-auto h-full w-full'>
-                <label
-                  htmlFor='text'
-                  className={`text-xl ${isTextareaDisabled ? 'text-zinc-600' : ''}`}
-                >
-                  PR
-                </label>
-                <textarea
-                  id='text'
-                  name='text'
-                  placeholder={
-                    name
-                      ? `아티스트 ${name}님에 대한 소개를 해주세요!`
-                      : '아티스트 정보를 먼저 입력해주세요.'
-                  }
-                  disabled={isTextareaDisabled}
-                  className={`text-[#c0c0c0] w-96 bg-[#31313171] border-1 p-3 ${
-                    isTextareaDisabled ? 'opacity-50 cursor-not-allowed' : ''
-                  } h-full w-full resize-none overflow-auto `}
-                  tabIndex={0}
-                />
-              </div>
-            </div>
-            <div className='flex flex-col gap-5'>
-              <FormInputBox
-                type='email'
-                name='email'
-                text='Email *'
-                justifyCenter
-              />
-              <div className='relative'>
-                <div className='absolute top-[40%] right-5 z-[60]'>
-                  <Tooltip
-                    showArrow
-                    content={`http:// 혹은 https://를 포함하는 url 형식.`}
-                    color='default'
-                    className='text-black'
-                  >
-                    <button>
-                      <IoIosInformationCircle />
-                    </button>
-                  </Tooltip>
-                </div>
+        <form
+          action={formAction}
+          onSubmit={handleSubmit}
+          className='w-full h-full flex flex-col justify-center items-center px-16 py-16 _bg-slate-400  '
+        >
+          {actionState?.message ?? (
+            <h1 className='text-3xl'>음원 유통 신청하기</h1>
+          )}
+          <div className='flex flex-col w-full _max-w-[1780px] justify-center gap-4 _bg-slate-600 _px-14 pt-10'>
+            {/* Name 입력 필드 */}
+            <FormInputBox
+              type='text'
+              name='name'
+              text='Artist Name *'
+              justifyCenter
+            />
+            <div className='grid grid-cols-2 gap-5 w-full'>
+              <div className='flex flex-col gap-5 w-full'>
                 <FormInputBox
-                  type='url'
-                  name='music'
-                  text='Music URL *'
+                  type='number'
+                  name='phone'
+                  text='Phone *'
+                  className='[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'
                   justifyCenter
                 />
-              </div>
-
-              <div className='w-full h-full _bg-white'>
-                <RadioGroup
-                  label='Select your favorite city'
-                  size='sm'
-                  name='path'
-                  onChange={(e) => setSelectedPath(e.target.value)}
-                >
-                  <Radio value='buenos-aires'>포털 검색</Radio>
-                  <Radio value='sydney'>지인 추천</Radio>
-                  <Radio value='san-francisco'>돌비 애트모스 무료 제작</Radio>
-                  <Radio value='london'>프로모션</Radio>
-                  <Radio value='tokyo'>이전 이용 시 만족</Radio>
-                  <Radio value='etc'>기타</Radio>
-                </RadioGroup>
-              </div>
-            </div>
-            <div></div>
-          </div>
-          <div className='flex justify-center items-center w-full h-full'>
-            <div className='relative group'>
-              {/* 그라디언트 블러 효과 */}
-              <div className='absolute -inset-0.5 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] rounded-full blur-lg opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100'></div>
-
-              {/* 버튼 */}
-              <button
-                type='submit'
-                className='relative flex justify-center items-center w-[120px] h-[60px] rounded-full bg-[#f2f2f2] transition-all duration-500 ease-in-out overflow-hidden'
-              >
-                {/* 내부 그라디언트 배경 */}
-                <div className='absolute inset-0 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] opacity-0 group-hover:opacity-100 transition-opacity duration-500'></div>
-
-                {/* 콘텐츠 */}
-                <div className='relative z-10 flex flex-col justify-center items-center w-[115px] h-[55px] bg-black rounded-full text-[#f2f2f2] text-center text-[24px]'>
-                  <span>전송</span>
+                <FormInputBox
+                  type='text'
+                  name='sns'
+                  text='SNS *'
+                  justifyCenter
+                />
+                <div className='flex flex-col gap-2 items-center pointer-events-auto h-full w-full'>
+                  <label
+                    htmlFor='text'
+                    className={`text-xl ${isTextareaDisabled ? 'text-zinc-600' : ''}`}
+                  >
+                    PR
+                  </label>
+                  <textarea
+                    id='text'
+                    name='text'
+                    placeholder={
+                      name
+                        ? `아티스트 ${name}님에 대한 소개를 해주세요!`
+                        : '아티스트 정보를 먼저 입력해주세요.'
+                    }
+                    disabled={isTextareaDisabled}
+                    className={`text-[#c0c0c0] w-96 bg-[#31313171] border-1 p-3 ${
+                      isTextareaDisabled ? 'opacity-50 cursor-not-allowed' : ''
+                    } h-full w-full resize-none overflow-auto `}
+                    tabIndex={0}
+                  />
                 </div>
-              </button>
+              </div>
+              <div className='flex flex-col gap-5'>
+                <FormInputBox
+                  type='email'
+                  name='email'
+                  text='Email *'
+                  justifyCenter
+                />
+                <div className='relative'>
+                  <div className='absolute top-[40%] right-5 z-[60]'>
+                    <Tooltip
+                      showArrow
+                      content={`http:// 혹은 https://를 포함하는 url 형식.`}
+                      color='default'
+                      className='text-black'
+                    >
+                      <button>
+                        <IoIosInformationCircle />
+                      </button>
+                    </Tooltip>
+                  </div>
+                  <FormInputBox
+                    type='url'
+                    name='music'
+                    text='Music URL *'
+                    justifyCenter
+                  />
+                </div>
+
+                <div className='w-full h-full _bg-white'>
+                  <RadioGroup
+                    label='Select your favorite city'
+                    size='sm'
+                    name='path'
+                    onChange={(e) => setSelectedPath(e.target.value)}
+                  >
+                    <Radio value='buenos-aires'>포털 검색</Radio>
+                    <Radio value='sydney'>지인 추천</Radio>
+                    <Radio value='san-francisco'>돌비 애트모스 무료 제작</Radio>
+                    <Radio value='london'>프로모션</Radio>
+                    <Radio value='tokyo'>이전 이용 시 만족</Radio>
+                    <Radio value='etc'>기타</Radio>
+                  </RadioGroup>
+                </div>
+              </div>
+              <div></div>
+            </div>
+            <div className='flex justify-center items-center w-full h-full _bg-slate-500'>
+              <div className='relative group'>
+                {/* 그라디언트 블러 효과 */}
+                <div className='absolute -inset-0.5 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] rounded-full blur-lg opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100'></div>
+
+                {/* 버튼 */}
+                <button
+                  type='submit'
+                  className='relative flex justify-center items-center w-[100px] h-[50px] rounded-full bg-[#f2f2f2] transition-all duration-500 ease-in-out overflow-hidden'
+                >
+                  {/* 내부 그라디언트 배경 */}
+                  <div className='absolute inset-0 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] opacity-0 group-hover:opacity-100 transition-opacity duration-500'></div>
+
+                  {/* 콘텐츠 */}
+                  <div className='relative z-10 flex flex-col justify-center items-center w-[95px] h-[45px] bg-black rounded-full text-[#f2f2f2] text-center text-[20px]'>
+                    <span>전송</span>
+                  </div>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </form>
-    </div>
+        </form>
+      </div>
+    </>
   );
 }
 
