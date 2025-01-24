@@ -1,7 +1,14 @@
+'use client';
+
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { useRef } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 function Card({ gradients, text, rounded = 'rounded-3xl' }) {
   return (
     <>
-      <div className='relative group'>
+      <div className='relative group box'>
         {/* 그라디언트 블러 효과 */}
         <div
           className={`absolute -inset-0.5 ${gradients} ${rounded} blur-sm _opacity-0 transition-all duration-500 ease-in-out _group-hover:blur-xl`}
@@ -18,7 +25,7 @@ function Card({ gradients, text, rounded = 'rounded-3xl' }) {
 
           {/* 콘텐츠 */}
           <div
-            className={`relative z-10 flex flex-col justify-center items-center w-[257px] h-[177px] bg-[#0a0a0a]   ${rounded}  _group-hover:bg-[#f0f0f0] text-[#f2f2f2] _group-hover:text-black text-center text-[24px] transition-all duration-500 ease-in-out`}
+            className={`relative z-10 flex flex-col justify-center items-center w-[257px] h-[177px] bg-[#101010]   ${rounded}  _group-hover:bg-[#f0f0f0] text-[#f2f2f2] _group-hover:text-black text-center text-[24px] transition-all duration-500 ease-in-out`}
           >
             {text}
           </div>
@@ -29,20 +36,52 @@ function Card({ gradients, text, rounded = 'rounded-3xl' }) {
 }
 
 export default function HomeSummary() {
+  const container = useRef();
+  gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+  useGSAP(() => {
+    const boxes = gsap.utils.toArray('.box');
+    boxes.forEach((box) => {
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: box, // 각 개별 요소를 트리거로 설정
+          start: 'top 100%',
+          end: 'bottom 28%',
+          scrub: true,
+          markers: true,
+        },
+      });
+
+      timeline.from(box, {
+        y: 50, // 아래에서 위로 이동
+        opacity: 0.1, // 투명도 0 → 1 (점점 나타남)
+        duration: 1, // 지속시간 (scrub이 true이므로 무시될 수 있음)
+        scrub: true,
+        ease: 'power3.out', // 부드러운 애니메이션 적용
+      });
+    }),
+      { scope: container };
+  });
+
   return (
     <>
-      <div className='flex w-screen h-full _h-screen _bg-lime-300 justify-center items-center  '>
-        <div className='w-full max-w-[1200px] grid grid-cols-3 _border-1 _gap-10 justify-items-center m-20'>
-          <Card
-            gradients='bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA]'
-            text={
-              <span>
-                공간 음향
-                <br />
-                전문 음원 유통
-              </span>
-            }
-          />
+      <div className='flex w-screen h-full _h-screen _bg-lime-300 justify-center items-center'>
+        <div
+          className='w-full max-w-[1200px] grid grid-cols-3 _border-1 _gap-10 justify-items-center m-20'
+          ref={container}
+        >
+          <div className='_box'>
+            <Card
+              gradients='bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA]'
+              text={
+                <span>
+                  공간 음향
+                  <br />
+                  전문 음원 유통
+                </span>
+              }
+            />
+          </div>
           <Card
             gradients='bg-gradient-to-r from-[#0074FD] _from-[#00E8EA] via-[#00E8EA] _via-[#f8e715] _to-[#f8e715] to-[#ADFF3E]'
             text={

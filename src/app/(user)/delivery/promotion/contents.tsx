@@ -4,6 +4,7 @@ import { SiDolby } from 'react-icons/si';
 
 const title = 'text-[#858585] text-[24px] _bg-black ';
 const promotion = 'text-black text-[48px] font-bold';
+const detailText = 'text-[14px]';
 
 export function DolbyPromotion() {
   return (
@@ -43,14 +44,17 @@ export function DolbyPromotion() {
 export function DolbyPromotionDetail() {
   return (
     <>
-      <p>
+      <p className={`${detailText}`}>
         유통사 최초. SOUND360만의 특별한 아티스트 지원 혜택.
         <br />
-        돌비 애트모스 무료 제작을 통해 곡에 몰입감을 더하고, 프리미엄 사운드
-        경험을 제공합니다.
+        돌비 애트모스 무료 제작을 통해 곡에 몰입감을 더하고,
         <br />
-        공간음향을 적용한 음원은 글로벌 플랫폼에서 별도 태그 지원과 추천
-        알고리즘 강화 혜택을 받을 수 있습니다.
+        프리미엄 사운드 경험을 제공합니다.
+        <br />
+        <br />
+        공간음향을 적용한 음원은 글로벌 플랫폼에서
+        <br />
+        별도 태그 지원과 추천 알고리즘 강화 혜택을 받을 수 있습니다.
       </p>
     </>
   );
@@ -91,7 +95,26 @@ export function ReferralPromotion() {
 export function ReferralPromotionDetail() {
   return (
     <>
-      <p>추천인 제도 프로모션 세부내용</p>
+      <div className='flex flex-col'>
+        <div className='w-full h-full flex flex-col _text-black justify-center items-center mb-3'>
+          <p className={`${detailText}`}>
+            SOUND 360은 아티스트와 협력사들이 새로운 아티스트를 추천하고 함께
+            성장할 수 있도록 <br /> 추천 프로그램 (Referral Program)을 운영하고
+            있습니다.
+            <br />이 프로그램은 추천인에게 보상 혜택을 제공함과 동시에, 아티스트
+            간 상호 협력을 통해 음악 생태계를 확장하는 것을 목표로 합니다.
+          </p>
+        </div>
+        <div
+          className={`w-full h-full flex flex-col _text-black justify-center items-center ${detailText}>`}
+        >
+          <p>추천 프로그램 참여 방법</p>
+          <p>1. 추천 할 아티스트가 추천코드 발급받기</p>
+          <p>2. 추천받은 아티스트에게 전달</p>
+          <p>3. 추천받은 아티스트 가입 및 계약</p>
+          <p>4. 보상 지급</p>
+        </div>
+      </div>
     </>
   );
 }
@@ -144,7 +167,11 @@ export function PlatformPromotion() {
 export function PlatformPromotionDetail() {
   return (
     <>
-      <p>플랫폼 프로모션 세부내용</p>
+      <p className={`${detailText}`}>
+        국내 및 글로벌 주요 플랫폼
+        <br /> Spotify, Apple Music, Melon, Genie 등 <br />
+        국내외 플랫폼에 적합한 플레이리스트 피칭을 제안
+      </p>
     </>
   );
 }
@@ -178,7 +205,10 @@ export function KrPlatformPromotion() {
 export function KrPlatformPromotionDetail() {
   return (
     <>
-      <p>국내 플랫폼 프로모션 세부내용</p>
+      <p className={`${detailText}`}>
+        주요 음원 플랫폼에서 <br />
+        배너 및 페이지 노출 기회 제공
+      </p>
     </>
   );
 }
@@ -209,7 +239,13 @@ export function MagazinePromotion() {
 export function MagazinePromotionDetail() {
   return (
     <>
-      <p>매거진 제안 프로모션 세부내용</p>
+      <p className={`${detailText}`}>
+        아티스트의 음악적 비전, 앨범 제작 과정,
+        <br /> 곡 해석 등을 다룬 콘텐츠 제작을 제안합니다.
+        <br />
+        플랫폼 이용자들에게 곡에 대한 흥미와 연결감을 제공하며, <br />
+        팬덤 형성에 기여합니다.
+      </p>
     </>
   );
 }
@@ -229,7 +265,7 @@ export function SnsPromotion() {
             </p>
           </div>
         </div>
-        <div className='w-full grid grid-cols-3 _bg-red-300 justify-items-center px-5 h-20 py-1'>
+        <div className='max-w-[350px] w-full grid grid-cols-3 _bg-red-300 justify-items-center xl:px-5 h-20 py-1'>
           <div className='relative w-full h-full _bg-white'>
             <Image
               src='/image/instagram-icon.png'
@@ -271,7 +307,10 @@ export function SnsPromotion() {
 export function SnsPromotionDetail() {
   return (
     <>
-      <p>SNS 프로모션 세부내용</p>
+      <p>
+        인스타그램, 틱톡, 페이스북 등 <br />
+        소셜 미디어에서의 곡 홍보
+      </p>
     </>
   );
 }
@@ -304,7 +343,12 @@ export function PressPromotion() {
 export function PressPromotionDetail() {
   return (
     <>
-      <p>뉴스기사 프로모션 세부내용</p>
+      <p>
+        아티스트의 음악적 비전과
+        <br /> 앨범의 주요 메시지를 효과적으로 전달.
+        <br /> 앨범 제작 과정, 트랙 하이라이트, 협업 아티스트 등<br /> 핵심 정보
+        포함
+      </p>
     </>
   );
 }
@@ -338,7 +382,17 @@ export function PlaylistPromotion() {
 export function PlaylistPromotionDetail() {
   return (
     <>
-      <p>유튜브 플레이리스트 프로모션 세부내용</p>
+      <p>
+        유튜브 내 인기 음악 플레이리스트 채널과의 협력을 통해
+        <br />
+        곡이 플레이리스트에 포함될 수 있도록 지원.
+        <br />
+        유튜브의 광범위한 사용자 기반을 활용하여
+        <br />
+        신규 청중과의 접점을 확대.
+        <br />
+        플레이리스트를 통해 음원의 재생 횟수와 인지도를 동시에 상승.
+      </p>
     </>
   );
 }
@@ -373,37 +427,6 @@ export function SmartlinkPromotion() {
 }
 
 export function SmartlinkPromotionDetail() {
-  return (
-    <>
-      <p>스마트링크 프로모션 세부내용</p>
-    </>
-  );
-}
-
-export function LivecoverPromotion() {
-  return (
-    <>
-      <div className='w-full h-full flex flex-col text-black justify-center items-center p-20 gap-3'>
-        <div className={`${title} _bg-black `}>
-          <p>Live Album Cover</p>
-        </div>
-        <div className={`${promotion} leading-tight`}>
-          <p>주요건 - 라이브 커버 제작</p>
-        </div>
-        {/* <div className=' w-[300px] _bg-black h-[430px] overflow-hidden'>
-          <Image
-            src='/image/smartlink-iphone.png'
-            width={300}
-            height={1000}
-            alt='smartlink'
-          />
-        </div> */}
-      </div>
-    </>
-  );
-}
-
-export function LivecoverPromotionDetail() {
   return (
     <>
       <p>스마트링크 프로모션 세부내용</p>
@@ -453,5 +476,42 @@ export function AudiosphrPromotion() {
 }
 
 export function AudiosphrPromotionDetail() {
-  return <></>;
+  return (
+    <>
+      <p className={`${detailText}`}>
+        비전프로 앱 Audiosphr에 곡이 업로드됩니다.
+      </p>
+    </>
+  );
+}
+
+export function LivecoverPromotion() {
+  return (
+    <>
+      <div className='w-full h-full flex flex-col text-black justify-center items-center p-20 gap-3'>
+        <div className={`${title} _bg-black `}>
+          <p>Live Album Cover</p>
+        </div>
+        <div className={`${promotion} leading-tight`}>
+          <p>주요건 - 라이브 커버 제작</p>
+        </div>
+        {/* <div className=' w-[300px] _bg-black h-[430px] overflow-hidden'>
+          <Image
+            src='/image/smartlink-iphone.png'
+            width={300}
+            height={1000}
+            alt='smartlink'
+          />
+        </div> */}
+      </div>
+    </>
+  );
+}
+
+export function LivecoverPromotionDetail() {
+  return (
+    <>
+      <p>스마트링크 프로모션 세부내용</p>
+    </>
+  );
 }

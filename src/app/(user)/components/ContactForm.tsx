@@ -8,11 +8,6 @@ import { RadioGroup, Radio } from '@heroui/radio';
 import { Tooltip } from '@heroui/tooltip';
 import { IoIosInformationCircle } from 'react-icons/io';
 
-const boxShadowStyle = {
-  boxShadow: `inset 0 -1px 4px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.1)`,
-  // `, inset 0 1px 1px rgba(255, 255, 255, 0.1)`,
-};
-
 export default function ContactForm() {
   // const [actionState, formAction] = useFormState(sendEmail, null);
   const consoleForm = () => {
@@ -33,17 +28,14 @@ export default function ContactForm() {
 
   return (
     <>
-      <div
-        style={boxShadowStyle}
-        className='flex justify-center items-center w-full max-w-[840px] bg-[#899fff1a] _bg-[#18181a]  _shadow-big-card-inset rounded-3xl _border-2 _border-[#ffffff14] py-4'
-      >
+      <div className='flex justify-center items-center w-full max-w-[840px]  _bg-[#899fff1a] bg-[#22222251]  backdrop-blur-3xl shadow-card-inset rounded-3xl py-4 z-20'>
         <form
           action={formAction}
           onSubmit={handleSubmit}
-          className='w-full h-full flex flex-col justify-center items-center px-16 py-16 _bg-slate-400  '
+          className='w-full h-full flex flex-col justify-center items-center px-16 py-10 _bg-slate-400 text-[#f8f8f8] '
         >
           {actionState?.message ?? (
-            <h1 className='text-3xl'>음원 유통 신청하기</h1>
+            <h1 className='text-5xl text-[#ffffff] mb-5'>Contact Letter</h1>
           )}
           <div className='flex flex-col w-full _max-w-[1780px] justify-center gap-4 _bg-slate-600 _px-14 pt-10'>
             {/* Name 입력 필드 */}
@@ -140,18 +132,18 @@ export default function ContactForm() {
             <div className='flex justify-center items-center w-full h-full _bg-slate-500'>
               <div className='relative group'>
                 {/* 그라디언트 블러 효과 */}
-                <div className='absolute -inset-0.5 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] rounded-full blur-lg opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100'></div>
+                <div className='absolute -inset-0.5 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] rounded-full blur-md opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100'></div>
 
                 {/* 버튼 */}
                 <button
                   type='submit'
-                  className='relative flex justify-center items-center w-[100px] h-[50px] rounded-full bg-[#f2f2f2] transition-all duration-500 ease-in-out overflow-hidden'
+                  className='relative flex justify-center items-center w-[93px] h-[43px] rounded-full _bg-[#f2f2f2] transition-all duration-500 ease-in-out overflow-hidden '
                 >
                   {/* 내부 그라디언트 배경 */}
-                  <div className='absolute inset-0 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] opacity-0 group-hover:opacity-100 transition-opacity duration-500'></div>
+                  <div className='absolute inset-0 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] _opacity-0 group-hover:opacity-100 transition-opacity duration-500'></div>
 
                   {/* 콘텐츠 */}
-                  <div className='relative z-10 flex flex-col justify-center items-center w-[95px] h-[45px] bg-black rounded-full text-[#f2f2f2] text-center text-[20px]'>
+                  <div className='relative z-10 flex flex-col justify-center items-center w-[90px] h-[40px] bg-[#303030]  rounded-full text-[#f2f2f2] text-center text-[16px]'>
                     <span>전송</span>
                   </div>
                 </button>

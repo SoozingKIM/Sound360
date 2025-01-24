@@ -55,7 +55,6 @@ export default function PromotionList() {
         ease: 'power3.out', // 부드러운 애니메이션 적용
       });
     }),
-    
       { scope: container };
   });
   return (
@@ -79,7 +78,7 @@ export default function PromotionList() {
           detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
         />
       </div>
-      <div className='grid grid-cols-3 gap-4'>
+      <div className='grid xl:grid-cols-3 2md:grid-cols-2 grid-cols-1 gap-4'>
         <div className='box'>
           <PromotionCard
             promotion={<KrPlatformPromotion />}
@@ -104,8 +103,8 @@ export default function PromotionList() {
             detailBg={'bg-[#4325b2] border-2 border-[#ffffff6d]'}
           />
         </div>
-      </div>
-      <div className='grid grid-cols-3 gap-4'>
+        {/* </div> */}
+        {/* <div className='grid xl:grid-cols-3 grid-cols-2 gap-4'> */}
         <div className='box'>
           <PromotionCard
             promotion={<SnsPromotion />}

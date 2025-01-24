@@ -3,7 +3,7 @@ import { IoIosArrowRoundForward } from 'react-icons/io';
 const hoverEvent = `group-hover:delay-[210ms] group-hover:translate-x-0 group-hover:translate-y-2 group-hover:opacity-100 group-hover:transition-all group-hover:duration-400 group-hover:ease-out`;
 export default function ProcessCard({ step, title, description }) {
   return (
-    <div className='relative text-black flex flex-col justify-between bg-[rgb(201,207,236)] rounded-3xl transition-all duration-500 ease-in-out p-4 sm:h-[240px] h-[120px] group hover:flex-[2.5] flex-[1] shadow-lg'>
+    <div className='relative text-black flex flex-col justify-between bg-[rgb(201,207,236)] rounded-3xl transition-all duration-500 ease-in-out p-4 sm:h-[240px] h-[120px] group hover:flex-[2.5] flex-[1] _shadow-lg shadow-card-inset'>
       <div className='flex flex-row items-center justify-between w-full'>
         <div className='flex text-sm'>
           <p>step. {step}</p>

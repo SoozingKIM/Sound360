@@ -1,9 +1,5 @@
 'use client';
 import { useState } from 'react';
-import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default function PromotionCard({
   promotion,
