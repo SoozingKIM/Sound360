@@ -48,11 +48,39 @@ const config: Config = {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(calc(-100% - 96px))' },
         },
+        buttonBlinkPurple: {
+          '0%, 100%': { 
+            backgroundColor: '#000000',
+          },
+          '50%': { 
+            backgroundColor: '#5832E4',
+          },
+        },
+        buttonBlinkMint: {
+          '0%, 100%': { 
+            backgroundColor: '#000000',
+          },
+          '50%': { 
+            backgroundColor: '#00E9F5',
+          },
+        },
+        buttonBlinkGreen: {
+          '0%, 100%': { 
+            backgroundColor: '#000000',
+          },
+          '50%': { 
+            backgroundColor: '#ADFF3E',
+          },
+        }
       },
       animation: {
         spinGradients: 'spinGradients 4s linear infinite',
         scrollWatcher: 'scrollWatcher linear',
         loopScroll: 'loopScroll 20s linear infinite',
+        buttonBlinkPurple: 'buttonBlinkPurple 2s ease-in-out infinite',
+        buttonBlinkMint: 'buttonBlinkMint 2s ease-in-out infinite',
+        buttonBlinkGreen: 'buttonBlinkGreen 2s ease-in-out infinite',
+
       },
     },
   },

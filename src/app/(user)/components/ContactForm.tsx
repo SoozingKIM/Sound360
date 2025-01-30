@@ -28,12 +28,16 @@ export default function ContactForm() {
 
   return (
     <>
-      <div className='flex justify-center items-center w-full max-w-[840px]  _bg-[#899fff1a] bg-[#22222251]  backdrop-blur-3xl shadow-card-inset rounded-3xl py-4 z-20'>
+<div className='relative flex justify-center items-center w-full h-full'>
+     <div className="absolute left-[50%] top-[50%] w-[85vw] h-[90vh] transform -translate-y-[85%] -translate-x-1/2 _-rotate-45 bg-[radial-gradient(closest-corner,_#e6b7fe_20%,_#5049c2_40%,_rgba(58,55,255,0)_50%)] blur-[50px] _rounded-full"></div>
+
+      <div className='flex justify-center items-center w-full max-w-[840px]  _ㄴbg-[#899fff1a] bg-[#22222251]  backdrop-blur-4xl  rounded-3xl p-5 z-20 border-1 border-neutral-100 border-opacity-60 '>
+
         <form
           action={formAction}
           onSubmit={handleSubmit}
-          className='w-full h-full flex flex-col justify-center items-center px-16 py-10 _bg-slate-400 text-[#f8f8f8] '
-        >
+          className='w-full h-full flex flex-col justify-center items-center px-16 py-10 bg-[#222222] text-[#f8f8f8] rounded-3xl'
+          >
           {actionState?.message ?? (
             <h1 className='text-5xl text-[#ffffff] mb-5'>Contact Letter</h1>
           )}
@@ -44,7 +48,7 @@ export default function ContactForm() {
               name='name'
               text='Artist Name *'
               justifyCenter
-            />
+              />
             <div className='grid grid-cols-2 gap-5 w-full'>
               <div className='flex flex-col gap-5 w-full'>
                 <FormInputBox
@@ -53,18 +57,18 @@ export default function ContactForm() {
                   text='Phone *'
                   className='[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'
                   justifyCenter
-                />
+                  />
                 <FormInputBox
                   type='text'
                   name='sns'
                   text='SNS *'
                   justifyCenter
-                />
+                  />
                 <div className='flex flex-col gap-2 items-center pointer-events-auto h-full w-full'>
                   <label
                     htmlFor='text'
                     className={`text-xl ${isTextareaDisabled ? 'text-zinc-600' : ''}`}
-                  >
+                    >
                     PR
                   </label>
                   <textarea
@@ -72,15 +76,15 @@ export default function ContactForm() {
                     name='text'
                     placeholder={
                       name
-                        ? `아티스트 ${name}님에 대한 소개를 해주세요!`
-                        : '아티스트 정보를 먼저 입력해주세요.'
+                      ? `아티스트 ${name}님에 대한 소개를 해주세요!`
+                      : '아티스트 정보를 먼저 입력해주세요.'
                     }
                     disabled={isTextareaDisabled}
                     className={`text-[#c0c0c0] w-96 bg-[#31313171] border-1 p-3 ${
                       isTextareaDisabled ? 'opacity-50 cursor-not-allowed' : ''
                     } h-full w-full resize-none overflow-auto `}
                     tabIndex={0}
-                  />
+                    />
                 </div>
               </div>
               <div className='flex flex-col gap-5'>
@@ -89,7 +93,7 @@ export default function ContactForm() {
                   name='email'
                   text='Email *'
                   justifyCenter
-                />
+                  />
                 <div className='relative'>
                   <div className='absolute top-[40%] right-5 z-[60]'>
                     <Tooltip
@@ -97,7 +101,7 @@ export default function ContactForm() {
                       content={`http:// 혹은 https://를 포함하는 url 형식.`}
                       color='default'
                       className='text-black'
-                    >
+                      >
                       <button>
                         <IoIosInformationCircle />
                       </button>
@@ -108,7 +112,7 @@ export default function ContactForm() {
                     name='music'
                     text='Music URL *'
                     justifyCenter
-                  />
+                    />
                 </div>
 
                 <div className='w-full h-full _bg-white'>
@@ -117,7 +121,7 @@ export default function ContactForm() {
                     size='sm'
                     name='path'
                     onChange={(e) => setSelectedPath(e.target.value)}
-                  >
+                    >
                     <Radio value='buenos-aires'>포털 검색</Radio>
                     <Radio value='sydney'>지인 추천</Radio>
                     <Radio value='san-francisco'>돌비 애트모스 무료 제작</Radio>
@@ -138,7 +142,7 @@ export default function ContactForm() {
                 <button
                   type='submit'
                   className='relative flex justify-center items-center w-[93px] h-[43px] rounded-full _bg-[#f2f2f2] transition-all duration-500 ease-in-out overflow-hidden '
-                >
+                  >
                   {/* 내부 그라디언트 배경 */}
                   <div className='absolute inset-0 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] _opacity-0 group-hover:opacity-100 transition-opacity duration-500'></div>
 
@@ -151,7 +155,8 @@ export default function ContactForm() {
             </div>
           </div>
         </form>
-      </div>
+        </div>
+        </div>
     </>
   );
 }

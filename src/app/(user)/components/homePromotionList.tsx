@@ -25,7 +25,7 @@ export default function HomePromotionList() {
             </p>
           </div>
           <Link href={'/delivery/promotion'}>
-            <button className='px-8 py-3 border-1 rounded-full cursor-pointer hover:bg-[#00E9F5] hover:text-black transition-all duration-500'>
+            <button className='px-8 py-3 border-1 rounded-full cursor-pointer hover:animate-none hover:bg-[#00E9F5] hover:text-black transition-all duration-500 animate-buttonBlinkMint'>
               <p>모든 프로모션 보러가기 ▶︎</p>
             </button>
           </Link>

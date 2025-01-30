@@ -7,7 +7,7 @@ import ProcessList from '../../components/processList';
 export default function Contact() {
   return (
     <>
-      <div className='g-neutral-800 text-white m-0 p-0 flex flex-col w-full h-full justify-center items-center'>
+      <div className='bg-black _bg-neutral-800 text-white m-0 p-0 flex flex-col w-full h-full justify-center items-center'>
         <section className='h-min w-screen flex justify-center items-center py-[160px]'>
           <h1 className='text-6xl text-center '>
             Let's Go To
@@ -15,7 +15,7 @@ export default function Contact() {
             Distrubute Your Music !
           </h1>
         </section>
-        <section className='w-screen flex justify-center _bg-yellow-200 px-[40px] py-[80px] mb-20'>
+        <section className='w-screen flex justify-center _bg-yellow-200 px-[40px] py-[80px] mb-20 bg-black'>
           <ProcessList />
         </section>
 

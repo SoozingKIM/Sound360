@@ -6,6 +6,7 @@ import AccordianList from './accordianList';
 import Button from './faqCategoryBtn';
 
 const category = [
+  { id: 0, name: '전체' },
   { id: 1, name: '발매' },
   { id: 2, name: '정산' },
   { id: 3, name: '마케팅/프로모션' },

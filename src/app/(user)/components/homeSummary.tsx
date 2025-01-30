@@ -41,25 +41,42 @@ export default function HomeSummary() {
 
   useGSAP(() => {
     const boxes = gsap.utils.toArray('.box');
-    boxes.forEach((box) => {
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: box, // 각 개별 요소를 트리거로 설정
-          start: 'top 100%',
-          end: 'bottom 28%',
-          scrub: true,
-          markers: true,
-        },
-      });
 
-      timeline.from(box, {
-        y: 50, // 아래에서 위로 이동
-        opacity: 0.1, // 투명도 0 → 1 (점점 나타남)
-        duration: 1, // 지속시간 (scrub이 true이므로 무시될 수 있음)
-        scrub: true,
-        ease: 'power3.out', // 부드러운 애니메이션 적용
+    boxes.forEach((box, index) => {
+      gsap.from(box, {
+        y: 50 + (index * 80), // 각 박스마다 다른 시작 높이 설정 (100, 150, 200)
+        opacity: 0,
+        // duration: 1,
+        // scrub: true,
+        scrollTrigger: {
+          trigger: box,
+          start: 'top 90%',
+          end: 'top 30%',
+          toggleActions: 'play none none reverse',
+        },
+        delay: index * 0.4 // 시간 간격 유지
       });
     }),
+
+    // boxes.forEach((box) => {
+    //   const timeline = gsap.timeline({
+    //     scrollTrigger: {
+    //       trigger: box, // 각 개별 요소를 트리거로 설정
+    //       start: 'top 90%',
+    //       end: 'top 30%',
+    //       scrub: true,
+    //       markers: true,
+    //     },
+    //   });
+
+    //   timeline.from(box, {
+    //     y: 50, // 아래에서 위로 이동
+    //     opacity: 0, // 투명도 0 → 1 (점점 나타남)
+    //     // duration: 1, // 지속시간 (scrub이 true이므로 무시될 수 있음)
+    //     scrub: true,
+    //     // ease: 'power3.out', // 부드러운 애니메이션 적용
+    //   });
+    // }),
       { scope: container };
   });
 
