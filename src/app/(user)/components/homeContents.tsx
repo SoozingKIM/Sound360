@@ -10,13 +10,13 @@ export default function HomeContents() {
   return (
     <>
       <div className='flex flex-col w-screen h-full snap-y snap-mandatory '>
-        <section 
+        {/* <section 
         // className='w-screen h-screen flex flex-col justify-center items-center snap-y snap-mandatory overflow-y-scroll relative '
         >
           <div className='w-auto h-full snap-start snap-always'>
           <HomeIntro />
           </div>
-        </section>
+        </section> */}
 
         <section className='w-screen _h-0 bg-[#1b1b1b] relative'>
           {/* <div className='h-full w-full absolute top-0 my-20'> */}

@@ -10,32 +10,71 @@ import { useRef } from 'react';
 // gsap.registerPlugin(ScrollTrigger);
 
 export default function NavBar() {
-  const container = useRef();
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
-  useGSAP(
-    () => {
-      gsap.from('.logo', {
-        y: '75vh',
-        scale: 4,
-        yPercent: -10,
-        scrollTrigger: {
-          trigger: '.content',
-          start: 'top bottom',
-          end: 'top center',
-          endTrigger: '.content',
-          scrub: true,
-          markers: true,
-        },
-      });
-    },
-    { scope: container }
-  );
+  // const container = useRef();
+  // gsap.registerPlugin(ScrollTrigger, useGSAP);
+  // useGSAP(
+  //   () => {
+  //     gsap.from('.logo', {
+  //       y: '75vh',
+  //       scale: 4,
+  //       yPercent: -10,
+  //       scrollTrigger: {
+  //         trigger: '.content',
+  //         start: 'top bottom',
+  //         end: 'top center',
+  //         endTrigger: '.content',
+  //         scrub: 3,
+  //         markers: true,
+  //       },
+  //     });
+
+  //     // gsap.to('.content', {
+  //     //   ScrollTrigger: {
+  //     //     trigger: '.content',
+  //     //     start: 'center 50%',
+  //     //     pin: true,
+  //     //     snap: {
+  //     //       snapTo: 'center', // 스냅 위치 (중앙)
+  //     //       duration: 0.5, // 스냅 이동 속도
+  //     //       delay: 0, // 지연 시간 없음
+  //     //       ease: 'power1.inOut',
+  //     //     },
+  //     //     markers: true,
+  //     //   },
+  //     // });
+
+  //     // const tl = gsap
+  //     //   .timeline({
+  //     //     scrollTrigger: {
+  //     //       trigger: 'wrapper',
+  //     //       pin: true,
+  //     //       scrub: 2,
+  //     //       start: 'top top',
+  //     //       end: '+=5000',
+  //     //     },
+  //     //   })
+  //     //   .to('.video', {
+  //     //     clipPath: 'circle(100%)',
+  //     //   });
+  //     // .fromTo(
+  //     //   'h1',
+  //     //   { left: '100vw' },
+  //     //   {
+  //     //     left: -gsap.getProperty('h1', 'width'),
+  //     //   },
+  //     //   '<'
+  //     // );
+  //   },
+  //   { scope: container }
+  // );
   // const menu = ['Promotion', 'Albums', 'Contact'];
   return (
     <>
       {/* <div className='sticky top-0 z-50'> */}
       {/* <div className='fixed top-4'> */}
-      <div ref={container}>
+      <div
+      // className='w-screen h-screen overflow-y-scroll '
+      >
         <div className='w-screen fixed h-[100px] px-10 bg-black flex justify-between items-center z-50'>
           <div>
             <Link
@@ -66,28 +105,19 @@ export default function NavBar() {
             </Link>
           </div>
         </div>
-        <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 z-[60] _w-[800px] h-[100px] w-1/4 max-w-[350px] _bg-slate-400 '>
-          <div className='_logo'>
-            {/* SOUND360 */}
-            <Image
-              src='/logo/360_logo_wordmark_white-01.png'
-              fill
-              objectFit='contain'
-              // height={100}
-              // width={100}
-              alt='홈링크로고'
-              className='logo _scale-[80%]'
-            />
-          </div>
-        </div>
-        <div className='w-screen h-screen bg-black'></div>
-        <div className='relative w-screen h-screen bg-black  content'>
+        <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 z-[60] _w-[800px] h-[100px] w-1/4 _max-w-[350px] _bg-slate-400 '>
+          {/* <div className='_logo'> */}
+          {/* SOUND360 */}
           <Image
-            src='/image/bg-vinyl.jpg'
-            height={400}
-            width={400}
+            src='/logo/360_logo_wordmark_white-01.png'
+            fill
+            objectFit='contain'
+            // height={100}
+            // width={100}
             alt='홈링크로고'
+            className='logo scale-[70%]'
           />
+          {/* </div> */}
         </div>
       </div>
     </>

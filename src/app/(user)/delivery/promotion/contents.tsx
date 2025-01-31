@@ -9,9 +9,9 @@ const detailText = 'text-[14px]';
 export function DolbyPromotion() {
   return (
     <>
-      <div className=' w-full h-full flex flex-col text-black justify-center items-center _p-20 bg-[#0e0e0e] border-2 border-[#ffffff9c] rounded-3xl transition-all duration-500'>
-        <div className='relative h-full w-full z-0 inset-0 m-auto overflow-hidden rounded-3xl'>
-          <div className='rounded-3xl absolute inset-0 m-auto w-full h-full _min-w-[1000px] overflow-hidden bg-white  transform scale-[1] blur-[130px]'>
+      <div className=' w-full h-full flex flex-col text-black justify-center items-center _p-20 bg-[#0e0e0e] border-2 border-[#ffffff9c] _rounded-xl transition-all duration-500'>
+        <div className='relative h-full w-full z-0 inset-0 m-auto overflow-hidden _rounded-xl'>
+          <div className='_rounded-3xl absolute inset-0 m-auto w-full h-full _min-w-[1000px] overflow-hidden bg-white  transform scale-[1] blur-[130px]'>
             <div
               className='absolute w-full h-full inset-0 m-auto bg-gradient-to-r animate-spinGradients'
               style={{
@@ -183,7 +183,7 @@ export function KrPlatformPromotion() {
         <div className={`${title} _bg-black `}>
           <p>Korean Platform</p>
         </div>
-        <div className={`${promotion} leading-tight`}>
+        <div className={`${promotion} leading-tight text-white`}>
           <p>
             주요 배너 및<br />
             페이지 노출 제안
@@ -221,7 +221,7 @@ export function MagazinePromotion() {
           <p>Melon, Genie Music</p>
         </div>
         <div className={`${promotion} leading-tight`}>
-          <p>주요건-매거진 제안</p>
+          <p>매거진 제안</p>
         </div>
         {/* <div className=' w-[300px] _bg-black h-[430px] overflow-hidden'>
           <Image
@@ -437,7 +437,7 @@ export function SmartlinkPromotionDetail() {
 export function AudiosphrPromotion() {
   return (
     <>
-      <div className='w-full h-full flex text-black _justify-center items-end _relative px-10 _py-20  _pb-32 border-2 border-[#ffffff9c] rounded-3xl _bg-sky-700'>
+      <div className='w-full h-full flex text-black _justify-center items-end _relative px-10 _py-20  _pb-32 border-1 border-[#ffffff9c] _rounded-md _bg-sky-700'>
         <div className='w-full _h-full flex flex-col _justify-between _justify-center _bg-fuchsia-300 mb-20'>
           <div className='mb-10'>
             <div className={`${title} _bg-black p-4 pb-5`}>
