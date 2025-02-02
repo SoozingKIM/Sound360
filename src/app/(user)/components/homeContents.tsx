@@ -20,7 +20,7 @@ export default function HomeContents() {
 
         <section className='w-screen _h-0 bg-[#1b1b1b] relative'>
           {/* <div className='h-full w-full absolute top-0 my-20'> */}
-          <HomeSummary />
+          {/* <HomeSummary /> */}
           {/* </div> */}
         </section>
         <section>
@@ -30,7 +30,7 @@ export default function HomeContents() {
                 <HomeContentsSpatial />
               </section>
               <section className='w-full h-screen'>
-                <div className='_bg-slate-500 py-20 bg-black rounded-3xl  _shadow-[10px_10px_18px_#363636,-10px_-10px_18px_#373737]'>
+                <div className='_bg-slate-500 py-20 _bg-black rounded-3xl  _shadow-[10px_10px_18px_#363636,-10px_-10px_18px_#373737]'>
                   <h1 className='_text-6xl mb-10 text-[48px]'>
                     다양한 프로모션
                   </h1>
@@ -48,7 +48,7 @@ export default function HomeContents() {
                   {/* </div> */}
                 </div>
               </section>
-              <div className='_w-screen h-screen flex justify-center items-center flex-col _bg-slate-500 py-20 mb-32'>
+              <div className='_w-screen h-screen flex justify-center items-center flex-col _bg-slate-500 py-20 mb-32 _bg-black'>
                 <h1 className='text-[48px] mb-10'>선급 & 투자 유통 진행</h1>
                 <p className='text-[16px]'>
                   선급 및 투자 유통 진행과 콘텐츠 제작 지원 프로그램을 상시
@@ -63,7 +63,7 @@ export default function HomeContents() {
           </div>
         </section>
         <section>
-          <div className='flex w-screen _h-screen justify-center items-center '>
+          <div className='flex w-screen _h-screen justify-center items-center _bg-black'>
             <div className='flex flex-col w-full max-w-[1440px] h-screen _justify-center items-center _bg-slate-500 pt-20 '>
               <h1 className='text-6xl mb-20'>
                 국내, 해외 120여 개 플랫폼에 유통{' '}
@@ -76,7 +76,7 @@ export default function HomeContents() {
           </div>
         </section>
         <section>
-          <div className='flex justify-center h-screen w-full _bg-slate-300 px-6'>
+          <div className='flex justify-center h-screen w-full _bg-slate-300 px-6 bg-black'>
             <GoToDistribute />
           </div>
         </section>

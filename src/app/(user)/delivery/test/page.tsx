@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 import HomeContents from '../../components/homeContents';
+import HomeSummary from '../../components/homeSummary';
 
 export default function ScrollAnimation() {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -24,7 +25,7 @@ export default function ScrollAnimation() {
           start: 'top bottom',
           end: 'top center',
           endTrigger: '.js-ScrollAnime',
-          scrub: 5,
+          scrub: 2,
           markers: true,
         },
       });
@@ -54,10 +55,11 @@ export default function ScrollAnimation() {
             id: 'pin',
             trigger: '.js-ScrollAnime',
             start: 'top top',
-            endTrigger: 'new',
-            end: 'bottom top',
-            scrub: 1,
+            // endTrigger: '.pin-end',
+            end: '+=1000%',
+            scrub: 2,
             pin: true,
+            pinSpacing: true,
             markers: true,
           },
         })
@@ -65,22 +67,54 @@ export default function ScrollAnimation() {
           opacity: 1,
           filter: 'blur(0px) brightness(1)',
         })
-        .to('.js-ScrollAnime-text', {
-          opacity: 0,
-          filter: 'blur(0px) brightness(1)',
-        })
-        .to('.js-ScrollAnime-text-2', {
+        .to(
+          '.js-ScrollAnime-text',
+          {
+            opacity: 0,
+            filter: 'blur(0px) brightness(1)',
+          },
+          'next'
+        )
+        .to(
+          '.js-ScrollAnime-text-2',
+          {
+            opacity: 1,
+            filter: 'blur(0px) brightness(1)',
+          },
+          'next'
+        )
+        .to(
+          '.js-ScrollAnime-text-2',
+          {
+            opacity: 0,
+            filter: 'blur(0px) brightness(1)',
+          },
+          'disappered'
+        )
+        .to(
+          '.js-ScrollAnime-movie',
+          {
+            clipPath: 'circle(0%)',
+            ease: 'none',
+          },
+          'disappered'
+        )
+        .to('.summary', {
+          scrub: 3,
           opacity: 1,
-          filter: 'blur(0px) brightness(1)',
         })
-        .to('.js-ScrollAnime-movie', {
-          clipPath: 'circle(0%)',
-          ease: 'none',
-        })
-        .to('.js-ScrollAnime-text-2', {
-          opacity: 0,
-          filter: 'blur(0px) brightness(1)',
-        });
+        .to('.scroll-end', { opacity: 1, duration: 1 });
+      //   gsap.to('.summary', {
+      //     scrollTrigger: {
+      //       trigger: '.summary',
+      //       start: 'top center', // 화면 중앙에 닿을 때 시작
+      //       end: '+=200%', // 추가로 200% 스크롤 길이 동안 고정
+      //       scrub: 3,
+      //       pin: true, // `.summary`를 고정시켜 오래 보이게 함
+      //       markers: true,
+      //     },
+      //     opacity: 1,
+      //   });
     },
     { scope: containerRef } // ✅ `scope`를 활용하여 GSAP 컨텍스트 최적화
   );
@@ -93,7 +127,7 @@ export default function ScrollAnimation() {
       <div className='w-screen fixed h-[100px] px-10 bg-black flex justify-between items-center z-50'>
         <div>
           <Link
-            className=' text-white mx-1 px-4 _py-6 text-[12px]'
+            className=' text-white mx-1 px-4 _py-6 text-[12px] font-'
             href={`/delivery/promotion`}
           >
             PROMOTION
@@ -138,7 +172,7 @@ export default function ScrollAnimation() {
 
       {/* Section 02 (애니메이션 적용) */}
       <div className='js-ScrollAnime _absolute w-full h-screen flex justify-center items-center _bg-[#DABCB0] content'>
-        <div className='h-screen flex flex-col justify-between'>
+        <div className='h-screen flex _flex-col _justify-between'>
           {/* 페이지 이미지 */}
           <div className='w-full relative overflow-hidden mx-auto h-screen'>
             {/* 페이지 이미지 타이틀 */}
@@ -156,10 +190,16 @@ export default function ScrollAnimation() {
             <h2 className='text-white text-[4.5rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)]'>
               Second
             </h2>
+            {/* Summary Section */}
+            <div className='summary opacity-0 absolute inset-0 z-10 w-full h-full '>
+              <HomeSummary />
+              {/* 스크롤 길이를 늘리는 빈 div 추가 */}
+            </div>
+            {/* <div className='w-full h-[150vh] scroll-end z-0 bg-transparent'></div> */}
             {/* 동영상 배경 */}
             <div className='w-full h-screen'>
               <video
-                className='js-ScrollAnime-movie w-full h-screen _top-0 _left-1/2  object-cover [clip-path:circle(0%)]'
+                className='js-ScrollAnime-movie w-full h-screen object-cover [clip-path:circle(0%)] '
                 autoPlay
                 loop
                 muted
@@ -177,7 +217,7 @@ export default function ScrollAnimation() {
           </div> */}
         </div>
       </div>
-      <div className='w-screen h-1/2 bg-orange-400 new'></div>
+      {/* <div className='w-screen h-screen bg-orange-400 new'></div> */}
       <HomeContents />
     </div>
   );
