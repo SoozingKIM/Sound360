@@ -22,6 +22,7 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
+        // dm_mono: ['var(--font-dm-mono'],
         polysansBulky: ['var(--font-polysans-bulky)'],
         polysansMedian: ['var(--font-polysans-median)'],
         polysansNeutral: ['var(--font-polysans-neutral)'],
@@ -49,29 +50,29 @@ const config: Config = {
           '100%': { transform: 'translateX(calc(-100% - 96px))' },
         },
         buttonBlinkPurple: {
-          '0%, 100%': { 
+          '0%, 100%': {
             backgroundColor: '#000000',
           },
-          '50%': { 
+          '50%': {
             backgroundColor: '#5832E4',
           },
         },
         buttonBlinkMint: {
-          '0%, 100%': { 
+          '0%, 100%': {
             backgroundColor: '#000000',
           },
-          '50%': { 
+          '50%': {
             backgroundColor: '#00E9F5',
           },
         },
         buttonBlinkGreen: {
-          '0%, 100%': { 
+          '0%, 100%': {
             backgroundColor: '#000000',
           },
-          '50%': { 
+          '50%': {
             backgroundColor: '#ADFF3E',
           },
-        }
+        },
       },
       animation: {
         spinGradients: 'spinGradients 4s linear infinite',
@@ -80,7 +81,6 @@ const config: Config = {
         buttonBlinkPurple: 'buttonBlinkPurple 2s ease-in-out infinite',
         buttonBlinkMint: 'buttonBlinkMint 2s ease-in-out infinite',
         buttonBlinkGreen: 'buttonBlinkGreen 2s ease-in-out infinite',
-
       },
     },
   },

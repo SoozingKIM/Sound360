@@ -9,7 +9,7 @@ export default function Contact() {
     <>
       <div className='bg-black _bg-neutral-800 text-white m-0 p-0 flex flex-col w-full h-full justify-center items-center'>
         <section className='w-screen h-[70vh] flex justify-center items-center pt-[160px]'>
-          <h1 className='text-6xl text-center '>
+          <h1 className='text-[80px] text-center font-polysansBulky '>
             Let's Go To
             <br />
             Distrubute Your Music !
@@ -25,17 +25,17 @@ export default function Contact() {
             아아아아아아아아아아아아 */}
           </div>
           <div className='relative flex flex-col items-center justify-center h-screen w-full'>
-            <h1 className='absolute top-0'>Contact Letter</h1>
+            {/* <h1 className='absolute top-0'>Contact Letter</h1> */}
             <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[1000px] max-h-[900px] w-2/3 h-3/4 _bg-[#8212e47c] bg-[#5832E4] _opacity-50 blur-[30vh] z-10'></div>
             <div className='absolute  top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[600px] max-h-[500px] w-1/3 h-1/2 bg-[#ffffffee] opacity-50 blur-[30vh] z-10'></div>
             <ContactForm />
           </div>
         </section>
-        <section className='w-screen h-full flex justify-center _bg-orange-200 2md:px-[40px] py-[40px] px-[20px] mb-20'>
+        <section className='w-screen h-full flex justify-center _bg-orange-200 2md:px-[40px] py-[40px] px-[20px] m-28 mb-60'>
           <CompanyInfo />
         </section>
 
-        <section className='w-full h-full flex bg-zinc-800 py-40 px-10 rounded-t-[50px]'>
+        <section className='w-full h-full flex bg-[#101010] py-40 px-10 _rounded-t-[50px]'>
           <Faq />
         </section>
       </div>

@@ -85,7 +85,7 @@ export default function NavBar() {
             </Link>
             <Link
               className=' text-white mx-1 px-4 _py-6 text-[12px]'
-              href={`/delivery/promotion`}
+              href={`/delivery/albums`}
             >
               ALBUMS
             </Link>
@@ -93,13 +93,13 @@ export default function NavBar() {
           <div>
             <Link
               className=' text-white mx-1 px-4 _py-6 text-[12px]'
-              href={`/delivery/promotion`}
+              href={`/delivery/contact`}
             >
               CONTACT
             </Link>
             <Link
               className=' text-white mx-1 px-4 _py-6 text-[12px]'
-              href={`/delivery/promotion`}
+              href={`/delivery/`}
             >
               EMPTY
             </Link>
@@ -108,15 +108,17 @@ export default function NavBar() {
         <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 z-[60] _w-[800px] h-[100px] w-1/4 _max-w-[350px] _bg-slate-400 '>
           {/* <div className='_logo'> */}
           {/* SOUND360 */}
-          <Image
-            src='/logo/360_logo_wordmark_white-01.png'
-            fill
-            objectFit='contain'
-            // height={100}
-            // width={100}
-            alt='홈링크로고'
-            className='logo scale-[70%]'
-          />
+          <Link href={'/delivery/test'}>
+            <Image
+              src='/logo/360_logo_wordmark_white-01.png'
+              fill
+              objectFit='contain'
+              // height={100}
+              // width={100}
+              alt='홈링크로고'
+              className='logo scale-[70%]'
+            />
+          </Link>
           {/* </div> */}
         </div>
       </div>

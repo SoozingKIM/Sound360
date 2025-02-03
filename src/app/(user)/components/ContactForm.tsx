@@ -30,14 +30,14 @@ export default function ContactForm() {
     <>
       <div className='relative flex justify-center items-center w-full h-full'>
         <div className='absolute left-[50%] top-[50%] w-[85vw] h-[90vh] transform -translate-y-[85%] -translate-x-1/2 _-rotate-45 bg-[radial-gradient(closest-corner,_#e6b7fe_20%,_#5049c2_40%,_rgba(58,55,255,0)_50%)] blur-[50px] _rounded-full'></div>
-        <div className='absolute flex w-full _left-[50%] top-10 -translate-y-[10%] justify-center text-6xl z-20'>
+        <div className='absolute flex w-full _left-[50%] top-12 _-translate-y-[10%] justify-center text-6xl z-20 font-polysansNeutral'>
           <h1>Contact Letter</h1>
         </div>
-        <div className='flex justify-center items-center w-full max-w-[840px]  _ㄴbg-[#899fff1a] bg-[#22222251]  backdrop-blur-4xl  rounded-3xl p-5 z-20 border-1 border-neutral-100 border-opacity-60 '>
+        <div className='flex justify-center items-center w-full max-w-[800px]  _ㄴbg-[#899fff1a] bg-[#11111115]  backdrop-blur-4xl  rounded-3xl p-5 z-20 border-1 border-neutral-100 border-opacity-60 '>
           <form
             action={formAction}
             onSubmit={handleSubmit}
-            className='w-full h-full flex flex-col justify-center items-center px-16 py-10 bg-[#222222] text-[#f8f8f8] rounded-3xl'
+            className='w-full h-full flex flex-col justify-center items-center px-16 py-10 bg-[#090909e9] text-[#f8f8f8] rounded-3xl '
           >
             {/* {actionState?.message ?? (
             <h1 className='text-5xl text-[#ffffff] mb-5'>Contact Letter</h1>

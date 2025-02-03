@@ -59,7 +59,7 @@ export default function PromotionList() {
   });
   return (
     <div
-      className='flex flex-col w-full max-w-[1280px] h-full p-4 pt-24 justify-center _bg-red-700 _opacity-35'
+      className='flex flex-col w-full max-w-[1280px] h-full p-4 sm:px-2 pt-24 justify-center _bg-red-700 _opacity-35'
       ref={container}
     >
       <div className='box'>

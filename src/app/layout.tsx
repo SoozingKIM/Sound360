@@ -1,8 +1,11 @@
 import { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { DM_Mono } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
+
+const dm_mono = DM_Mono({ weight: ['300', '400', '500'], subsets: ['latin'],variable:'--font-dm-mono' });
 
 const polysansBulky = localFont({
   src: [
@@ -64,11 +67,10 @@ interface RootLayoutProps {
 }
 
 export default function RootLayout({ children }: RootLayoutProps) {
-  
   return (
     <html
       lang='en'
-      className={`w-screen h-screen ${polysansBulky.className} ${polysansBulky.variable} ${polysansNeutral.className} ${polysansNeutral.variable} ${polysansMedian.variable} ${polysansMedian.className} ${polysansSlim.className} ${polysansSlim.variable}`}
+      className={`w-screen h-screen ${dm_mono.className}  ${polysansBulky.className} ${polysansBulky.variable} ${polysansNeutral.className} ${polysansNeutral.variable} ${polysansMedian.variable} ${polysansMedian.className} ${polysansSlim.className} ${polysansSlim.variable}`}
     >
       <body className='m-0 p-0'>
         <Providers>{children}</Providers>
