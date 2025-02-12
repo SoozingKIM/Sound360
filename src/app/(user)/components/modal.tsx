@@ -1,16 +1,8 @@
 'use client';
 
-// import { FaDoorClosed } from 'react-icons/fa';
-// import { LuShieldClose } from 'react-icons/lu';
+import { IoCloseSharp } from 'react-icons/io5';
 import { useRouter } from 'next/navigation';
-import {
-  useCallback,
-  useRef,
-  useEffect,
-  MouseEventHandler,
-  DispatchWithoutAction,
-} from 'react';
-// import { Button } from './ui/button';
+import { useCallback, useRef, useEffect, DispatchWithoutAction } from 'react';
 
 export default function Modal({
   toggle,
@@ -29,18 +21,17 @@ export default function Modal({
     else router.back();
   }, [toggle, router]);
 
-  const onClick: MouseEventHandler = useCallback(
-    (e) => {
-      if (e.target === overlay.current || e.target === wrapper.current) {
-        if (onDismiss) onDismiss();
-      }
-    },
-    [onDismiss, overlay, wrapper]
-  );
+  // const onClick: MouseEventHandler = useCallback(
+  //   (e) => {
+  //     if (e.target === overlay.current || e.target === wrapper.current) {
+  //       if (onDismiss) onDismiss();
+  //     }
+  //   },
+  //   [onDismiss, overlay, wrapper]
+  // );
 
   const onKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      // console.log('&&&&&&>>', e.key);
       if (e.key === 'Escape') onDismiss();
     },
     [onDismiss]
@@ -54,38 +45,21 @@ export default function Modal({
   return (
     <div
       ref={overlay}
-      className='fixed z-10 left-0 right-0 top-0 bottom-0 mx-auto bg-black/60 p-10'
-      onClick={onClick}
+      className='fixed h-full w-full z-[999] left-0 right-0 top-0 bottom-0 mx-auto bg-black/60 p-4 backdrop-blur-[3px]'
     >
       <div
         ref={wrapper}
-        className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 sm:w-10/12 md:w-8/12 lg:w-2/5 p-6'
+        className='absolute flex justify-center items-center w-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-4 _bg-sky-400 '
       >
-        <div>
-          {/* <span
-            onClick={toggle}
-            className='hidden sm:inline-block sm:align-middle sm:h-screen'
-            aria-hidden='true'
+        <div className='relative bg-[#f2f2f2] border-1 border-[#00000012] flex flex-col justify-center items-center rounded-xl px-4 py-4 sm:px-10 h-full lg:w-[650px] md:w-[550px] sm:w-[450px] w-full'>
+          {children}
+          <button
+            onClick={onDismiss}
+            type='button'
+            className='absolute top-4 left-4 flex justify-center items-center h-[13px] w-[13px] bg-[#454545] rounded-full hover:bg-purple '
           >
-            &#8203;
-          </span> */}
-
-          <div className='bg-gray-50 px-4 py-3 sm:px-6'>
-            {children}
-            <button onClick={onDismiss} type='button' className='btn-primary'>
-              닫기
-            </button>
-            {/* <Button
-              variant='outline'
-              onClick={onDismiss}
-              className='text-slate-500'
-            >
-              <FaDoorClosed /> Close
-            </Button>
-            <Button variant='outline' size='icon' onClick={onDismiss}>
-              <LuShieldClose className='h-4 w-4' />
-            </Button> */}
-          </div>
+            <IoCloseSharp className='opacity-0 hover:opacity-100 text-sm text-zinc-200 ' />
+          </button>
         </div>
       </div>
     </div>

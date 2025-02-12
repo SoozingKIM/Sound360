@@ -1,29 +1,40 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-// import { ReactLenis } from 'lenis/react';
+import { useEffect } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { HeroUIProvider } from "@heroui/react";
+import { HeroUIProvider } from '@heroui/react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  // const container = useRef(null);
-  // useEffect(() => {
-  //   // const lenis = new Lenis();
-  //   // lenis.on('scroll', ScrollTrigger.update);
+  useEffect(() => {
+    // const lenis = new Lenis();
+    // lenis.on('scroll', ScrollTrigger.update);
 
-  //   // gsap.ticker.add((time) => {
-  //   //   lenis.raf(time * 1000);
-  //   // });
+    // gsap.ticker.add((time) => {
+    //   lenis.raf(time * 1000);
+    // });
 
-  //   // gsap.ticker.lagSmoothing(0);
-  //   const lenis = new Lenis();
-  //   function raf(time: number) {
-  //     lenis.raf(time);
-  //     requestAnimationFrame(raf);
-  //   }
+    // gsap.ticker.lagSmoothing(0);
 
-  //   requestAnimationFrame(raf);
-  // }, []);
+    const lenis = new Lenis();
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      lenis.destroy();
+      gsap.ticker.remove(lenis.raf);
+    };
+  }, []);
+
   return <HeroUIProvider>{children}</HeroUIProvider>;
 }

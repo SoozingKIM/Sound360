@@ -8,7 +8,7 @@ export default function AlbumList({ albums, isLoaded }) {
   return (
     <>
       {albums.map((album) => (
-        <Album content={album} isLoaded={isLoaded} />
+        <Album key={album.album_upc} content={album} isLoaded={isLoaded} />
       ))}
     </>
   );

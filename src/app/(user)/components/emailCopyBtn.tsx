@@ -15,7 +15,7 @@ export default function EmailCopyBtn() {
   return (
     <>
       <button
-        className='px-8 py-3 border-1 rounded-full cursor-pointer hover:animate-none hover:bg-[#ADFF3E] hover:text-black transition-all duration-500 animate-buttonBlinkGreen'  
+        className='px-8 py-3 border-1 rounded-full cursor-pointer text-content hover:animate-none hover:bg-[#ADFF3E] hover:text-black transition-all duration-500 animate-buttonBlinkGreen'
         onClick={handleCopy}
       >
         <p>문의 하러 가기 📋</p>

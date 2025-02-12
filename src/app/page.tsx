@@ -1,184 +1,164 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-// import { ReactLenis } from 'lenis/react';
-import Lenis from 'lenis';
+import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-// import Image from 'next/image';
-// import NavBar from '@/components/navbar';
+import Image from 'next/image';
 import Link from 'next/link';
-import Footer from '@/app/(user)/components/footer';
+import HomeContents from './(user)/components/homeContents';
+import HomeSummary from './(user)/components/homeSummary';
+import NavBar from './(user)/components/navbar';
 
-export default function Home() {
-  const container = useRef(null);
-  useEffect(() => {
-    const lenis = new Lenis();
-    lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-
-    gsap.ticker.lagSmoothing(0);
-    // const lenis = new Lenis();
-    // function raf(time: number) {
-    //   lenis.raf(time);
-    //   requestAnimationFrame(raf);
-    // }
-
-    // requestAnimationFrame(raf);
-  }, []);
-
+export default function ScrollAnimation() {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
+  const containerRef = useRef(null);
+
   useGSAP(
     () => {
-      gsap.to('.a', {
-        scrollTrigger: '.a', // start the animation when ".box" enters the viewport (once)
-        x: 100,
+      // ✅ 첫 번째 애니메이션: `.js-ScrollAnime-movie`의 clip-path 변화
+      gsap.from('.logo', {
+        y: '75vh',
+        scale: 4,
+        yPercent: -10,
+        scrollTrigger: {
+          trigger: '.js-ScrollAnime',
+          start: 'top bottom',
+          end: 'top center',
+          endTrigger: '.js-ScrollAnime',
+          scrub: 2,
+          // markers: true,
+        },
       });
-      gsap.to('.b', {
-        scrollTrigger: '.b', // start the animation when ".box" enters the viewport (once)
-        x: 100,
-      });
-      gsap.from('.c', {
-        opacity: 0,
-        y: 400,
-        duration: 1,
-      });
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            // id: 'scale',
+            // trigger: '.section01',
+            trigger: '.video-start',
+            start: '40% top',
+            endTrigger: '.js-ScrollAnime',
+            end: 'center top',
+            scrub: 3,
+            // markers: true,
+          },
+        })
+        .to('.js-ScrollAnime-movie', {
+          clipPath: 'circle(100%)',
+          ease: 'none',
+        });
+
+      // ✅ 두 번째 애니메이션: `.js-ScrollAnime-text` 나타나기 + 핀 고정
+      gsap
+        .timeline({
+          scrollTrigger: {
+            id: 'pin',
+            trigger: '.js-ScrollAnime',
+            start: 'top top',
+            // endTrigger: '.pin-end',
+            end: '+=700%',
+            scrub: 2,
+            pin: true,
+            pinSpacing: true,
+            // markers: true,
+          },
+        })
+        .to('.js-ScrollAnime-text', {
+          opacity: 1,
+          filter: 'blur(0px) brightness(1)',
+        })
+        .to(
+          '.js-ScrollAnime-text',
+          {
+            opacity: 0,
+            filter: 'blur(0px) brightness(1)',
+          },
+          'next'
+        )
+        .to(
+          '.js-ScrollAnime-text-2',
+          {
+            opacity: 1,
+            filter: 'blur(0px) brightness(1)',
+          },
+          'next'
+        )
+        .to(
+          '.js-ScrollAnime-text-2',
+          {
+            opacity: 0,
+            filter: 'blur(0px) brightness(1)',
+          },
+          'disappered'
+        )
+        .to(
+          '.js-ScrollAnime-movie',
+          {
+            clipPath: 'circle(0%)',
+            ease: 'none',
+          },
+          'disappered'
+        )
+        .to('.summary', {
+          scrub: 3,
+          opacity: 1,
+        });
     },
-    {
-      scope: container,
-    }
+    { scope: containerRef } // ✅ `scope`를 활용하여 GSAP 컨텍스트 최적화
   );
 
   return (
-    <>
-      {/* <NavBar //>/ */}
-      <video
-        autoPlay
-        width='100%'
-        height='100%'
-        preload='auto'
-        muted
-        loop
-        className='absolute top-0 left-0 object-cover z-[-1]'
-      >
-        <source src='/video/video.mp4' type='video/mp4' />
-      </video>
-      <div className='flex flex-col w-full h-screen justify-center items-center bg-black bg-opacity-40'>
-        {/* <Image
-          src="/logo/Audiosphere_signature-white.png"
-          width={174}
-          height={30}
-          alt="main-logo"
-        ></Image> */}
-
-        <h1 className='font-polysansBulky text-[5rem] normal  _italic text-white m-0'>
-          SOUND360
-        </h1>
-        <div className='flex gap-52 m-20'>
-          <Link
-            className='flex justify-center items-center w-32 h-10 rounded-md no-underline text-yellow-300 bg-white/40 backdrop-blur-sm '
-            href='https://www.sound360studio.com/'
-            // as="/studio"
-          >
-            Sutdio
-          </Link>
-          <Link
-            className='flex justify-center items-center w-32 h-10 rounded-md no-underline text-yellow-300 bg-white/40 backdrop-blur-sm '
-            href='/delivery'
-          >
-            유통
-          </Link>
+    <div
+      ref={containerRef}
+      className='w-screen h-auto _overflow-x-hidden relative '
+    >
+      <NavBar />
+      <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 z-[60] _w-[800px] h-[80px] w-1/4 _max-w-[350px] _bg-slate-400 '>
+        <Link href={`/`}>
+          <Image
+            src='/logo/360_logo_wordmark_white.webp'
+            fill
+            alt='홈링크로고'
+            className='logo scale-[70%] object-contain'
+          />
+        </Link>
+      </div>
+      <div className='relative w-screen h-screen bg-black video-start '></div>
+      <div className='js-ScrollAnime _absolute w-full h-screen flex justify-center items-center _bg-[#DABCB0] content z-[100]'>
+        <div className='h-screen flex '>
+          <div className='w-full relative overflow-hidden mx-auto h-screen '>
+            <h2 className='text-white text-[2rem] text-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)]'>
+              <p>
+                SOUND360은
+                <br />
+                오디오가이의 세계 최초 공간음향 전문 유통 브랜드로,
+                <br />
+                돌비 애트모스 기반의 공간음향 기술을 통해
+                <br />
+                아티스트의 음악적 비전을 실현합니다.
+              </p>
+            </h2>
+            <h2 className='text-white text-[4.5rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)]'>
+              Second
+            </h2>
+            <div className='summary opacity-0 absolute inset-0 _z-10 w-full h-full'>
+              <HomeSummary />
+            </div>
+            <div className='w-full h-screen  z-[100]'>
+              <video
+                className='js-ScrollAnime-movie w-full h-screen object-cover [clip-path:circle(0%)] '
+                autoPlay
+                loop
+                muted
+              >
+                <source src='/video/video.mp4' type='video/mp4' />
+              </video>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div className='flex justify-center items-center h-48 w-full bg-yellow-100'>
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-      </div>
-      <div className='flex justify-center items-center h-48 w-full bg-yellow-200'>
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-      </div>
-      <div className='flex justify-center items-center h-48 w-full bg-yellow-300'>
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-        우리의 장점은 이것 저것 어쩌구 저쩌구 입니다. <br />
-      </div>
-
-      <div ref={container}>
-        <div
-          className='a w-96 h-96 bg-slate-500 flex justify-center items-center mb-24 '
-          ref={container}
-        >
-          a
-        </div>
-        <div
-          className='b w-96 h-96 bg-slate-200 flex justify-center items-center mb-24'
-          ref={container}
-        >
-          b
-        </div>
-        <div className='c w-96 h-96 bg-slate-800 flex justify-center items-center mb-24'>
-          c
-        </div>
-      </div>
-      <Footer />
-    </>
+      <HomeContents />
+    </div>
   );
-}
-
-//{' '}
-{
-  /* <p className="font-polysansBulky  text-9xl  italic">AUDIOSPHERE</p> */
-}
-//{' '}
-{
-  /* <p className="font-polysansMedian text-4xl normal text-white">PolySans</p>
-    // <p className="font-polysansMedian  text-4xl  italic text-white">
-    //   PolySans
-    // </p>
-    // <p className="font-polysansNeutral text-4xl normal text-white">
-    //   PolySans
-    // </p>
-    // <p className="font-polysansNeutral  text-4xl  italic text-white">
-    //   PolySans
-    // </p>
-    // <p className="font-polysansSlim text-4xl normal text-white">PolySans</p>
-    // <p className="font-polysansSlim  text-4xl  italic text-white">PolySans</p> */
-}
-//{' '}
-{
-  /*
-    // <div className="flex flex-col " ref={container}>
-    //   <header className="header">
-    //     <h1 className="title">ScrollTrigger</h1>
-    //     <button className="button">Jump to C</button>
-    //   </header>
-    //   <div
-    //     className="a w-96 h-96 bg-slate-500 flex justify-center items-center mb-24 "
-    //     ref={container}
-    //   >
-    //     a
-    //   </div>
-    //   <div
-    //     className="b w-96 h-96 bg-slate-200 flex justify-center items-center mb-24"
-    //     ref={container}
-    //   >
-    //     b
-    //   </div>
-    //   <div className="c w-96 h-96 bg-slate-800 flex justify-center items-center mb-24">
-    //     c
-    //   </div>
-    //   <div className="line"></div>
-    // </div> */
 }

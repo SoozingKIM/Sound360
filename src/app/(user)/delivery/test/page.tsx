@@ -124,7 +124,7 @@ export default function ScrollAnimation() {
       ref={containerRef}
       className='w-screen h-auto _overflow-x-hidden relative'
     >
-      <div className='w-screen fixed h-[100px] px-10 bg-black flex justify-between items-center z-50 _font-dm_mono'>
+      <div className='w-screen fixed h-[100px] px-10 bg-black flex justify-between items-center z-50'>
         <div>
           <Link
             className=' text-white mx-1 px-4 _py-6 text-[12px] font-'
@@ -134,7 +134,7 @@ export default function ScrollAnimation() {
           </Link>
           <Link
             className=' text-white mx-1 px-4 _py-6 text-[12px]'
-            href={`/delivery/albums`}
+            href={`/delivery/promotion`}
           >
             ALBUMS
           </Link>
@@ -142,13 +142,13 @@ export default function ScrollAnimation() {
         <div>
           <Link
             className=' text-white mx-1 px-4 _py-6 text-[12px]'
-            href={`/delivery/contact`}
+            href={`/delivery/promotion`}
           >
             CONTACT
           </Link>
           <Link
             className=' text-white mx-1 px-4 _py-6 text-[12px]'
-            href={`/delivery/`}
+            href={`/delivery/promotion`}
           >
             EMPTY
           </Link>

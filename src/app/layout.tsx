@@ -1,61 +1,8 @@
 import { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
-import { DM_Mono } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
-
-const dm_mono = DM_Mono({ weight: ['300', '400', '500'], subsets: ['latin'],variable:'--font-dm-mono' });
-
-const polysansBulky = localFont({
-  src: [
-    {
-      path: './fonts/local/PolySansTrial-Bulky.otf',
-      style: 'normal',
-    },
-    {
-      path: './fonts/local/PolySansTrial-BulkyItalic.otf',
-      style: 'italic',
-    },
-  ],
-  variable: '--font-polysans-bulky',
-});
-
-const polysansMedian = localFont({
-  src: [
-    { path: './fonts/local/PolySansTrial-Median.otf', style: 'normal' },
-    {
-      path: './fonts/local/PolySansTrial-MedianItalic.otf',
-      style: 'italic',
-    },
-  ],
-  variable: '--font-polysans-median',
-});
-
-const polysansNeutral = localFont({
-  src: [
-    {
-      path: './fonts/local/PolySansTrial-Neutral.otf',
-      style: 'normal',
-    },
-    {
-      path: './fonts/local/PolySansTrial-NeutralItalic.otf',
-      style: 'italic',
-    },
-  ],
-  variable: '--font-polysans-neutral',
-});
-
-const polysansSlim = localFont({
-  src: [
-    { path: './fonts/local/PolySansTrial-Slim.otf', style: 'normal' },
-    {
-      path: './fonts/local/PolySansTrial-SlimItalic.otf',
-      style: 'italic',
-    },
-  ],
-  variable: '--font-polysans-slim',
-});
+import { getFontClasses } from '@/lib/fonts';
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -68,11 +15,8 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html
-      lang='en'
-      className={`w-screen h-screen ${dm_mono.className}  ${polysansBulky.className} ${polysansBulky.variable} ${polysansNeutral.className} ${polysansNeutral.variable} ${polysansMedian.variable} ${polysansMedian.className} ${polysansSlim.className} ${polysansSlim.variable}`}
-    >
-      <body className='m-0 p-0'>
+    <html lang='ko' className={`w-screen h-screen ${getFontClasses()}`}>
+      <body className='m-0 p-0 bg-black'>
         <Providers>{children}</Providers>
       </body>
     </html>

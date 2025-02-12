@@ -1,164 +1,31 @@
-'use client';
-import Image from 'next/image';
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
+import CarouselImg from './carouselImg';
 
 export default function DspCarousel() {
   return (
     <>
-      <div className='flex gap-24 w-full h-[80px] overflow-hidden group bg-[#ffffff42] py-4 group '>
-        <div className='flex _relative _w-full h-full _bg-slate-300 gap-24 animate-loopScroll  group-hover:paused'>
-          <Image
-            src='/dsp-logos/tidal.svg'
-            alt='tidal'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/spotify.svg'
-            alt='spotify'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/apple-music.svg'
-            alt='apple-music'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            // fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-
-          <Image
-            src='/dsp-logos/youtube-music.png'
-            alt='youtube-music'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/melon.png'
-            alt='melon'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/flo.png'
-            alt='flo'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/vibe.svg'
-            alt='vibe'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/genie.png'
-            alt='genie'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
+      <div className='flex gap-24 w-full md:h-[80px] sm:h-[60px] h-[50px] overflow-hidden group bg-[#ffffff42] sm:py-4 py-3 group md:scale-100 _scale-80'>
+        <div className='flex h-full gap-24 animate-loopScroll group-hover:paused'>
+          <CarouselImg path='/dsp-logos/tidal.svg' alt='tidal' />
+          <CarouselImg path='/dsp-logos/spotify.svg' alt='spotify' />
+          <CarouselImg path='/dsp-logos/apple-music.svg' alt='apple' />
+          <CarouselImg path='/dsp-logos/youtube-music.webp' alt='youtube' />
+          <CarouselImg path='/dsp-logos/melon.webp' alt='melon' />
+          <CarouselImg path='/dsp-logos/flo.webp' alt='flo' />
+          <CarouselImg path='/dsp-logos/vibe.svg' alt='vibe' />
+          <CarouselImg path='/dsp-logos/genie.webp' alt='genie' />
         </div>
         <div
-          className='flex _relative _w-full h-full _bg-slate-300 gap-24 animate-loopScroll  group-hover:paused'
+          className='flex h-full gap-24 animate-loopScroll group-hover:paused'
           aria-hidden='true'
         >
-          <Image
-            src='/dsp-logos/tidal.svg'
-            alt='tidal'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/spotify.svg'
-            alt='spotify'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/apple-music.svg'
-            alt='apple-music'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            // fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/youtube-music.png'
-            alt='youtube-music'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-
-          <Image
-            src='/dsp-logos/melon.png'
-            alt='melon'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/flo.png'
-            alt='flo'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/vibe.svg'
-            alt='vibe'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
-          <Image
-            src='/dsp-logos/genie.png'
-            alt='genie'
-            width={300}
-            height={100}
-            className='max-w-none _bg-slate-500 w-auto'
-            //   fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
-          />
+          <CarouselImg path='/dsp-logos/tidal.svg' alt='tidal' />
+          <CarouselImg path='/dsp-logos/spotify.svg' alt='spotify' />
+          <CarouselImg path='/dsp-logos/apple-music.svg' alt='apple' />
+          <CarouselImg path='/dsp-logos/youtube-music.webp' alt='youtube' />
+          <CarouselImg path='/dsp-logos/melon.webp' alt='melon' />
+          <CarouselImg path='/dsp-logos/flo.webp' alt='flo' />
+          <CarouselImg path='/dsp-logos/vibe.svg' alt='vibe' />
+          <CarouselImg path='/dsp-logos/genie.webp' alt='genie' />
         </div>
       </div>
     </>

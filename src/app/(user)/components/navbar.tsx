@@ -1,158 +1,95 @@
 'use client';
 
-import { useGSAP } from '@gsap/react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef } from 'react';
+import { useState } from 'react';
+import { IoCloseSharp } from 'react-icons/io5';
 
-// gsap.registerPlugin(ScrollTrigger);
+const menu = 'text-white mx-1 px-4 text-[14px] font-thin';
+const menu_md =
+  'flex justify-center items-center w-screen h-14 _bg-red-500  cursor-pointer text-[12px]';
 
 export default function NavBar() {
-  // const container = useRef();
-  // gsap.registerPlugin(ScrollTrigger, useGSAP);
-  // useGSAP(
-  //   () => {
-  //     gsap.from('.logo', {
-  //       y: '75vh',
-  //       scale: 4,
-  //       yPercent: -10,
-  //       scrollTrigger: {
-  //         trigger: '.content',
-  //         start: 'top bottom',
-  //         end: 'top center',
-  //         endTrigger: '.content',
-  //         scrub: 3,
-  //         markers: true,
-  //       },
-  //     });
-
-  //     // gsap.to('.content', {
-  //     //   ScrollTrigger: {
-  //     //     trigger: '.content',
-  //     //     start: 'center 50%',
-  //     //     pin: true,
-  //     //     snap: {
-  //     //       snapTo: 'center', // 스냅 위치 (중앙)
-  //     //       duration: 0.5, // 스냅 이동 속도
-  //     //       delay: 0, // 지연 시간 없음
-  //     //       ease: 'power1.inOut',
-  //     //     },
-  //     //     markers: true,
-  //     //   },
-  //     // });
-
-  //     // const tl = gsap
-  //     //   .timeline({
-  //     //     scrollTrigger: {
-  //     //       trigger: 'wrapper',
-  //     //       pin: true,
-  //     //       scrub: 2,
-  //     //       start: 'top top',
-  //     //       end: '+=5000',
-  //     //     },
-  //     //   })
-  //     //   .to('.video', {
-  //     //     clipPath: 'circle(100%)',
-  //     //   });
-  //     // .fromTo(
-  //     //   'h1',
-  //     //   { left: '100vw' },
-  //     //   {
-  //     //     left: -gsap.getProperty('h1', 'width'),
-  //     //   },
-  //     //   '<'
-  //     // );
-  //   },
-  //   { scope: container }
-  // );
-  // const menu = ['Promotion', 'Albums', 'Contact'];
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      {/* <div className='sticky top-0 z-50'> */}
-      {/* <div className='fixed top-4'> */}
-      <div
-      // className='w-screen h-screen overflow-y-scroll '
-      >
-        <div className='w-screen fixed h-[100px] px-10 bg-black flex justify-between items-center z-50'>
-          <div>
-            <Link
-              className=' text-white mx-1 px-4 _py-6 text-[12px]'
-              href={`/delivery/promotion`}
+      <nav className='font-dm_mono '>
+        <div
+          className={`md:hidden fixed w-full h-[70px] ${isOpen ? 'bg-black' : 'bg-[#000000a0]'} backdrop-blur-md z-50`}
+        >
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className='fixed right-3 translate-y-1/2 flex justify-center items-center w-8 h-8 cursor-pointer'
+          >
+            <div
+              className={`absolute w-6 h-6 rounded-full border-3 border-white _bg-fuchsia-500 transition-all duration-400 
+              ${isOpen ? 'opacity-0 scale-0' : 'opacity-100 scale-100'}`}
+            ></div>
+            <div
+              className={`absolute w-8 h-8 _bg-fuchsia-500 transition-all duration-300 
+              ${isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}`}
             >
+              <IoCloseSharp className='text-3xl' />
+            </div>
+          </button>
+        </div>
+
+        <div
+          className={`md:hidden fixed top-[70px] left-0 flex flex-col h-full w-full bg-black z-50 transition-all duration-600 
+          ${
+            isOpen
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 translate-y-[-70px] pointer-events-none'
+          }`}
+        >
+          <Link
+            href={`/promotion`}
+            className={`${menu_md}`}
+            onClick={() => setIsOpen(false)}
+          >
+            PROMOTION
+          </Link>
+          <Link
+            href={`/albums`}
+            className={`${menu_md}`}
+            onClick={() => setIsOpen(false)}
+          >
+            ALBUMS
+          </Link>
+          <Link
+            href={`/contact`}
+            className={`${menu_md}`}
+            onClick={() => setIsOpen(false)}
+          >
+            CONTACT
+          </Link>
+          <Link
+            href={`/`}
+            className={`${menu_md}`}
+            onClick={() => setIsOpen(false)}
+          >
+            EMPTY
+          </Link>
+        </div>
+        <div className='hidden md:flex w-screen fixed h-[80px] px-10 _bg-black bg-[#000000a0] backdrop-blur-md justify-between items-center z-50 '>
+          <div>
+            <Link className={`${menu}`} href={`/promotion`}>
               PROMOTION
             </Link>
-            <Link
-              className=' text-white mx-1 px-4 _py-6 text-[12px]'
-              href={`/delivery/albums`}
-            >
+            <Link className={`${menu}`} href={`/albums`}>
               ALBUMS
             </Link>
           </div>
           <div>
-            <Link
-              className=' text-white mx-1 px-4 _py-6 text-[12px]'
-              href={`/delivery/contact`}
-            >
+            <Link className={`${menu}`} href={`/contact`}>
               CONTACT
             </Link>
-            <Link
-              className=' text-white mx-1 px-4 _py-6 text-[12px]'
-              href={`/delivery/`}
-            >
+            <Link className={`${menu}`} href={`/`}>
               EMPTY
             </Link>
           </div>
         </div>
-        <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 z-[60] _w-[800px] h-[100px] w-1/4 _max-w-[350px] _bg-slate-400 '>
-          {/* <div className='_logo'> */}
-          {/* SOUND360 */}
-          <Link href={'/delivery/test'}>
-            <Image
-              src='/logo/360_logo_wordmark_white-01.png'
-              fill
-              objectFit='contain'
-              // height={100}
-              // width={100}
-              alt='홈링크로고'
-              className='logo scale-[70%]'
-            />
-          </Link>
-          {/* </div> */}
-        </div>
-      </div>
+      </nav>
     </>
   );
 }
-
-// export default function NavBar() {
-//   const menu = ['Promotion', 'Albums', 'Contact'];
-//   return (
-//     <>
-//       <div className='sticky top-0 z-50'>
-//         <div className=' absolute left-1/2 transform -translate-x-1/2 top-4'>
-//           <div className='pl-2 pr-9 _bg-zinc-600/50 bg-white/20 rounded-full text-md flex items-center backdrop-blur-xl'>
-//             <Link href={'/delivery'} className='flex mr-10 rounded-full'>
-//               <Image
-//                 src='/logo/360_social_profile-02.png'
-//                 height={55}
-//                 width={55}
-//                 alt='홈링크로고'
-//               />
-//             </Link>
-//             {menu.map((m, i) => (
-//               <Link
-//                 key={i}
-//                 className=' text-white mx-1 px-2 py-6'
-//                 href={`/delivery/${m.toLowerCase()}`}
-//               >
-//                 {m}
-//               </Link>
-//             ))}
-//           </div>
-//         </div>
-//       </div>
-//     </>
-//   );
-// }

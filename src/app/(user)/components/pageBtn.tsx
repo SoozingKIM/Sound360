@@ -1,12 +1,12 @@
 'use client';
 
-import React, { SVGProps } from 'react';
+import { SVGProps } from 'react';
 import {
   cn,
   Pagination,
   PaginationItemType,
   PaginationItemRenderProps,
-} from "@heroui/react";
+} from '@heroui/react';
 import { usePagination } from '@/hooks/usePagination';
 
 type IconSvgProps = SVGProps<SVGSVGElement>;
@@ -51,7 +51,7 @@ export default function PageBtn({ pageSize }) {
       return (
         <button
           key={key}
-          className={cn(className, 'bg-default-200/50 min-w-8 w-8 h-8')}
+          className={cn(className, 'bg-default-200/50 min-w-8 w-8 h-8  m-2')}
           onClick={onNext}
         >
           <ChevronIcon className='rotate-180' />
@@ -63,7 +63,7 @@ export default function PageBtn({ pageSize }) {
       return (
         <button
           key={key}
-          className={cn(className, 'bg-default-200/50 min-w-8 w-8 h-8')}
+          className={cn(className, 'bg-default-200/50 min-w-8 w-8 h-8 m-2')}
           onClick={onPrevious}
         >
           <ChevronIcon />
@@ -85,20 +85,18 @@ export default function PageBtn({ pageSize }) {
       );
     }
 
-    // cursor is the default item
     return (
       <button
         key={key}
         ref={ref}
         className={cn(
           className,
-          isActive &&
-            'bg-gradient-to-r from-[#ADFF3E] via-[#F8E715] to-[#FF73E6]'
+          isActive && 'bg-gradient-to-r from-green via-yellow to-pink'
         )}
         onClick={() => setPage(value)}
       >
         <div className={cn(className, 'bg-black min-w-8 w-8 h-8')}>
-          <p className={`${isActive ? 'text-white' : 'text-gray-500'}`}>
+          <p className={`${isActive ? 'text-white' : 'text-gray-500'} m-2`}>
             {value}
           </p>
         </div>

@@ -5,7 +5,7 @@ export default function HomePromotionList() {
   return (
     <>
       <div
-        className='grid grid-cols-3 w-full _max-w-[1200px] h-[600px] _bg-slate-400 grid-auto-rows-min px-10 gap-5'
+        className='grid grid-cols-3 w-full h-[600px] grid-auto-rows-min px-10 gap-5'
         style={{ gridAutoRows: 'minmax(0, 1fr)' }}
       >
         <HomePromotionCard
@@ -16,8 +16,8 @@ export default function HomePromotionList() {
         <HomePromotionCard name='음원 플랫폼 홍보' className={'bg-zinc-700'} />
         <HomePromotionCard name='소셜 미디어 홍보' className={'bg-zinc-300'} />
         <HomePromotionCard name='유튜브 Playlist' className={'bg-zinc-400'} />
-        <div className='flex flex-col w-full h-full _bg-slate-300 text-white justify-center '>
-          <div className='_bg-white mb-8 '>
+        <div className='flex flex-col w-full h-full text-white text-content justify-center '>
+          <div className='mb-8'>
             <p>
               더 많은 프로모션과
               <br />
@@ -25,7 +25,7 @@ export default function HomePromotionList() {
             </p>
           </div>
           <Link href={'/delivery/promotion'}>
-            <button className='px-8 py-3 border-1 rounded-full cursor-pointer hover:animate-none hover:bg-[#00E9F5] hover:text-black transition-all duration-500 animate-buttonBlinkMint'>
+            <button className='px-8 py-3 border-1 rounded-full cursor-pointer hover:animate-none hover:bg-mint hover:text-black transition-all duration-500 animate-buttonBlinkMint'>
               <p>모든 프로모션 보러가기 ▶︎</p>
             </button>
           </Link>

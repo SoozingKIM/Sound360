@@ -7,7 +7,6 @@ const config: Config = {
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
     './node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}',
-    // './node_modules/@heroui/theme/dist/components/pagination.js',
   ],
   theme: {
     screens: {
@@ -22,15 +21,25 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        // dm_mono: ['var(--font-dm-mono'],
-        polysansBulky: ['var(--font-polysans-bulky)'],
-        polysansMedian: ['var(--font-polysans-median)'],
-        polysansNeutral: ['var(--font-polysans-neutral)'],
-        polysansSlim: ['var(--font-polysans-slim)'],
+        dm_mono: ['var(--font-dm-mono)', 'monospace'],
+        line_seed: ['var(--font-line-seed)'],
+        noto_sans_kr: ['var(--font-noto-sans-kr)'],
+        founders_grotesk: ['var(--font-founders-grotesk)'],
+        polysans_bulky: ['var(--font-polysans-bulky)'],
+        polysans_median: ['var(--font-polysans-median)'],
+        polysans_neutral: ['var(--font-polysans-neutral)'],
+        polysans_slim: ['var(--font-polysans-slim)'],
+        stunning_sans: ['var(--font-stunning-sans)'],
       },
       colors: {
         background: 'var(--backgrounds)',
         foreground: 'var(--foreground)',
+        green: '#ADFF3E',
+        mint: '#00E8EA',
+        blue: '#0074FD',
+        purple: '#5832E4',
+        pink: '#FF73E6',
+        yellow: '#F8E715',
       },
       boxShadow: {
         'card-inset':
@@ -82,12 +91,15 @@ const config: Config = {
         buttonBlinkMint: 'buttonBlinkMint 2s ease-in-out infinite',
         buttonBlinkGreen: 'buttonBlinkGreen 2s ease-in-out infinite',
       },
+      fontWeight: {
+        'founders-light': '300',
+        'founders-regular': '400',
+        'founders-medium': '500',
+      },
     },
   },
   plugins: [heroui()],
-  corePlugins: {
-    // preflight: false,
-  },
+  corePlugins: {},
   darkMode: 'class',
 };
 export default config;

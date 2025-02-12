@@ -7,7 +7,7 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   return (
-    <section className='bg-neutral-800 text-white m-0 p-0 w-full h-screen '>
+    <section className='bg-neutral-800 text-white m-0 p-0 w-full h-full '>
       <AdminNavBar />
       {children}
     </section>

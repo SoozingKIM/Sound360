@@ -38,3 +38,39 @@ GET http://localhost:3000/api/albums/gallery
 
 # GET /api/albums/gallery/{id} 요청
 GET http://localhost:3000/api/albums/gallery/199066046692
+
+###
+
+# GET /api/cloudflare/{filename} 요청
+GET http://localhost:3000/api/cloudflare/memoria-이윤수.webp
+
+### R2 스토리지 파일 목록 가져오기
+GET http://localhost:3000/api/cloudflare
+Accept: application/json
+
+### 응답 예시:
+# {
+#   "success": true,
+#   "files": [
+#     {
+#       "key": "example.jpg",
+#       "lastModified": "2024-03-21T12:00:00Z",
+#       "size": 12345,
+#       "url": "https://fe1b6a9990e85f602977beb5a37bb602.r2.cloudflarestorage.com/sound360-album-cover/example.jpg"
+#     }
+#   ]
+# }
+
+### 
+
+# D1 테이블 목록 가져오기
+GET http://localhost:3000/api/cloudflare
+# Accept: application/json
+
+### 
+GET http://localhost:3000/api/cloudflare/199066084649
+
+###
+GET http://localhost:3000/api/cloudflare?_start=30&_limit=30
+### 응답 예시:
+# {

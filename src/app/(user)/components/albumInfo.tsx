@@ -1,23 +1,29 @@
+'use client';
 import Image from 'next/image';
-import { Card, Skeleton } from '@heroui/react';
+import { Skeleton } from '@heroui/react';
+import { useRouter } from 'next/navigation';
 
 export default function Album({ content, isLoaded }) {
+  const router = useRouter();
+
+  const handleClick = () => {
+    router.push(`/albums/${content.album_upc}`);
+  };
+
   return (
     <>
-      <div className=' _bg-stone-500 lg:p-1 p-3'>
-        <Skeleton
-          className='_h-full rounded-lg _aspect-square mb-1'
-          isLoaded={isLoaded}
-        >
+      <div className='lg:p-1 p-3 cursor-pointer' onClick={handleClick}>
+        <Skeleton className='rounded-lg mb-1' isLoaded={isLoaded}>
           <div
-            className='relative w-full _h-full rounded-lg mb-1 overflow-hidden shadow-lg bg-gray-800 '
+            className='relative w-full rounded-lg mb-1 overflow-hidden shadow-lg bg-gray-800 '
             style={{ aspectRatio: '1 / 1' }}
           >
             <Image
-              src={content.thumbnailUrl}
-              alt=' 이미지'
+              src={`${content.image_url}`}
+              alt={`${content.album_title}`}
               width={100}
               height={100}
+              priority
               className='object-cover w-full h-full'
             />
             {/* 광택 오버레이 */}
@@ -30,11 +36,11 @@ export default function Album({ content, isLoaded }) {
             <div className='absolute inset-0 rounded-lg border-[2px] border-white/5 shadow-inner' />
           </div>
         </Skeleton>
-        <div className='w-full _h-full _bg-slate-400 text-[14px]'>
+        <div className='w-full text-[12px] font-sans text-left'>
           <Skeleton className='rounded-lg mb-[2px]' isLoaded={isLoaded}>
-            <div className=' leading-none mb-[2px] _bg-slate-300 text-left break-words'>
-              <p className=' text-ellipsis  overflow-hidden line-clamp-2  '>
-                {content.title}
+            <div className=' leading-none mb-[2px]  break-words'>
+              <p className=' text-ellipsis overflow-hidden line-clamp-2 text-[#f8f8f8] '>
+                {content.album_title}
               </p>
             </div>
           </Skeleton>
@@ -42,7 +48,7 @@ export default function Album({ content, isLoaded }) {
             className={`rounded-lg ${isLoaded ? '' : 'w-2/3'} _h-2/3`}
             isLoaded={isLoaded}
           >
-            <p className='_bg-slate-300'>{content.id}</p>
+            <p className='text-[#858585]'>{content.artist_name}</p>
           </Skeleton>
         </div>
       </div>
