@@ -5,7 +5,7 @@ import { SlArrowDown } from 'react-icons/sl';
 
 export default function Accordian({ id, question, answer }) {
   const [isOpened, setIsOpened] = useState<boolean>(false);
-  const contentRef = useRef(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const toggle = () => {
     setIsOpened(!isOpened);
   };

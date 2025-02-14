@@ -27,8 +27,10 @@ export async function GET(_, { params }: { params: { upc: string } }) {
     // console.log(data.result[0]);
     return Response.json(data.result[0], { status: 200 });
   } catch (error) {
+    const errorMessage =
+      error instanceof Error ? error.message : 'Unknown error occurred';
     return Response.json(
-      { error: 'Server Error', details: error.message },
+      { error: 'Server Error', details: errorMessage },
       { status: 500 }
     );
   }

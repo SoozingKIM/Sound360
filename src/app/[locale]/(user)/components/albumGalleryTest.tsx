@@ -12,17 +12,17 @@ export default function AlbumGalleryTest() {
 
   const { page } = usePagination();
   const [loaded, setIsLoaded] = useState(false);
-  const [albums, setAlbums] = useState([]);
+  const [albums, setAlbums] = useState<object[]>([]);
   const [totalAlbums, setTotalAlbums] = useState(0);
   const [pageSize, setPageSize] = useState(0);
 
   const fetchAlbums = useCallback(async () => {
     setIsLoaded(false); // 로딩 시작
     try {
-      const { photos, totalAlbums } = await getAlbums(
+      const { photos, totalAlbums } = (await getAlbums(
         (page - 1) * elementNum,
         elementNum
-      ); // API 호출
+      )) as { photos: object[]; totalAlbums: number };
       setAlbums(photos); // 데이터 저장
       setTotalAlbums(totalAlbums); // 전체 앨범 수 저장
     } catch (error) {

@@ -31,8 +31,10 @@ export async function GET(request: Request) {
     // console.log(data.result[0]);
     return Response.json(data.result[0], { status: 200 });
   } catch (error) {
+    const errorMessage =
+      error instanceof Error ? error.message : 'Unknown error occurred';
     return Response.json(
-      { error: 'Server Error', details: error.message },
+      { error: 'Server Error', details: errorMessage },
       { status: 500 }
     );
   }
