@@ -20,7 +20,7 @@ export const noto_sans_kr = Noto_Sans_KR({
 export const line_seed = localFont({
   src: [
     {
-      path: '../app/fonts/local/LineSeedKR-Rg.woff2',
+      path: '../app/fonts/local/LINESeedKR-Rg.woff2',
       weight: '300',
       style: 'regular',
     },
