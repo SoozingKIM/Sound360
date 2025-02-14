@@ -52,13 +52,13 @@ export default function ContactForm() {
 
   return (
     <>
-      <div className='relative flex justify-center items-center w-full h-full font-founders_grotesk font-light'>
-        <div className='absolute left-[50%] 2sm:top-[50%] w-[90vw] h-[90vh] transform 2sm:-translate-y-[83%] top-0 -translate-y-[43%] -translate-x-1/2 bg-[radial-gradient(closest-corner,_#e6b7fe_20%,_#5049c2_40%,_rgba(58,55,255,0)_50%)] blur-[50px]'></div>
+      <div className='relative flex justify-center items-center w-full h-full font-noto_sans_kr font-light'>
+        <div className='absolute left-[50%] 2sm:top-[50%]  w-[90vw] h-[90vh] transform 2sm:-translate-y-[83%] top-0 -translate-y-[43%] -translate-x-1/2 bg-[radial-gradient(closest-corner,_#e6b7fe_20%,_#5049c2_40%,_rgba(58,55,255,0)_50%)] blur-[50px]'></div>
         <div className='absolute flex flex-col justify-end items-center w-full 2sm:top-12 top-0 2sm:translate-y-0 -translate-y-[200%] z-30'>
-          <h1 className='2sm:text-6xl text-4xl font-polysans_neutral mb-10 '>
+          <h1 className='2sm:text-5xl text-3xl font-polysans_neutral mb-10 '>
             Contact Letter
           </h1>
-          <div className='flex justify-center items-center w-full max-w-[800px] bg-[#11111115]  backdrop-blur-4xl  rounded-3xl p-5 z-20 border-1 border-neutral-100 border-opacity-60 '>
+          <div className='flex justify-center items-center w-full max-w-[800px] bg-[#11111115] backdrop-blur-4xl  rounded-3xl p-5 z-20 border-1 border-neutral-100 border-opacity-60 '>
             <form
               action={formAction}
               onSubmit={handleSubmit}

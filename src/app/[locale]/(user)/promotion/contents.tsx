@@ -361,7 +361,7 @@ export function AudiosphrPromotion({ t, locale }) {
   return (
     <>
       <div className='w-full h-full flex text-black items-end  px-10 _py-20  _pb-32 border-1 border-[#ffffff9c]'>
-        <div className='w-full _h-full flex flex-col _justify-between items-center justify-center _bg-fuchsia-300 md:mb-20 mb-10'>
+        <div className='w-full _h-full flex flex-col _justify-between items-center justify-center md:mb-20 mb-10'>
           <div className='mb-10'>
             <div className={`${title} _bg-black p-4 pb-5`}>
               <p>HMD Device Application</p>

@@ -24,12 +24,8 @@ const config: Config = {
         dm_mono: ['var(--font-dm-mono)', 'monospace'],
         line_seed: ['var(--font-line-seed)'],
         noto_sans_kr: ['var(--font-noto-sans-kr)'],
-        founders_grotesk: ['var(--font-founders-grotesk)'],
         polysans_bulky: ['var(--font-polysans-bulky)'],
-        polysans_median: ['var(--font-polysans-median)'],
         polysans_neutral: ['var(--font-polysans-neutral)'],
-        polysans_slim: ['var(--font-polysans-slim)'],
-        stunning_sans: ['var(--font-stunning-sans)'],
       },
       colors: {
         background: 'var(--backgrounds)',
