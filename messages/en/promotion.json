@@ -1,0 +1,49 @@
+{
+  "Promotion": {
+    "title": "SOUND360 provides an innovative\nplatform to help artists and fans connect deeper\nthrough customized marketing and album\npromotions for rights holders and artists.",
+    "dolby": {
+      "title": "Clear Multidimensional Sound\nFree Dolby Atmos production",
+      "detail": "An industry first—exclusive artist support benefits, only with SOUND360.\nEnhance your music with immersive Dolby Atmos production,\ndelivering a premium sound experience.\nSpatial audio-enabled musics receive special tagging and\nenhanced recommendation algorithms on global platforms."
+    },
+    "referral": {
+      "title": "Invite Your Peers and\nShare the Success.",
+      "detail": "SOUND360 operates a Referral Program to help artists and partners grow together by recommending new artists.\nThis program not only provides rewards to referrers but also aims to expand the music ecosystem through mutual collaboration among artists."
+    },
+    "krPlatform": {
+      "title": "Main\nBanner and\nPage Exposure\nProposal",
+      "detail": "한국 주요 음원 플랫폼에서\n배너 및 페이지 노출 기회 제공"
+    },
+    "magazine": {
+      "title": "Magazine\nProposal",
+      "detail": "아티스트의 음악적 비전, 앨범 제작 과정,\n곡 해석 등을 다룬 콘텐츠 제작을 제안합니다.\n\n플랫폼 이용자들에게 곡에 대한 흥미와 연결감을 제공하며,\n팬덤 형성에 기여합니다."
+    },
+    "platform": {
+      "title": "Playlist\nPitching",
+      "detail": "국내 및 글로벌 주요 플랫폼\nSpotify, Apple Music, Melon, Genie 등\n국내외 플랫폼에 적합한 플레이리스트 피칭을 제안"
+    },
+    "sns": {
+      "title": "Diversified\nPromotion\nthrough\nSocial Media",
+      "detail": "인스타그램, 틱톡, 페이스북 등\n소셜 미디어에서의 곡 홍보"
+    },
+    "smartLink": {
+      "title": "Shortcut to\nMy Album",
+      "detail": "아티스트의 음악적 비전과\n앨범의 주요 메시지를 효과적으로 전달.\n앨범 제작 과정, 트랙 하이라이트, 협업 아티스트 등\n핵심 정보 포함"
+    },
+    "press": {
+      "title": "Share My\nRelease\nwith Press\nCoverage.",
+      "detail": "스마트링크 프로모션 세부내용"
+    },
+    "playlist": {
+      "title": "My Songs on Popular\nPlaylist Channels!",
+      "detail": "유튜브 내 인기 음악 플레이리스트 채널과의 협력을 통해\n곡이 플레이리스트에 포함될 수 있도록 지원.\n유튜브의 광범위한 사용자 기반을 활용하여\n신규 청중과의 접점을 확대.\n플레이리스트를 통해 음원의 재생 횟수와 인지도를 동시에 상승."
+    },
+    "audiosphr": {
+      "title": "See My Music Come Alive.",
+      "detail": "비전프로 앱 Audiosphr에 곡이 업로드됩니다."
+    },
+    "livecover": {
+      "title": "Live Album Cover Creation",
+      "detail": "라이브 앨범 커버 제작 관련 세부내용"
+    }
+  }
+}

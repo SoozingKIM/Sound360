@@ -10,7 +10,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 // import Image from 'next/image';
 // import NavBar from '@/components/navbar';
 import Link from 'next/link';
-import Footer from '@/app/(user)/components/footer';
+import Footer from '@/app/[locale]/(user)/components/footer';
 
 export default function Home() {
   const container = useRef(null);

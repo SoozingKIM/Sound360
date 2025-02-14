@@ -1,0 +1,50 @@
+{
+  "Contact": {
+    "process1": "Submit Application",
+    "process1_desc": {
+      "1": "Fill out and submit",
+      "2": "'Apply for Music Distribution'."
+    },
+    "process2": "Approval & Contract",
+    "process2_desc": {
+      "1": "Review submission,",
+      "2": "approve release and sign contract."
+    },
+    "process3": "Prepare Materials",
+    "process3_desc": {
+      "1": "Gather album materials,",
+      "2": "set release date and time."
+    },
+    "process4": "Release Music",
+    "process4_desc": {
+      "1": "After review,",
+      "2": "music is released."
+    },
+    "process5": "Monitor Service",
+    "process5_desc": {
+      "1": "Monitor service",
+      "2": "after release."
+    },
+    "process6": "Settlement",
+    "process6_desc": {
+      "1": "Guide provided on first settlement,",
+      "2": "subsequent payments are quarterly."
+    },
+    "form": {
+      "prPlaceholder": "Tell us about artist {name}!",
+      "prMsg": "Please enter the artist information first.",
+      "tooltip": "A URL format that includes http:// or https://.",
+      "pathQuestion": "How did you find us?",
+      "pathOption": {
+        "1": "Portal Search",
+        "2": "Referral",
+        "3": "Free Dolby Atmos Production",
+        "4": "Promotion",
+        "5": "Satisfied with Past Service",
+        "6": "Other"
+      },
+      "btn": "Submit"
+    },
+    "address": "6 Yulgok-ro, Jongno-gu, Seoul\nTwin Tree Tower A, 16F - Ls"
+  }
+}

@@ -1,0 +1,52 @@
+import GoToDistribute from './goToDistribute';
+import EmailCopyBtn from './emailCopyBtn';
+import HomePromotionList from './homePromotionList';
+import DspCarousel from './dspCarousel';
+import HomeContentsSpatial from './homeContentsSpatial';
+import { useTranslations } from 'next-intl';
+
+export default function HomeContents() {
+  const t = useTranslations('Home');
+  return (
+    <>
+      <div className='flex flex-col w-screen h-full'>
+        <section>
+          <div className='flex w-screen justify-center items-center'>
+            <div className='flex flex-col w-full max-w-[1200px] text-center'>
+              <section className='h-screen flex justify-center items-center my-32 px-[60px]'>
+                <HomeContentsSpatial />
+              </section>
+              <section className='w-full h-screen'>
+                <div className='py-20 rounded-3xl  _shadow-[10px_10px_18px_#363636,-10px_-10px_18px_#373737]'>
+                  <h1 className={`text-title mb-10`}>{t('Content2_title')}</h1>
+                  <p className={`text-content pb-12 font-thin`}>
+                    {t('Content2_desc')}
+                  </p>
+                  <HomePromotionList />
+                </div>
+              </section>
+              <div className='h-screen flex justify-center items-center flex-col py-20 mb-32 '>
+                <h1 className={`text-title mb-10`}>{t('Content3_title')}</h1>
+                <p className={`text-content font-thin`}>{t('Content3_desc')}</p>
+                <div className='flex justify-center items-center mt-10'>
+                  <EmailCopyBtn />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section>
+          <div className='flex w-screen justify-center items-center'>
+            <div className='flex flex-col w-full max-w-[1440px] h-screen items-center pt-20 '>
+              <h1 className={`text-title mb-20`}>{t('Content4_title')}</h1>
+              <DspCarousel />
+            </div>
+          </div>
+        </section>
+        <section className='z-[100]'>
+          <GoToDistribute />
+        </section>
+      </div>
+    </>
+  );
+}

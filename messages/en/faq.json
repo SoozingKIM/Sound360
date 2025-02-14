@@ -1,0 +1,156 @@
+{
+  "Faq": {
+    "title": "Frequently Asked Questions",
+    "category": {
+      "0": "All",
+      "1": "Release",
+      "2": "Settlement",
+      "3": "Marketing/Promotion",
+      "4": "Dolby Atmos Production Support",
+      "5": "Referral Program",
+      "6": "Others"
+    },
+    "contents": {
+      "1": {
+        "1": {
+          "question": "What are the file specifications for album registration?",
+          "answer": "The required file specifications vary depending on the platform and format. Please check our guidelines for detailed requirements."
+        },
+        "2": {
+          "question": "How do I get a music video review?",
+          "answer": "Music videos may require review and approval before distribution. Please refer to our support center for submission guidelines."
+        },
+        "3": {
+          "question": "Which platforms will my album be available on?",
+          "answer": "Your album will be distributed to over 120 platforms worldwide, including major streaming services. A full list of platforms is available on our website."
+        },
+        "4": {
+          "question": "Can I distribute an album that was previously released?",
+          "answer": "Yes, previously released albums can be distributed, provided that you own the rights to the content. Additional verification may be required."
+        },
+        "5": {
+          "question": "How do I get a UPC (Universal Product Code) or ISRC (International Standard Recording Code)?",
+          "answer": "UPC and ISRC codes are automatically assigned when you distribute through SOUND360. You can also request specific codes if needed."
+        },
+        "6": {
+          "question": "What are the criteria for distribution approval and service restrictions?",
+          "answer": "Approval is subject to platform policies and content guidelines. If a release is rejected, we will provide details and guidance for necessary modifications."
+        },
+        "7": {
+          "question": "Can I include a previously released single in an EP or full album?",
+          "answer": "Yes, previously released singles can be included in EPs or full albums. However, metadata and formatting should remain consistent."
+        },
+        "8": {
+          "question": "Can I release a remake album?",
+          "answer": "Releasing a remake album requires proper licensing and permissions. Ensure you have obtained all necessary rights before submission."
+        },
+        "9": {
+          "question": "Can I release a remastered album?",
+          "answer": "Yes, remastered albums can be released as long as they comply with licensing agreements and platform requirements."
+        }
+      },
+      "2": {
+        "1": {
+          "question": "Where can I check my settlement amount?",
+          "answer": "You can check your settlement details in the 'Settlement' section of your account dashboard."
+        },
+        "2": {
+          "question": "What are the distribution fees?",
+          "answer": "Distribution fees vary depending on the service plan. Please check our pricing page for details."
+        },
+        "3": {
+          "question": "When will I receive my settlement payment after an album release?",
+          "answer": "Settlement details are available after the sales period is processed. Payments are made according to our payout schedule."
+        },
+        "4": {
+          "question": "What should I do if I forget my settlement ID/password?",
+          "answer": "If you forget your settlement ID or password, please use the password reset option on the login page or contact our support team for assistance."
+        },
+        "5": {
+          "question": "How can I update my bank account details?",
+          "answer": "To update your bank account details, go to your account settings and modify your payment information. If you need further assistance, contact our support team."
+        }
+      },
+      "3": {
+        "1": {
+          "question": "What promotions does SOUND360 offer?",
+          "answer": "SOUND360 offers a variety of promotion services. For more details, please check our promotion page."
+        },
+        "2": {
+          "question": "How does playlist pitching work?",
+          "answer": "Playlist pitching involves recommending tracks to curators of major streaming platforms. Songs are pitched based on genre, style, and market trends."
+        },
+        "3": {
+          "question": "How does banner exposure on major platforms work?",
+          "answer": "SOUND360 collaborates with major streaming platforms to provide banner exposure and promotions. Contact our support team for more details on eligibility and application."
+        },
+        "4": {
+          "question": "How are SNS campaigns and events conducted?",
+          "answer": "SNS campaigns and events are customized based on the artist’s music and branding, running through SOUND360’s official channels and partner platforms."
+        },
+        "5": {
+          "question": "Can my album appear on the front page of music platforms?",
+          "answer": "Front-page placement is determined by the editorial teams of each platform. SOUND360 assists in strategizing and supporting promotional opportunities."
+        }
+      },
+      "4": {
+        "1": {
+          "question": "What is the referral program?",
+          "answer": "SOUND360's referral program rewards existing artists who introduce new artists to our distribution services."
+        },
+        "2": {
+          "question": "How do I get a referral code?",
+          "answer": "You can generate a referral code in the 'Referral Program' section of your SOUND360 account."
+        },
+        "3": {
+          "question": "What benefits do referred artists and referrers receive?",
+          "answer": "Referred artists receive special benefits, while referrers earn rewards. Check the referral program page for details."
+        },
+        "4": {
+          "question": "When are referral rewards paid out?",
+          "answer": "Referral rewards are paid after the referred artist completes their contract and meets all necessary conditions."
+        },
+        "5": {
+          "question": "What happens if the referred artist does not sign a contract?",
+          "answer": "If a referred artist does not complete the contract, no referral rewards will be granted. However, referral records remain valid for future sign-ups."
+        }
+      },
+      "5": {
+        "1": {
+          "question": "How does Dolby Atmos music production support work?",
+          "answer": "SOUND360 collaborates with professional studios to provide mixing and mastering support for Dolby Atmos music production. Contact our support team for details."
+        },
+        "2": {
+          "question": "Is Dolby Atmos production support available to all artists?",
+          "answer": "Dolby Atmos production support is available to artists who have a distribution agreement with SOUND360. Some projects may require review before approval."
+        },
+        "3": {
+          "question": "How is spatial audio different from regular audio?",
+          "answer": "Spatial audio utilizes object-based 3D sound technology to create an immersive listening experience. Unlike stereo audio, it allows sounds to originate from specific positions in space."
+        }
+      },
+      "6": {
+        "1": {
+          "question": "How can I edit album, track, or artist information?",
+          "answer": "Edits can be made before release through the account dashboard. For post-release modifications, please contact our support team."
+        },
+        "2": {
+          "question": "Can I delete or modify a released track?",
+          "answer": "Modifying or deleting released tracks is subject to platform policies. Requests for changes must be submitted through our support team."
+        },
+        "3": {
+          "question": "Can I replace materials before release?",
+          "answer": "Before release, you can update cover images, metadata, and other materials. Please check with our support team to confirm deadlines."
+        },
+        "4": {
+          "question": "Can I set my own release schedule?",
+          "answer": "Yes, you can specify your release date when distributing through SOUND360. However, approval processes on some platforms may affect the schedule."
+        },
+        "5": {
+          "question": "How long does it take to process service requests?",
+          "answer": "Processing times vary depending on the request type. Typically, requests take 3–7 days. Urgent inquiries should be directed to our support team."
+        }
+      }
+    }
+  }
+}

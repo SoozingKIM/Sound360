@@ -40,6 +40,7 @@ const config: Config = {
         purple: '#5832E4',
         pink: '#FF73E6',
         yellow: '#F8E715',
+        white: '#F8F8F8',
       },
       boxShadow: {
         'card-inset':
