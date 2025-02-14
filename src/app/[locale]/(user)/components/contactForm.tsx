@@ -150,13 +150,13 @@ export default function ContactForm() {
                     className='self-start text-sm'
                   >
                     <Radio value='포털 검색'>
-                      <p className='pt-[6px]'>{t('form.pathOption.1')}</p>
+                      <p className=''>{t('form.pathOption.1')}</p>
                     </Radio>
                     <Radio value='지인 추천'>
-                      <p className='pt-[6px]'>{t('form.pathOption.2')}</p>
+                      <p className=''>{t('form.pathOption.2')}</p>
                     </Radio>
                     <Radio value='돌비 애트모스 무료 제작'>
-                      <p className='pt-[6px]'>{t('form.pathOption.3')}</p>
+                      <p className=''>{t('form.pathOption.3')}</p>
                     </Radio>
                     <Radio value='프로모션'>{t('form.pathOption.4')}</Radio>
                     <Radio value='이전 이용 시 만족'>
@@ -174,7 +174,7 @@ export default function ContactForm() {
                     >
                       <div className='absolute inset-0 bg-gradient-to-r from-pink via-blue to-mint group-hover:opacity-100 transition-opacity duration-500'></div>
                       <div className='relative z-10 flex flex-col justify-center items-center w-[90px] h-[40px] bg-[#222222] rounded-full text-[#f2f2f2] text-center text-[16px]'>
-                        <p className='leading-none align-middle pt-[6px]'>
+                        <p className='leading-none align-middle'>
                           {t('form.btn')}
                         </p>
                       </div>

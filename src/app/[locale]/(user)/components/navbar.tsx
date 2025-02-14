@@ -109,7 +109,7 @@ export default function NavBar() {
                 KO
               </button>
               <button
-                className={`${lang} rounded-l ${params.locale === 'en' ? '' : 'text-gray-600 border-gray-600 border-r-0'}`}
+                className={`${lang} rounded-l ${params.locale === 'en' ? '' : 'text-gray-600 border-gray-600 border-l-0'}`}
                 onClick={() => changeLanguage('en')}
               >
                 EN
