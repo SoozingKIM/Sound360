@@ -8,34 +8,46 @@ import { RadioGroup, Radio } from '@heroui/radio';
 import { Tooltip } from '@heroui/tooltip';
 import { IoIosInformationCircle } from 'react-icons/io';
 import { useTranslations } from 'next-intl';
+
 interface FormState {
   message?: string;
 }
 
 export default function ContactForm() {
   const t = useTranslations('Contact');
-  const consoleForm = async (
-    prevState: FormState,
-    formData: FormData
-  ): Promise<FormState> => {
-    console.log(formData);
-    return { message: '전송되었습니다.' };
-  };
 
   const [actionState, formAction] = useFormState<FormState, FormData>(
-    consoleForm,
+    sendEmail,
     { message: '' }
   );
   const [name, setName] = useState(''); // name 값을 추적
   const isTextareaDisabled = !name.trim(); // name이 비어 있으면 비활성화
   const [selectedPath, setSelectedPath] = useState('');
 
-  const handleSubmit = (event) => {
-    event.preventDefault(); // 폼의 기본 제출 동작을 막음
-    const formData = new FormData(event.target);
-    formData.append('path', selectedPath); // 선택된 RadioGroup 값을 추가
-    const formValues = Object.fromEntries(formData.entries());
-    console.log(formValues); // 폼 데이터를 콘솔에 출력
+  // const handleSubmit = async (event) => {
+  //   event.preventDefault(); // 폼의 기본 제출 동작을 막음
+  //   const formData = new FormData(event.target);
+  //   formData.append('path', selectedPath); // 선택된 RadioGroup 값을 추가
+  //   const formValues = Object.fromEntries(formData.entries());
+
+  //   console.log(formValues); // 폼 데이터를 콘솔에 출력
+  //   try {
+  //     await formAction(formData);
+  //   } catch (error) {
+  //     console.error('이메일 전송 중 오류:', error);
+  //   }
+  // };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    formData.append('path', selectedPath);
+
+    try {
+      await formAction(formData);
+    } catch (error) {
+      console.error('이메일 전송 중 오류:', error);
+    }
   };
 
   return (
@@ -69,7 +81,6 @@ export default function ContactForm() {
                     name='phone'
                     text='Phone *'
                     className='[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'
-                    // onWheel={(e) => (e.target as HTMLInputElement).blur()}
                     justifyCenter
                   />
                   <FormInputBox
@@ -115,7 +126,7 @@ export default function ContactForm() {
                       PR
                     </label>
                     <textarea
-                      id='text'
+                      id='pr'
                       name='text'
                       placeholder={
                         name

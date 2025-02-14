@@ -30,6 +30,7 @@ export default function Faq() {
           <ul className='flex flex-wrap justify-center gap-[16px] mb-12'>
             {category.map((category) => (
               <Button
+                key={category.id}
                 id={category.id}
                 name={category.name}
                 onClick={() => onSelected(category.id)}

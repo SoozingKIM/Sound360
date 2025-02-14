@@ -121,7 +121,7 @@ export default function ScrollAnimation() {
             src='/logo/360_logo_wordmark_white.webp'
             fill
             alt='logo'
-            className='logo scale-[70%] object-contain'
+            className='logo scale-[70%] object-contain w-auto h-auto'
           />
         </Link>
       </div>
