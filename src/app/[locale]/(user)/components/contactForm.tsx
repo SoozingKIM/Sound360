@@ -1,6 +1,6 @@
 'use client';
 
-import sendEmail from '@/lib/email';
+import { sendEmail } from '@/lib/email';
 import { useState } from 'react';
 import { useFormState } from 'react-dom';
 import FormInputBox from './formInputBox';

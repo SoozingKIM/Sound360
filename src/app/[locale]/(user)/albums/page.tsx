@@ -1,6 +1,6 @@
 import AlbumGallery from '@/app/[locale]/(user)/components/albumGallery';
 
-export const runtime = 'edge';
+// export const runtime = 'edge';
 
 export default function Album() {
   return (

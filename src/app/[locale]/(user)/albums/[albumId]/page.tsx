@@ -2,7 +2,7 @@ import { getD1Detail } from '@/lib/albumGallery';
 import Image from 'next/image';
 import Link from 'next/link';
 
-export const runtime = 'edge';
+// export const runtime = 'edge';
 
 export default async function AlbumDetail({
   params: { albumId },

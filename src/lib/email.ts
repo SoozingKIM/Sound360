@@ -1,5 +1,6 @@
 'use server';
-export const runtime = 'nodejs';
+
+// export const runtime = 'nodejs';
 
 import nodemailer from 'nodemailer';
 
@@ -15,10 +16,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export default async function sendEmail(
-  prevState: FormState,
-  formData: FormData
-) {
+export async function sendEmail(prevState: FormState, formData: FormData) {
   try {
     const { name, email, phone, music, sns, pr, path } =
       Object.fromEntries(formData);

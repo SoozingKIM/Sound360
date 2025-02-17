@@ -10,7 +10,7 @@ import { Link } from '@/i18n/routing';
 import HomeContents from './(user)/components/homeContents';
 import HomeSummary from './(user)/components/homeSummary';
 
-export const runtime = 'edge';
+// export const runtime = 'edge';
 
 export default function ScrollAnimation() {
   gsap.registerPlugin(ScrollTrigger, useGSAP);

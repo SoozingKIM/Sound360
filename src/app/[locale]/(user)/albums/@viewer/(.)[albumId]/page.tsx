@@ -1,7 +1,7 @@
 import Modal from '@/app/[locale]/(user)/components/modal';
 import { getD1Detail } from '@/lib/albumGallery';
 
-export const runtime = 'edge';
+// export const runtime = 'edge';
 
 import Image from 'next/image';
 // import Link from 'next/link';

@@ -3,7 +3,7 @@ import Faq from '@/app/[locale]/(user)/components/faq';
 import CompanyInfo from '@/app/[locale]/(user)/components/companyInfo';
 import ProcessList from '@/app/[locale]/(user)/components/processList';
 
-export const runtime = 'edge';
+// export const runtime = 'edge';
 
 export default function Contact() {
   return (
