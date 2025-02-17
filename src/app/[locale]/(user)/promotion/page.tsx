@@ -3,6 +3,7 @@ import GoToDistribute from '@/app/[locale]/(user)/components/goToDistribute';
 import PromotionList from '@/app/[locale]/(user)/components/promotionList';
 import { useTranslations } from 'next-intl';
 
+export const runtime = 'edge';
 export default function Promotion() {
   const t = useTranslations('Promotion');
 
