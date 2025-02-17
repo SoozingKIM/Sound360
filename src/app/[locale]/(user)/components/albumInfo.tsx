@@ -10,10 +10,16 @@ export default function Album({ content, isLoaded }) {
     router.push(`/albums/${content.album_upc}`);
   };
 
+  // 스켈레톤 스타일 명시적 지정
+  const skeletonBaseClass = 'animate-pulse bg-gray-700';
+
   return (
     <>
       <div className='lg:p-1 p-3 cursor-pointer h-full' onClick={handleClick}>
-        <Skeleton className='rounded-lg mb-1' isLoaded={isLoaded}>
+        <Skeleton
+          className={`rounded-lg mb-1 ${!isLoaded ? skeletonBaseClass : ''}`}
+          isLoaded={isLoaded}
+        >
           <div
             className='relative w-full rounded-lg mb-1 overflow-hidden shadow-lg bg-gray-800 '
             style={{ aspectRatio: '1 / 1' }}
