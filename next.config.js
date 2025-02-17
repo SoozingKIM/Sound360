@@ -29,6 +29,14 @@ const nextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: '/api/cloudflare/:path*',
+        destination: 'https://sound360music.com/api/cloudflare/:path*',
+      },
+    ];
+  },
 };
 
 module.exports = withNextIntl(nextConfig);
