@@ -21,7 +21,7 @@ export default function Contact() {
         </section>
         <section className='flex flex-col items-center justify-center w-full h-full bg-[#000000] px-[40px] my-40'>
           <div className='relative flex flex-col items-center justify-center h-screen w-full'>
-            <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[1000px] max-h-[900px] w-2/3 h-3/4  bg-purple blur-[30vh] z-10'></div>
+            <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[1000px] max-h-[900px] w-2/3 h-3/4  bg-purple blur-[30vh] z-10 '></div>
             <div className='absolute  top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[600px] max-h-[500px] w-1/3 h-1/2 bg-[#ffffffee] opacity-50 blur-[30vh] z-10'></div>
             <ContactForm />
           </div>
@@ -30,7 +30,7 @@ export default function Contact() {
           <CompanyInfo />
         </section>
 
-        <section className='w-full h-full flex bg-[#101010] py-40 px-10 mt-20 '>
+        <section className='w-screen h-full flex bg-[#101010] py-40 px-10 mt-20 '>
           <Faq />
         </section>
       </div>

@@ -13,9 +13,9 @@ export default function Accordian({ id, question, answer }) {
     <>
       <li
         key={id}
-        className={`flex flex-col list-none w-[990px] h-full _bg-slate-200`}
+        className={`flex flex-col list-none max-w-[990px] w-[80vw]h-full _bg-slate-200`}
       >
-        <h3 className='text-[24px] items-center pb-2 '>
+        <h3 className='lg:text-[24px] text-[20px] items-center pb-2 '>
           <button
             className='flex w-full justify-between items-center py-5 _bg-slate-300'
             onClick={toggle}

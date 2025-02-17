@@ -71,7 +71,6 @@ GET http://localhost:3000/api/cloudflare
 GET http://sound360music.com/api/cloudflare
 ### 
 GET http://localhost:3000/api/cloudflare/199066084649
-Accept: application/json
 
 ### 
 GET http://sound360music.com/api/cloudflare/199066084649

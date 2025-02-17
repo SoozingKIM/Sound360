@@ -24,7 +24,7 @@ export default function Faq() {
   };
   return (
     <>
-      <div className='flex flex-col justify-center items-center _bg-red-300 w-full h-full'>
+      <div className='flex flex-col justify-center items-center w-screen h-full'>
         <div className='flex flex-col items-center _bg-green-200 w-full'>
           <h1 className='text-[60px] mb-10  _bg-gray-500'>{t('title')}</h1>
           <ul className='flex flex-wrap justify-center gap-[16px] mb-12'>
