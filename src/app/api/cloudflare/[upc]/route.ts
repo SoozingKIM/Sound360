@@ -1,5 +1,3 @@
-export const runtime = 'edge';
-
 export async function GET(_, { params }: { params: { upc: string } }) {
   try {
     const response = await fetch(

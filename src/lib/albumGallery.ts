@@ -13,7 +13,8 @@ export async function getD1(start: number, limit: number) {
 }
 
 export async function getD1Detail(upc: string | number) {
-  const res = await fetch(`/api/cloudflare/${upc}`);
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  const res = await fetch(`${baseUrl}/api/cloudflare/${upc}`, {});
   const album = await res.json();
   console.log(album.results[0]);
   if (!res.ok) {
