@@ -3,8 +3,6 @@ import Faq from '@/app/[locale]/(user)/components/faq';
 import CompanyInfo from '@/app/[locale]/(user)/components/companyInfo';
 import ProcessList from '@/app/[locale]/(user)/components/processList';
 
-// export const runtime = 'edge';
-
 export default function Contact() {
   return (
     <>
@@ -16,10 +14,10 @@ export default function Contact() {
             Distrubute Your <span className='whitespace-nowrap'>Music !</span>
           </h1>
         </section>
-        <section className='w-screen flex justify-center px-[40px] sm:py-[80px] py-[20px] mb-20'>
+        <section className='w-screen flex justify-center sm:px-[40px] px-[20px] sm:py-[80px] py-[20px] mb-20'>
           <ProcessList />
         </section>
-        <section className='flex flex-col items-center justify-center w-full h-full _bg-[#925151] px-[40px] my-40'>
+        <section className='flex flex-col items-center justify-center w-full h-full _bg-[#925151] sm:px-[40px] px-[20px] my-40'>
           <div className='relative flex flex-col items-center justify-center h-screen w-full'>
             <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[1000px] max-h-[900px] w-2/3 h-3/4  bg-purple blur-[30vh] z-10 '></div>
             <div className='absolute  top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[600px] max-h-[500px] w-1/3 h-1/2 bg-[#ffffffee] opacity-50 blur-[30vh] z-10'></div>

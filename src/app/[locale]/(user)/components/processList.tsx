@@ -6,7 +6,7 @@ export default function ProcessList() {
   const t = useTranslations('Contact');
   return (
     <>
-      <div className='2lg:flex 2lg:flex-nowrap grid 2md:grid-cols-3 2sm:grid-cols-2 grid-cols-1 gap-[16px] w-screen  max-w-[1280px] justify-center'>
+      <div className='2lg:flex 2lg:flex-nowrap grid 2md:grid-cols-3 2sm:grid-cols-2 grid-cols-1 gap-[16px] w-screen max-w-[1280px] justify-center'>
         <ProcessCard
           step={1}
           title={t('process1')}
