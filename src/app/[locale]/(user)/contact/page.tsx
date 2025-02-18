@@ -30,7 +30,7 @@ export default function Contact() {
           <CompanyInfo />
         </section>
 
-        <section className='w-screen h-full flex bg-[#101010] py-40 px-10 mt-20 '>
+        <section className='w-screen h-full flex bg-[#101010] py-40 sm:px-10 px-4 mt-20 '>
           <Faq />
         </section>
       </div>

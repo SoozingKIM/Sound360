@@ -13,7 +13,7 @@ export default function Accordian({ id, question, answer }) {
     <>
       <li
         key={id}
-        className={`flex flex-col list-none max-w-[990px] w-[80vw]h-full _bg-slate-200`}
+        className={`flex flex-col list-none max-w-[990px] w-full h-full _bg-slate-200`}
       >
         <h3 className='lg:text-[22px] md:text-[20px] text-[17px] items-center pb-2 '>
           <button
