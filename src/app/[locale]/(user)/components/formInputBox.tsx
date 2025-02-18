@@ -22,8 +22,8 @@ export default function FormInputBox({
   const peerFocus = `${justifyCenter ? 'peer-focus:translate-y-[-10px]' : 'peer-focus:translate-x-[10px] peer-focus:translate-y-[-10px]'} peer-focus:h-[20px] peer-focus:px-5 peer-focus:pb-0 peer-focus:text-sm peer-focus:text-white peer-focus:bg-[#171717] peer-focus:backdrop-blur-none peer-focus:z-50 peer-focus:rounded-xl`;
   return (
     <>
-      <div className='w-full _min-h-[100vh] '>
-        <div className='relative md:h-16 h-14 leading-[80px] mb-2'>
+      <div className='w-full '>
+        <div className='relative md:h-14 h-12 leading-[80px] mb-2'>
           <input
             type={type}
             id={name}
@@ -32,12 +32,12 @@ export default function FormInputBox({
             required
             placeholder=''
             pattern={type === 'url' ? 'https?://.+' : undefined}
-            className={`${className} peer absolute w-[100%] h-full outline-none text-[18px] p-3 bg-transparent border-b-[0.5px] border-white transition-all duration-300 ease-soft-spring z-50 valid:border-[#66ff00] focus:border-b-1 empty:text-white [&:not(:placeholder-shown):invalid]:border-[#fe2222] ${justifyCenter ? 'text-center' : ''}`}
+            className={`${className} peer absolute w-[100%] h-full outline-none md:text-[16px] text-[14px] p-3 bg-transparent border-b-[0.5px] border-white transition-all duration-300 ease-soft-spring z-50 valid:border-[#66ff00] focus:border-b-1 empty:text-white [&:not(:placeholder-shown):invalid]:border-[#fe2222] ${justifyCenter ? 'text-center' : ''}`}
             onChange={onChange}
             onWheel={onWheel}
           />
           <div
-            className={`absolute h-full flex items-center justify-center pb-2 md:text-xl text-md transition-all duration-300 ease-in-out ${peerFocus} ${peerInvalid} ${peerValid} ${justifyCenter ? 'left-[50%] -translate-x-1/2' : ''}`}
+            className={`absolute h-full w-full flex items-center justify-center pb-2 md:text-xl text-md transition-all duration-300 ease-in-out ${peerFocus} ${peerInvalid} ${peerValid} ${justifyCenter ? 'left-[50%] -translate-x-1/2' : ''}`}
           >
             <p>{text}</p>
           </div>

@@ -26,7 +26,9 @@ export default function Faq() {
     <>
       <div className='flex flex-col justify-center items-center w-screen h-full'>
         <div className='flex flex-col items-center _bg-green-200 w-full'>
-          <h1 className='text-[60px] mb-10  _bg-gray-500'>{t('title')}</h1>
+          <h1 className='lg:text-[60px] md:text-[48px] text-[36px] mb-10  _bg-gray-500'>
+            {t('title')}
+          </h1>
           <ul className='flex flex-wrap justify-center gap-[16px] mb-12'>
             {category.map((category) => (
               <Button

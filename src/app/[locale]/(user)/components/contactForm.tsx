@@ -24,20 +24,6 @@ export default function ContactForm() {
   const isTextareaDisabled = !name.trim(); // name이 비어 있으면 비활성화
   const [selectedPath, setSelectedPath] = useState('');
 
-  // const handleSubmit = async (event) => {
-  //   event.preventDefault(); // 폼의 기본 제출 동작을 막음
-  //   const formData = new FormData(event.target);
-  //   formData.append('path', selectedPath); // 선택된 RadioGroup 값을 추가
-  //   const formValues = Object.fromEntries(formData.entries());
-
-  //   console.log(formValues); // 폼 데이터를 콘솔에 출력
-  //   try {
-  //     await formAction(formData);
-  //   } catch (error) {
-  //     console.error('이메일 전송 중 오류:', error);
-  //   }
-  // };
-
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -52,17 +38,17 @@ export default function ContactForm() {
 
   return (
     <>
-      <div className='relative flex justify-center items-center w-screen h-full font-noto_sans_kr font-light'>
-        <div className='absolute left-[50%] 2sm:top-[50%] top-0 w-[90vw] h-[90vh] transform 2sm:-translate-y-[83%] -translate-y-[43%] -translate-x-1/2 bg-[radial-gradient(closest-corner,_#e6b7fe_20%,_#5049c2_40%,_rgba(58,55,255,0)_50%)] blur-[50px]'></div>
+      <div className='relative flex justify-center items-center w-screen h-full font-noto_sans_kr font-light _bg-red-300'>
+        <div className='absolute left-[50%] 2sm:top-[50%] top-5 2sm:w-[90vw] w-[100vw] 2sm:h-[90vh] h-[50vh] transform 2sm:-translate-y-[83%] -translate-y-[43%] -translate-x-1/2 bg-[radial-gradient(closest-corner,_#e6b7fe_20%,_#5049c2_40%,_rgba(58,55,255,0)_50%)] blur-[50px]'></div>
         <div className='absolute flex flex-col justify-end items-center w-full 2sm:top-12 top-0 translate-y-0 z-30'>
-          <h1 className='2sm:text-5xl text-3xl font-polysans_neutral mb-10 '>
+          <h1 className='md:text-5xl 2sm:text-4xl text-3xl font-polysans_neutral mb-10 '>
             Contact Letter
           </h1>
-          <div className='flex justify-center items-center w-full max-w-[800px] bg-[#11111115] backdrop-blur-4xl rounded-3xl p-5 z-20 border-1 border-neutral-100 border-opacity-60 '>
+          <div className='flex justify-center items-center lg:max-w-[800px] w-[90vw] bg-[#11111115] backdrop-blur-4xl rounded-3xl p-5 z-20 border-1 border-neutral-100 border-opacity-60 '>
             <form
               action={formAction}
               onSubmit={handleSubmit}
-              className='w-full h-full flex flex-col justify-center items-center px-16 py-10 bg-[#171717] text-[#f8f8f8] rounded-3xl '
+              className='w-full h-full flex flex-col justify-center items-center sm:px-16 px-10 py-10 bg-[#171717] text-[#f8f8f8] rounded-2xl '
             >
               {actionState?.message}
               <div className='flex flex-col w-full justify-center gap-4 pt-10'>
@@ -91,7 +77,7 @@ export default function ContactForm() {
                   />
 
                   <div className='relative'>
-                    <div className='absolute top-[40%] right-5 z-[60]'>
+                    <div className='absolute top-[40%] sm:right-5 right-2 z-[60]'>
                       <Tooltip
                         showArrow
                         content={t('form.tooltip')}
@@ -99,7 +85,7 @@ export default function ContactForm() {
                         className='text-black'
                       >
                         <button>
-                          <IoIosInformationCircle />
+                          <IoIosInformationCircle className='md:text-lg sm:text-md text-sm' />
                         </button>
                       </Tooltip>
                     </div>
@@ -118,7 +104,7 @@ export default function ContactForm() {
                     justifyCenter
                   />
 
-                  <div className='grid grid-rows-[auto_1fr] gap-2 items-center w-full'>
+                  <div className='grid grid-rows-[auto_1fr] gap-2 items-center w-full sm:h-full h-48 _bg-slate-500'>
                     <label
                       htmlFor='text'
                       className={`md:text-xl text-md ${isTextareaDisabled ? 'text-zinc-600' : ''} text-center `}
@@ -134,7 +120,7 @@ export default function ContactForm() {
                           : t('form.prMsg')
                       }
                       disabled={isTextareaDisabled}
-                      className={`text-[#c0c0c0] bg-[#31313171] border-1 p-3 ${
+                      className={`text-[#c0c0c0] bg-[#31313171] _bg-red-700 h-full border-1 p-3 ${
                         isTextareaDisabled
                           ? 'opacity-50 cursor-not-allowed'
                           : ''
@@ -147,7 +133,7 @@ export default function ContactForm() {
                     size='sm'
                     name='path'
                     onChange={(e) => setSelectedPath(e.target.value)}
-                    className='self-start text-sm'
+                    className='text-md text-center '
                   >
                     <Radio value='포털 검색'>
                       <p className=''>{t('form.pathOption.1')}</p>
@@ -165,7 +151,10 @@ export default function ContactForm() {
                     <Radio value='기타'>{t('form.pathOption.6')}</Radio>
                   </RadioGroup>
                 </div>
-                <div className='flex justify-center items-center w-full h-full _bg-slate-500 mt-5'>
+                <div className='flex flex-col justify-center items-center w-full h-full _bg-slate-500 mt-5'>
+                  <div className='text-[11px] text-white text-center mb-4'>
+                    전송 시 개인정보제공에 동의한 것으로 간주됩니다.
+                  </div>
                   <div className='relative group'>
                     <div className='absolute -inset-0.5 bg-gradient-to-r from-pink via-blue to-mint rounded-full blur-md opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100'></div>
                     <button
@@ -174,7 +163,7 @@ export default function ContactForm() {
                     >
                       <div className='absolute inset-0 bg-gradient-to-r from-pink via-blue to-mint group-hover:opacity-100 transition-opacity duration-500'></div>
                       <div className='relative z-10 flex flex-col justify-center items-center w-[90px] h-[40px] bg-[#222222] rounded-full text-[#f2f2f2] text-center text-[16px]'>
-                        <p className='leading-none align-middle'>
+                        <p className='leading-none align-middle pb-1'>
                           {t('form.btn')}
                         </p>
                       </div>

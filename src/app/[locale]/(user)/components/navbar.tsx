@@ -6,6 +6,7 @@ import { Link, useRouter, usePathname } from '@/i18n/routing';
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import { IoCloseSharp } from 'react-icons/io5';
+import GoToHome from './goToHome';
 
 const menu = 'text-white mx-1 px-4 text-[14px] font-thin';
 const menu_md =
@@ -25,8 +26,9 @@ export default function NavBar() {
     <>
       <nav className='font-dm_mono text-white '>
         <div
-          className={`md:hidden fixed w-full h-[70px] ${isOpen ? 'bg-black' : 'bg-[#000000a0]'} backdrop-blur-md z-50`}
+          className={`md:hidden fixed w-full h-[70px] ${isOpen ? 'bg-black' : 'bg-[#000000a0]'} backdrop-blur-md z-[200]`}
         >
+          {isOpen ? <GoToHome /> : ''}
           <button
             onClick={() => setIsOpen(!isOpen)}
             className='fixed right-3 translate-y-1/2 flex justify-center items-center w-8 h-8 cursor-pointer'
@@ -45,7 +47,7 @@ export default function NavBar() {
         </div>
 
         <div
-          className={`md:hidden fixed top-[70px] left-0 flex flex-col items-center h-full w-full bg-black z-50 transition-all duration-600 
+          className={`md:hidden fixed pt-[70px] left-0 flex flex-col items-center h-full w-full bg-black transition-all duration-600 z-[190]
           ${
             isOpen
               ? 'opacity-100 translate-y-0'
