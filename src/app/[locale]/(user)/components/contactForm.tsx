@@ -7,10 +7,11 @@ import FormInputBox from './formInputBox';
 import { RadioGroup, Radio } from '@heroui/radio';
 import { Tooltip } from '@heroui/tooltip';
 import { IoIosInformationCircle } from 'react-icons/io';
-import { useTranslations } from 'next-intl';
+import { IntlProvider, useTranslations } from 'next-intl';
 
 interface FormState {
   message?: string;
+  success?: boolean;
 }
 
 export default function ContactForm() {
@@ -18,21 +19,41 @@ export default function ContactForm() {
 
   const [actionState, formAction] = useFormState<FormState, FormData>(
     sendEmail,
-    { message: '' }
+    { message: '', success: false }
   );
   const [name, setName] = useState(''); // name 값을 추적
   const isTextareaDisabled = !name.trim(); // name이 비어 있으면 비활성화
   const [selectedPath, setSelectedPath] = useState('');
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
     formData.append('path', selectedPath);
 
     try {
       await formAction(formData);
+      if (actionState.success) {
+        alert('이메일 전송 완료');
+      }
     } catch (error) {
-      console.error('이메일 전송 중 오류:', error);
+      alert('이메일 전송 중 오류가 발생했습니다. 다시 시도해 주세요.');
+    }
+  };
+
+  const askSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const privacyConsent = document.getElementById(
+      'privacy-consent'
+    ) as HTMLInputElement;
+
+    if (!privacyConsent.checked) {
+      alert('개인정보 제공에 동의해주세요.');
+    } else {
+      const isConfirmed = window.confirm('contact 요청을 보내시겠습니까?');
+      if (isConfirmed) {
+        handleSubmit(e);
+      }
     }
   };
 
@@ -46,11 +67,9 @@ export default function ContactForm() {
           </h1>
           <div className='flex justify-center items-center lg:max-w-[800px] w-[90vw] bg-[#11111115] backdrop-blur-4xl rounded-3xl p-5 z-20 border-1 border-neutral-100 border-opacity-60 '>
             <form
-              action={formAction}
-              onSubmit={handleSubmit}
+              onSubmit={(e) => askSubmit(e)}
               className='w-full h-full flex flex-col justify-center items-center sm:px-16 px-10 py-10 bg-[#171717] text-[#f8f8f8] rounded-2xl '
             >
-              {actionState?.message}
               <div className='flex flex-col w-full justify-center gap-4 pt-10'>
                 <div className='grid grid-cols-1 2sm:grid-cols-2 gap-x-8 gap-y-4 w-full'>
                   <div className='2sm:col-span-2 col-span-1'>
@@ -129,7 +148,7 @@ export default function ContactForm() {
                     />
                   </div>
                   <RadioGroup
-                    label={t('form.pathQuestion')}
+                    label={`${t('form.pathQuestion')} *`}
                     size='sm'
                     name='path'
                     onChange={(e) => setSelectedPath(e.target.value)}
@@ -152,8 +171,16 @@ export default function ContactForm() {
                   </RadioGroup>
                 </div>
                 <div className='flex flex-col justify-center items-center w-full h-full _bg-slate-500 mt-5'>
-                  <div className='text-[11px] text-white text-center mb-4'>
-                    전송 시 개인정보제공에 동의한 것으로 간주됩니다.
+                  <div className='flex items-center gap-2 mb-4'>
+                    <input
+                      type='radio'
+                      id='privacy-consent'
+                      required
+                      className='w-4 h-4 accent-gray-800'
+                    />
+                    <label htmlFor='privacy-consent' className='text-sm'>
+                      개인정보 제공에 동의합니다.
+                    </label>
                   </div>
                   <div className='relative group'>
                     <div className='absolute -inset-0.5 bg-gradient-to-r from-pink via-blue to-mint rounded-full blur-md opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100'></div>

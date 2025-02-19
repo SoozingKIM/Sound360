@@ -45,7 +45,7 @@ export function DolbyPromotion({ t, locale }) {
 export function DolbyPromotionDetail({ t }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('content1.detail')}</p>
+      <p className={`${detailText}`}>{t('dolby.detail')}</p>
     </>
   );
 }

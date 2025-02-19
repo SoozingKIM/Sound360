@@ -4,6 +4,7 @@ import nodemailer from 'nodemailer';
 
 interface FormState {
   message?: string;
+  success?: boolean;
 }
 
 const transporter = nodemailer.createTransport({
@@ -46,16 +47,15 @@ export async function sendEmail(prevState: FormState, formData: FormData) {
     `;
 
     await transporter.sendMail({
-      from: `SOUND360 유통 문의 발송`, // 보내는 이메일
-      to: process.env.MAIL_TO, // 받는 이메일
+      from: `SOUND360 유통 문의 발송`,
+      to: process.env.MAIL_TO,
       subject,
       html,
     });
 
-    console.log('이메일 전송 성공');
-    return { message: '이메일 전송 성공' };
+    return { message: '이메일 전송 성공', success: true };
   } catch (error) {
     console.log(error);
-    return { message: '전송 실패' };
+    return { message: '전송 실패', success: false };
   }
 }
