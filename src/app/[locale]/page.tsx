@@ -2,8 +2,7 @@
 
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, ScrollTrigger } from 'gsap/all';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
@@ -11,7 +10,7 @@ import HomeContents from './(user)/components/homeContents';
 import HomeSummary from './(user)/components/homeSummary';
 
 export default function ScrollAnimation() {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
+  gsap.registerPlugin(ScrollTrigger);
   const containerRef = useRef(null);
 
   useGSAP(
@@ -27,6 +26,19 @@ export default function ScrollAnimation() {
           end: 'top center',
           endTrigger: '.js-ScrollAnime',
           scrub: 2,
+          // markers: true,
+        },
+      });
+      gsap.from('.logo-mobile', {
+        y: '200vh',
+        scale: 3,
+        yPercent: -10,
+        scrollTrigger: {
+          trigger: '.js-ScrollAnime',
+          start: 'top bottom',
+          end: 'top center',
+          endTrigger: '.js-ScrollAnime',
+          scrub: 3,
           // markers: true,
         },
       });
@@ -115,30 +127,31 @@ export default function ScrollAnimation() {
       ref={containerRef}
       className='w-screen h-auto _overflow-x-hidden relative '
     >
-      <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 z-[60] _w-[800px] h-[80px] w-1/4 _max-w-[350px] _bg-slate-400 '>
+      <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 _z-[60] _w-[800px] sm:h-[80px] h-[70px] sm:w-1/4 w-1/2 z-[200] '>
         <Link href={`/`}>
           <Image
             src='/logo/360_logo_wordmark_white.webp'
             fill
             alt='logo'
-            className='logo scale-[70%] object-contain w-auto h-auto'
+            sizes=''
+            className='sm:logo logo-mobile scale-[70%] object-contain sm:w-auto w-screen h-auto'
           />
         </Link>
       </div>
-      <div className='relative w-screen h-screen bg-black video-start '></div>
-      <div className='js-ScrollAnime _absolute w-full h-screen flex justify-center items-center _bg-[#DABCB0] content z-[100]'>
+      <div className='relative w-screen sm:h-screen h-[80vh] bg-black video-start '></div>
+      <div className='js-ScrollAnime _absolute w-full h-screen flex justify-center items-center _bg-[#DABCB0] content z-[200]'>
         <div className='h-screen flex '>
-          <div className='w-full relative overflow-hidden mx-auto h-screen '>
-            <h2 className='text-white text-[2rem] text-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)]'>
+          <div className='w-screen relative overflow-hidden mx-auto h-screen text-center'>
+            <h2 className='text-white w-screensm:text-[2rem] text-[1.5rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)]'>
               {t('Intro1')}
             </h2>
-            <h2 className='text-white text-[4.5rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)]'>
+            <h2 className='text-white sm:text-[2rem] text-[1.5rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)]'>
               {t('Intro2')}
             </h2>
-            <div className='summary opacity-0 absolute inset-0 _z-10 w-full h-full'>
+            <div className='flex justify-center items-center summary opacity-0 absolute inset-0 w-screen h-auto bg-black'>
               <HomeSummary />
             </div>
-            <div className='w-full h-screen  z-[100]'>
+            <div className='w-full h-screen'>
               <video
                 className='js-ScrollAnime-movie w-full h-screen object-cover [clip-path:circle(0%)] '
                 autoPlay

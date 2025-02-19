@@ -26,7 +26,7 @@ export default function NavBar() {
     <>
       <nav className='font-dm_mono text-white '>
         <div
-          className={`md:hidden fixed w-full h-[70px] ${isOpen ? 'bg-black' : 'bg-[#000000a0]'} backdrop-blur-md z-[200]`}
+          className={`md:hidden fixed w-full h-[70px] ${isOpen ? 'bg-black' : 'bg-[#00000066]'} backdrop-blur-md z-[200]`}
         >
           {isOpen ? <GoToHome /> : ''}
           <button

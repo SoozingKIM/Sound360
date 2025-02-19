@@ -4,7 +4,7 @@ import { SiDolby } from 'react-icons/si';
 
 const title =
   'text-[#858585] 2md:text-[24px] text-[20px] _text-[16px] _bg-black ';
-const promotion = `text-black font-bold _font-noto_sans_kr }`;
+const promotion = `text-black font-bold lg:text-[50px] 2md:text-[44px] sm:text-[40px] text-[35px] _font-noto_sans_kr }`;
 const detailText = 'text-[14px]';
 
 export function DolbyPromotion({ t, locale }) {
@@ -53,7 +53,7 @@ export function DolbyPromotionDetail({ t }) {
 export function ReferralPromotion({ t, locale }) {
   return (
     <>
-      <div className='w-full h-full flex flex-col text-black justify-center items-center relative px-10 pb-32'>
+      <div className='w-full h-full flex flex-col text-black justify-center items-center relative sm:px-10 px-3 lg:pb-32 md:pb-28 pb-10'>
         <div className={`${title} p-4 pb-5`}>
           <p>Referral Program</p>
         </div>
@@ -64,7 +64,7 @@ export function ReferralPromotion({ t, locale }) {
         </div>
 
         {/* White Box */}
-        <div className='absolute w-full  bottom-0 left-0 right-0 md:px-10 px-4'>
+        <div className='absolute w-full bottom-0 left-0 right-0 md:px-10 sm:px-4 px-'>
           <div className='relative w-full h-auto aspect-[4/1] '>
             <Image
               src='/image/hands-shadow.webp'
@@ -103,7 +103,7 @@ export function ReferralPromotionDetail({ t }) {
 export function PlatformPromotion({ t, locale }) {
   return (
     <>
-      <div className='w-full h-full flex flex-col text-black justify-between items-center py-16 gap-3'>
+      <div className='w-full h-full flex flex-col text-black justify-between items-center md:py-16 py-3 gap-3'>
         <div className='relative w-full 2md:h-32 h-36 _bg-white'>
           <Image
             src='/image/playlist-top.webp'
@@ -299,7 +299,8 @@ export function PlaylistPromotion({ t, locale }) {
         <div
           className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[40px]' : '2md:text-[44px] text-[36px]'} leading-tight`}
         >
-          <p>{t('playlist.title')}</p>
+          {t('playlist.title.1')}
+          <span className='whitespace-nowrap'>{t('playlist.title.2')}</span>
         </div>
         {/* <div className=' w-[300px] _bg-black h-[430px] overflow-hidden'>
           <Image

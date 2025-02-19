@@ -7,7 +7,7 @@ export default function HomePromotionList() {
   return (
     <>
       <div
-        className='grid grid-cols-3 w-full h-[600px] grid-auto-rows-min px-10 gap-5'
+        className='grid 2sm:grid-cols-3 grid-cols-1 w-full 2sm:h-[600px] h-[1000px] grid-auto-rows-min sm:px-10 px-4 gap-5'
         style={{ gridAutoRows: 'minmax(0, 1fr)' }}
       >
         <HomePromotionCard
