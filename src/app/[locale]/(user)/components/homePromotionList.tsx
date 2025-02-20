@@ -13,30 +13,30 @@ export default function HomePromotionList() {
         <HomePromotionCard
           name={t('Content2_promotion1')}
           className={'bg-zinc-500'}
-          src='/image/dolby-atmos.jpg'
+          src='/image/dolby-atmos.webp'
           imgStyle='center 60%'
         />
         <HomePromotionCard
           name={t('Content2_promotion2')}
           className={'bg-zinc-700'}
-          src='/image/referral-promo.png'
+          src='/image/referral-promo.webp'
           imgStyle='40% 20%'
         />
         <HomePromotionCard
           name={t('Content2_promotion3')}
           className={'bg-zinc-500'}
-          src='/image/music-dsp.png'
+          src='/image/music-dsp.webp'
         />
         <HomePromotionCard
           name={t('Content2_promotion4')}
           className={'bg-black'}
-          src='/image/sns-promo.png'
+          src='/image/sns-promo.webp'
           imgStyle='50% 50%'
         />
         <HomePromotionCard
           name={t('Content2_promotion5')}
           className={'bg-zinc-800'}
-          src='/image/youtube-promo.png'
+          src='/image/youtube-promo.webp'
         />
         <div className='flex flex-col w-full h-full text-white text-content justify-center '>
           <div className='mb-8'>
