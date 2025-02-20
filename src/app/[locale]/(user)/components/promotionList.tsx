@@ -55,7 +55,7 @@ export default function PromotionList() {
         timeline.from(box, {
           y: 50,
           opacity: 0.1,
-          scrub: true,
+          // scrub: true,
         });
       });
     },

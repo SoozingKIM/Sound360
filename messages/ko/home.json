@@ -8,8 +8,8 @@
     "Content1_title": "공간 음향 전문 유통",
     "Content2_title": "다양한 프로모션",
     "Content3_title": "선급 & 투자 유통 진행",
-    "Content4_title": "전세계 120여 개 플랫폼에 유통",
-    "Content1_desc": "공간음향 제작사부터 이어진 SOUND360의 전문성을 음원 유통까지 함께하세요.",
+    "Content4_title": "전세계 120여 개<br>플랫폼에 유통</br>",
+    "Content1_desc": "공간음향 제작사부터 이어진 SOUND360의 전문성을<br>음원 유통까지 함께하세요.</br>",
     "Content1_studio": "SOUND360과 유통을 함께하면\n유명 K-pop 아티스트와 작업하는 SOUND360 스튜디오의\n돌비 애트모스 음원 제작 무료 지원까지!",
     "Content1_btn": "SOUND360 스튜디오 구경가기 ▶︎",
     "Content2_desc": "아티스트를 생각하는 다양한 프로모션을 진행하고요 어쩌고 저쩌고 내용들 막 있습니다.",
@@ -20,9 +20,10 @@
     "Content2_promotion5": "유튜브 Playlist",
     "Content2_more": "더 많은 프로모션과\n자세한 내용을 알고싶다면?",
     "Content2_btn": "프로모션 더보기 ▶︎",
-    "Content3_desc": "선급 및 투자 유통 진행과 콘텐츠 제작 지원 프로그램을 상시 운영합니다. SOUND360 음원 유통 서비스를 이용 중인 아티스트 뿐만 아니라, 그 외 모든 아티스트 분들께 열린 기회를 제공합니다.",
-    "Content3_btn": "문의 하러 가기",
-    "Content3_btn_copy": "이메일 주소가 복사되었습니다!"
+    "Content3_desc": "선급 및 투자 유통 진행과 콘텐츠 제작 지원 <br>프로그램을 상시 운영합니다.</br>\nSOUND360 음원 유통 서비스를<br>이용 중인 아티스트 뿐만 아니라,</br>\n그 외 모든 아티스트 분들께 열린 기회를 제공합니다.",
+    "Content3_btn": "문의 메일 주소 복사하기",
+    "Content3_btn_copy": "이메일 주소가 복사되었습니다!",
+    "Content3_btn_copy_desc": "이메일 메신저에 가서 붙여넣기하세요."
   },
   "GoToDistribute": {
     "title": "음원 유통은 SOUND360",

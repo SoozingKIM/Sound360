@@ -86,15 +86,6 @@ export function ReferralPromotionDetail({ t }) {
         <div className='w-full h-full flex flex-col justify-center items-center mb-3'>
           <p className={`${detailText}`}>{t('referral.detail')}</p>
         </div>
-        <div
-          className={`w-full h-full flex flex-col _text-black justify-center items-center ${detailText}>`}
-        >
-          <p>{t('referral.detail')}</p>
-          <p>1. 추천 할 아티스트가 추천코드 발급받기</p>
-          <p>2. 추천받은 아티스트에게 전달</p>
-          <p>3. 추천받은 아티스트 가입 및 계약</p>
-          <p>4. 보상 지급</p>
-        </div>
       </div>
     </>
   );

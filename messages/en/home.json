@@ -21,8 +21,9 @@
     "Content2_more": "More promotions and\nmore details you want to know?",
     "Content2_btn": "More promotions ▶︎",
     "Content3_desc": "We offer advance payment and investment-based distribution,\nalong with a content production support program—available year-round.\nThis opportunity is open to all artists, not just those using SOUND360's services!",
-    "Content3_btn": "Ask Now",
-    "Content3_btn_copy": "Email address copied!"
+    "Content3_btn": "Click to Copy Email",
+    "Content3_btn_copy": "Email address copied!",
+    "Content3_btn_copy_desc": "Paste it into your email messenger."
   },
   "GoToDistribute": {
     "title": "Distribute with SOUND360",

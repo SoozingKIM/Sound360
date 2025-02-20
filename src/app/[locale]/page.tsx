@@ -23,25 +23,25 @@ export default function ScrollAnimation() {
         scrollTrigger: {
           trigger: '.js-ScrollAnime',
           start: 'top bottom',
-          end: 'top center',
+          end: '140% 60%',
           endTrigger: '.js-ScrollAnime',
           scrub: 2,
-          // markers: true,
+          markers: true,
         },
       });
-      gsap.from('.logo-mobile', {
-        y: '200vh',
-        scale: 3,
-        yPercent: -10,
-        scrollTrigger: {
-          trigger: '.js-ScrollAnime',
-          start: 'top bottom',
-          end: 'top center',
-          endTrigger: '.js-ScrollAnime',
-          scrub: 3,
-          // markers: true,
-        },
-      });
+      // gsap.from('.logo-mobile', {
+      //   y: '200vh',
+      //   scale: 3,
+      //   yPercent: -10,
+      //   scrollTrigger: {
+      //     trigger: '.js-ScrollAnime',
+      //     start: 'top bottom',
+      //     end: 'top center',
+      //     endTrigger: '.js-ScrollAnime',
+      //     scrub: 3,
+      //     // markers: true,
+      //   },
+      // });
 
       gsap
         .timeline({
@@ -123,22 +123,19 @@ export default function ScrollAnimation() {
   const t = useTranslations('Home');
 
   return (
-    <div
-      ref={containerRef}
-      className='w-screen h-auto _overflow-x-hidden relative '
-    >
-      <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 _z-[60] _w-[800px] sm:h-[80px] h-[70px] sm:w-1/4 w-1/2 z-[200] '>
+    <div ref={containerRef} className='w-screen h-auto relative '>
+      <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 _z-[60] _w-[800px] sm:h-[80px] h-[70px] sm:w-1/4 w-1/3 z-[200] '>
         <Link href={`/`}>
           <Image
             src='/logo/360_logo_wordmark_white.webp'
             fill
             alt='logo'
             sizes=''
-            className='sm:logo logo-mobile scale-[70%] object-contain sm:w-auto w-screen h-auto'
+            className='logo _logo-mobile scale-[70%] object-contain sm:w-auto w-screen h-auto'
           />
         </Link>
       </div>
-      <div className='relative w-screen sm:h-screen h-[80vh] bg-black video-start '></div>
+      <div className='relative w-screen sm:h-screen h-[70vh] bg-black video-start '></div>
       <div className='js-ScrollAnime _absolute w-full h-screen flex justify-center items-center _bg-[#DABCB0] content z-[200]'>
         <div className='h-screen flex '>
           <div className='w-screen relative overflow-hidden mx-auto h-screen text-center'>

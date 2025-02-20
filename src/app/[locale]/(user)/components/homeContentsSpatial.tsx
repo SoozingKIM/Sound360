@@ -9,11 +9,17 @@ export default function HomeContentsSpatial() {
       <div className='w-full '>
         <div className='flex flex-col justify-center items-center py-20 rounded-3xl  _shadow-[10px_10px_18px_#363636,-10px_-10px_18px_#373737]'>
           <h1 className='text-title mb-10'>{t('Content1_title')}</h1>
-          <p className='text-content font-thin'>{t('Content1_desc')}</p>
+          <p className='text-content font-thin'>
+            {t.rich('Content1_desc', {
+              br: (chunks) => (
+                <span className='whitespace-nowrap'>{chunks}</span>
+              ),
+            })}
+          </p>
           <div className='w-full max-w-[768px] h-full max-h-[800px] mt-10 rounded-xl justify-between _bg-emerald-900'>
             <div className='flex flex-col w-full h-full bg-[#c5c5c51f] pt-20 rounded-md justify-center border-1 border-[#ffffff6d] '>
               <div className='flex w-full sm:px-20 px-5 py-20 pt-3 _bg-slate-600'>
-                <div className='relative w-full h-auto aspect-[3.3/1] opacity-95 _bg-slate-400'>
+                <div className='relative w-full h-auto aspect-[3.3/1] opacity-95 '>
                   <Image
                     src='/image/sound360-albums-shadow.webp'
                     alt='sound360 casestudy'

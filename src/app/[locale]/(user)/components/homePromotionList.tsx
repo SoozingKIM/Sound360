@@ -7,36 +7,44 @@ export default function HomePromotionList() {
   return (
     <>
       <div
-        className='grid 2sm:grid-cols-3 grid-cols-1 w-full 2sm:h-[600px] h-[1000px] grid-auto-rows-min sm:px-10 px-4 gap-5'
+        className='grid 2sm:grid-cols-3 grid-cols-1 w-full 2sm:h-[600px] h-[1300px] grid-auto-rows-min 2md:px-10 md:px-0 px-4 gap-5'
         style={{ gridAutoRows: 'minmax(0, 1fr)' }}
       >
         <HomePromotionCard
           name={t('Content2_promotion1')}
           className={'bg-zinc-500'}
+          src='/image/dolby-atmos.jpg'
+          imgStyle='center 60%'
         />
         <HomePromotionCard
           name={t('Content2_promotion2')}
-          className={'bg-zinc-600'}
+          className={'bg-zinc-700'}
+          src='/image/referral-promo.png'
+          imgStyle='40% 20%'
         />
         <HomePromotionCard
           name={t('Content2_promotion3')}
-          className={'bg-zinc-700'}
+          className={'bg-zinc-500'}
+          src='/image/music-dsp.png'
         />
         <HomePromotionCard
           name={t('Content2_promotion4')}
-          className={'bg-zinc-300'}
+          className={'bg-black'}
+          src='/image/sns-promo.png'
+          imgStyle='50% 50%'
         />
         <HomePromotionCard
           name={t('Content2_promotion5')}
-          className={'bg-zinc-400'}
+          className={'bg-zinc-800'}
+          src='/image/youtube-promo.png'
         />
         <div className='flex flex-col w-full h-full text-white text-content justify-center '>
           <div className='mb-8'>
             <p>{t('Content2_more')}</p>
           </div>
-          <Link href={'/delivery/promotion'}>
-            <button className='px-8 py-3 border-1 rounded-full cursor-pointer hover:animate-none hover:bg-mint hover:text-black transition-all duration-500 animate-buttonBlinkMint'>
-              <p>{t('Content2_btn')}</p>
+          <Link href={'/promotion'}>
+            <button className='px-8 py-3 border-1 rounded-full hover:animate-none hover:bg-mint hover:text-black transition-all duration-500 animate-buttonBlinkMint cursor-pointer'>
+              <p className='cursor-pointer'>{t('Content2_btn')}</p>
             </button>
           </Link>
         </div>

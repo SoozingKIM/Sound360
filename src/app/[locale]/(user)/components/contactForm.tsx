@@ -7,7 +7,7 @@ import FormInputBox from './formInputBox';
 import { RadioGroup, Radio } from '@heroui/radio';
 import { Tooltip } from '@heroui/tooltip';
 import { IoIosInformationCircle } from 'react-icons/io';
-import { IntlProvider, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 interface FormState {
   message?: string;
@@ -37,6 +37,7 @@ export default function ContactForm() {
         alert('이메일 전송 완료');
       }
     } catch (error) {
+      console.log(error);
       alert('이메일 전송 중 오류가 발생했습니다. 다시 시도해 주세요.');
     }
   };
