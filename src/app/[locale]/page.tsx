@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ScrollTrigger } from 'gsap/all';
 import Image from 'next/image';
@@ -73,6 +73,7 @@ export default function ScrollAnimation() {
             scrub: 2,
             pin: true,
             pinSpacing: true,
+            toggleActions: 'play none reverse none',
             // markers: true,
           },
         })
@@ -108,14 +109,31 @@ export default function ScrollAnimation() {
           '.js-ScrollAnime-movie',
           {
             clipPath: 'circle(0%)',
-            ease: 'none',
+            ease: 'power2.inOut',
+            scrub: 1,
+            immediateRender: true,
+            toggleActions: 'play none reverse none',
           },
           'disappered'
         )
-        .to('.summary', {
-          scrub: 3,
-          opacity: 1,
-        });
+        .fromTo(
+          '.summary',
+          {
+            opacity: 0,
+            visibility: 'hidden',
+          },
+          {
+            opacity: 1,
+            visibility: 'visible',
+            ease: 'power2.inOut',
+            scrub: 1,
+            immediateRender: false,
+            onStart: () => {
+              gsap.set('.js-ScrollAnime-movie', { visibility: 'hidden' });
+            },
+          },
+          '>='
+        );
     },
     { scope: containerRef } // ✅ `scope`를 활용하여 GSAP 컨텍스트 최적화
   );
@@ -151,9 +169,11 @@ export default function ScrollAnimation() {
             <div className='w-full h-screen'>
               <video
                 className='js-ScrollAnime-movie w-full h-screen object-cover [clip-path:circle(0%)] '
+                playsInline
                 autoPlay
                 loop
                 muted
+                preload='auto'
               >
                 <source src='/video/video.mp4' type='video/mp4' />
               </video>
