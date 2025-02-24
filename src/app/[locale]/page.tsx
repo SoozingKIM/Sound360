@@ -26,7 +26,7 @@ export default function ScrollAnimation() {
           end: '140% 60%',
           endTrigger: '.js-ScrollAnime',
           scrub: 2,
-          markers: true,
+          // markers: true,
         },
       });
       // gsap.from('.logo-mobile', {

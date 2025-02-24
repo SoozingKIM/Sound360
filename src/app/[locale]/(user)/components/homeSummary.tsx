@@ -29,7 +29,7 @@ export default function HomeSummary() {
 
   return (
     <>
-      <div className='flex w-screen h-auto _h-screen _bg-[#7d4e4e] justify-center items-center z-[180]'>
+      <div className='flex w-screen h-auto _h-screen _bg-[#7d4e4e] justify-center items-center _z-[180]'>
         <div className='w-full max-w-[1200px] grid md:grid-cols-3 grid-cols-1 md:gap-0 gap-10 justify-items-center xl:m-20 lg:m-10 m-6'>
           <Card
             gradients='bg-gradient-to-r from-pink via-blue to-mint text-[9px]'
