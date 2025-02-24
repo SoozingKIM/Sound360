@@ -111,8 +111,6 @@ export default function ScrollAnimation() {
             clipPath: 'circle(0%)',
             ease: 'power2.inOut',
             scrub: 1,
-            immediateRender: true,
-            toggleActions: 'play none reverse none',
           },
           'disappered'
         )
@@ -121,16 +119,22 @@ export default function ScrollAnimation() {
           {
             opacity: 0,
             visibility: 'hidden',
+            duration: 1,
+            immediateRender: false,
           },
           {
             opacity: 1,
             visibility: 'visible',
             ease: 'power2.inOut',
-            scrub: 1,
+            // scrub: 1,
+            duration: 1,
             immediateRender: false,
-            // onStart: () => {
-            //   gsap.set('.js-ScrollAnime-movie', { visibility: 'hidden' });
-            // },
+            onStart: () => {
+              gsap.set('.js-ScrollAnime-movie', { visibility: 'hidden' });
+            },
+            onReverseComplete: () => {
+              gsap.set('.js-ScrollAnime-movie', { visibility: 'visible' });
+            },
           },
           '>='
         );
