@@ -128,9 +128,9 @@ export default function ScrollAnimation() {
             ease: 'power2.inOut',
             scrub: 1,
             immediateRender: false,
-            onStart: () => {
-              gsap.set('.js-ScrollAnime-movie', { visibility: 'hidden' });
-            },
+            // onStart: () => {
+            //   gsap.set('.js-ScrollAnime-movie', { visibility: 'hidden' });
+            // },
           },
           '>='
         );
@@ -168,7 +168,7 @@ export default function ScrollAnimation() {
             </div>
             <div className='w-full h-screen'>
               <video
-                className='js-ScrollAnime-movie w-full h-screen object-cover [clip-path:circle(0%)] '
+                className='js-ScrollAnime-movie w-full h-screen object-cover [clip-path:circle(0%)] fixed'
                 playsInline
                 autoPlay
                 loop
