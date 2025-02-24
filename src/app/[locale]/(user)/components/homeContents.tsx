@@ -12,7 +12,7 @@ export default function HomeContents() {
       <div className='flex flex-col w-screen h-full'>
         <section>
           <div className='flex w-screen justify-center items-center 2md:px-[60px] 2sm:px-8 px-4'>
-            <div className='flex flex-col w-full max-w-[1200px] text-center mt-[50%]'>
+            <div className='flex flex-col w-full max-w-[1200px] text-center mt-[10%]'>
               <section className='h-screen flex justify-center items-center my-32 '>
                 <HomeContentsSpatial />
               </section>

@@ -26,7 +26,7 @@ export default async function AlbumDetailIntercept({
           {album.artist_name}
         </h2>
         <p className='text-[#171717] text-xs my-1'>{album.release_date}</p>
-        <div className='rounded-lg relative lg:w-[520px] lg:h-[520px] md:w-[420px] md:h-[420px] my-4 shadow-lg'>
+        <div className='rounded-lg relative lg:w-[520px] lg:h-[520px] md:w-[420px] md:h-[420px] w-[300px] h-[300px] sm:my-4 mt-4 shadow-lg'>
           <Image
             alt={album.album_title}
             fill

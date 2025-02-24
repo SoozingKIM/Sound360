@@ -81,30 +81,18 @@ export default function ScrollAnimation() {
           opacity: 1,
           filter: 'blur(0px) brightness(1)',
         })
-        .to(
-          '.js-ScrollAnime-text',
-          {
-            opacity: 0,
-            filter: 'blur(0px) brightness(1)',
-          },
-          'next'
-        )
-        .to(
-          '.js-ScrollAnime-text-2',
-          {
-            opacity: 1,
-            filter: 'blur(0px) brightness(1)',
-          },
-          'next'
-        )
-        .to(
-          '.js-ScrollAnime-text-2',
-          {
-            opacity: 0,
-            filter: 'blur(0px) brightness(1)',
-          },
-          'disappered'
-        )
+        .to('.js-ScrollAnime-text', {
+          opacity: 0,
+          filter: 'blur(0px) brightness(1)',
+        })
+        .to('.js-ScrollAnime-text-2', {
+          opacity: 1,
+          filter: 'blur(0px) brightness(1)',
+        })
+        .to('.js-ScrollAnime-text-2', {
+          opacity: 0,
+          filter: 'blur(0px) brightness(1)',
+        })
         .to(
           '.js-ScrollAnime-movie',
           {
@@ -135,8 +123,7 @@ export default function ScrollAnimation() {
             onReverseComplete: () => {
               gsap.set('.js-ScrollAnime-movie', { visibility: 'visible' });
             },
-          },
-          '>='
+          }
         );
     },
     { scope: containerRef } // ✅ `scope`를 활용하여 GSAP 컨텍스트 최적화
@@ -179,7 +166,10 @@ export default function ScrollAnimation() {
                 muted
                 preload='auto'
               >
-                <source src='/video/video.mp4' type='video/mp4' />
+                <source
+                  src='https://pub-4f182b21891447c5b370c5d54a4c438d.r2.dev/intro.mp4'
+                  type='video/mp4'
+                />
               </video>
             </div>
           </div>
