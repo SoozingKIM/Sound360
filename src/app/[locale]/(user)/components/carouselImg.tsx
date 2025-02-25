@@ -10,6 +10,7 @@ export default function CarouselImg({ path, alt }) {
         height={100}
         className='max-w-none w-auto'
         style={{ objectFit: 'contain', objectPosition: 'center' }}
+        unoptimized
       />
     </>
   );
