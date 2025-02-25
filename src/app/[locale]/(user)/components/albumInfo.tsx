@@ -15,20 +15,24 @@ export default function Album({ content, isLoaded }) {
 
   return (
     <>
-      <div className='lg:p-1 p-3 cursor-pointer h-full' onClick={handleClick}>
+      <div
+        className='lg:p-1 p-3 cursor-pointer h-full w-full'
+        onClick={handleClick}
+      >
         <Skeleton
-          className={`rounded-lg mb-1 ${!isLoaded ? skeletonBaseClass : ''}`}
+          className={`rounded-lg mb-1 bg-[#71717a] ${!isLoaded ? skeletonBaseClass : ''}`}
           isLoaded={isLoaded}
         >
           <div
-            className='relative w-full rounded-lg mb-1 overflow-hidden shadow-lg bg-gray-800 '
+            className='relative w-full h-full rounded-lg mb-1 overflow-hidden shadow-lg bg-gray-800 '
             style={{ aspectRatio: '1 / 1' }}
           >
             <Image
               src={`${content.image_url}`}
               alt={`${content.album_title}`}
-              width={100}
-              height={100}
+              // width={100}
+              // height={100}
+              fill
               priority
               className='object-cover w-full h-full'
             />
@@ -43,7 +47,10 @@ export default function Album({ content, isLoaded }) {
           </div>
         </Skeleton>
         <div className='w-full text-[12px] font-sans text-left'>
-          <Skeleton className='rounded-lg mb-[2px]' isLoaded={isLoaded}>
+          <Skeleton
+            className='rounded-lg mb-[2px] bg-[#71717a]'
+            isLoaded={isLoaded}
+          >
             <div className=' leading-none mb-[2px]  break-words'>
               <p className=' text-ellipsis overflow-hidden line-clamp-2 text-[#f8f8f8] '>
                 {content.album_title}
@@ -51,7 +58,7 @@ export default function Album({ content, isLoaded }) {
             </div>
           </Skeleton>
           <Skeleton
-            className={`rounded-lg ${isLoaded ? '' : 'w-2/3'} _h-2/3`}
+            className={`rounded-lg bg-[#71717a] ${isLoaded ? '' : 'w-2/3'} _h-2/3`}
             isLoaded={isLoaded}
           >
             <p className='text-[#858585]'>{content.artist_name}</p>

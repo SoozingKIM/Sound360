@@ -70,7 +70,7 @@ export default function ScrollAnimation() {
             start: 'top top',
             // endTrigger: '.pin-end',
             end: '+=700%',
-            scrub: 2,
+            scrub: 1,
             pin: true,
             pinSpacing: true,
             toggleActions: 'play none reverse none',
@@ -98,7 +98,7 @@ export default function ScrollAnimation() {
           {
             clipPath: 'circle(0%)',
             ease: 'power2.inOut',
-            scrub: 1,
+            scrub: 2,
           },
           'disappered'
         )
@@ -107,7 +107,7 @@ export default function ScrollAnimation() {
           {
             opacity: 0,
             visibility: 'hidden',
-            duration: 1,
+            // duration: 1,
             immediateRender: false,
           },
           {
@@ -115,7 +115,7 @@ export default function ScrollAnimation() {
             visibility: 'visible',
             ease: 'power2.inOut',
             // scrub: 1,
-            duration: 1,
+            // duration: 1,
             immediateRender: false,
             onStart: () => {
               gsap.set('.js-ScrollAnime-movie', { visibility: 'hidden' });
@@ -132,7 +132,7 @@ export default function ScrollAnimation() {
   const t = useTranslations('Home');
 
   return (
-    <div ref={containerRef} className='w-screen h-auto relative '>
+    <div ref={containerRef} className='w-screen h-auto relative bg-black '>
       <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 _z-[60] _w-[800px] sm:h-[80px] h-[70px] sm:w-1/4 w-1/3 z-[200] '>
         <Link href={`/`}>
           <Image
@@ -140,13 +140,13 @@ export default function ScrollAnimation() {
             fill
             alt='logo'
             sizes=''
-            className='logo _logo-mobile scale-[70%] object-contain sm:w-auto w-screen h-auto'
+            className='logo _logo-mobile sm:scale-[70%] scale-[100%] object-contain sm:w-auto w-screen h-auto'
           />
         </Link>
       </div>
       <div className='relative w-screen sm:h-screen h-[70vh] bg-black video-start '></div>
-      <div className='js-ScrollAnime _absolute w-full h-screen flex justify-center items-center _bg-[#DABCB0] content z-[200]'>
-        <div className='h-screen flex '>
+      <div className='js-ScrollAnime _absolute w-screen h-screen flex justify-center items-center content z-[200] bg-black'>
+        <div className='h-screen w-screen flex bg-black'>
           <div className='w-screen relative overflow-hidden mx-auto h-screen text-center'>
             <h2 className='text-white w-screensm:text-[2rem] text-[1.5rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)]'>
               {t('Intro1')}
@@ -154,10 +154,10 @@ export default function ScrollAnimation() {
             <h2 className='text-white sm:text-[2rem] text-[1.5rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)]'>
               {t('Intro2')}
             </h2>
-            <div className='flex justify-center items-center summary opacity-0 absolute inset-0 w-screen h-auto bg-black'>
+            <div className='flex justify-center items-center summary opacity-0 absolute inset-0 w-screen h-auto'>
               <HomeSummary />
             </div>
-            <div className='w-full h-screen'>
+            <div className='w-full h-screen brightness-[40%]'>
               <video
                 className='js-ScrollAnime-movie w-full h-screen object-cover [clip-path:circle(0%)] fixed'
                 playsInline
@@ -166,6 +166,10 @@ export default function ScrollAnimation() {
                 muted
                 preload='auto'
               >
+                <source
+                  src='https://pub-4f182b21891447c5b370c5d54a4c438d.r2.dev/intro.webm'
+                  type='video/webm'
+                />
                 <source
                   src='https://pub-4f182b21891447c5b370c5d54a4c438d.r2.dev/intro.mp4'
                   type='video/mp4'

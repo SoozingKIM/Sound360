@@ -405,7 +405,7 @@ export function LivecoverPromotion({ t, locale }) {
     <>
       <div className='w-full h-full flex flex-col text-black justify-center items-center py-20 sm:px-10 px-4 gap-3'>
         <div className={`${title} _bg-black `}>
-          <p>Live Album Cover</p>
+          <p>Live Album Art</p>
         </div>
         <div
           className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : '2md:text-[44px] text-[36px]'} leading-tight`}
