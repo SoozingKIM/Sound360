@@ -12,12 +12,12 @@ export default async function AlbumDetail({
   return (
     <>
       <div className='flex h-screen w-auto justify-center items-center '>
-        <div className='flex flex-col relative h-[50vh] w-full justify-center items-center _bg-slate-500'>
-          <div className='grid sm:grid-cols-2 grid-cols-1 w-2/3 h-full items-center content-center'>
+        <div className='flex flex-col relative 2md:h-[50vh] h-[screen] w-full justify-center items-center _bg-slate-500'>
+          <div className='grid 2md:grid-cols-2 grid-cols-1 w-2/3 h-full items-center content-center '>
             <div className='w-full h-full _bg-slate-600'>
-              <div className='flex flex-col justify-center items-end h-auto'>
+              <div className='flex flex-col justify-center 2md:items-end items-center h-auto'>
                 <div
-                  className='relative w-[320px] h-[320px] rounded-lg mb-1 overflow-hidden shadow-lg'
+                  className='relative sm:w-[320px] sm:h-[320px] w-[240px] h-[240px] rounded-lg mb-1 overflow-hidden shadow-lg'
                   style={{ aspectRatio: '1 / 1' }}
                 >
                   <Image
@@ -34,17 +34,17 @@ export default async function AlbumDetail({
               </div>
             </div>
             <div className='w-full h-full _bg-slate-700'>
-              <div className='flex flex-col justify-center sm:items-start items-center pl-10 gap-2'>
-                <h1 className='text-3xl line-clamp-2 text-left'>
+              <div className='flex flex-col justify-center 2md:items-start items-center sm:pl-10 pl-0 pt-10 gap-2'>
+                <h1 className='sm:text-3xl text-xl line-clamp-2 text-left'>
                   {album.album_title}
                 </h1>
-                <h3 className='text-2xl'>{album.artist_name}</h3>
-                <p>{album.release_date}</p>
+                <h3 className='text-xl'>{album.artist_name}</h3>
+                <p className='text-sm'>{album.release_date}</p>
               </div>
             </div>
             <Link
               href='./'
-              className='flex justify-center items-center mt-20 rotate-180 w-16 h-16 rounded-full bg-neutral-500/35'
+              className='flex justify-center items-center sm:ml-10 ml-4 mt-20 rotate-180 sm:w-16 sm:h-16 w-12 h-12 rounded-full bg-neutral-500/35'
             >
               <IoIosArrowRoundForward className='w-10 h-10' />
             </Link>

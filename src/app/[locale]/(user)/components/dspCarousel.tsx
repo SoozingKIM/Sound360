@@ -1,10 +1,15 @@
 import CarouselImg from './carouselImg';
 
 export default function DspCarousel() {
+  const gap = 'md:gap-28 sm:gap-24 gap-20';
   return (
     <>
-      <div className='relative flex gap-24 w-full md:h-[70px] sm:h-[50px] h-[40px] overflow-x-hidden whitespace-nowrap bg-[#ffffff42] sm:py-4 py-3 group md:scale-100 _scale-80'>
-        <div className='flex h-full gap-24 animate-loopScroll group-hover:paused min-w-max'>
+      <div
+        className={`relative flex ${gap} w-full md:h-[70px] sm:h-[60px] h-[50px] overflow-x-hidden whitespace-nowrap bg-[#dadada42] sm:py-4 py-3 group`}
+      >
+        <div
+          className={`flex h-full ${gap} animate-loopScroll group-hover:paused min-w-max`}
+        >
           <CarouselImg path='/dsp-logos/tidal.svg' alt='tidal' />
           <CarouselImg path='/dsp-logos/spotify.svg' alt='spotify' />
           <CarouselImg path='/dsp-logos/apple-music.svg' alt='apple' />
@@ -15,7 +20,7 @@ export default function DspCarousel() {
           <CarouselImg path='/dsp-logos/genie.webp' alt='genie' />
         </div>
         <div
-          className='flex h-full gap-24 animate-loopScroll group-hover:paused min-w-max'
+          className={`flex h-full ${gap} animate-loopScroll group-hover:paused min-w-max`}
           aria-hidden='true'
         >
           <CarouselImg path='/dsp-logos/tidal.svg' alt='tidal' />
