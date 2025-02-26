@@ -2,12 +2,15 @@
 import Image from 'next/image';
 import { Skeleton } from '@heroui/react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function Album({ content, isLoaded }) {
   const router = useRouter();
 
   const handleClick = () => {
-    router.push(`/albums/${content.album_upc}`);
+    const currentPage =
+      new URLSearchParams(window.location.search).get('page') || '1';
+    router.push(`/albums/${content.album_upc}?page=${currentPage}`);
   };
 
   // 스켈레톤 스타일 명시적 지정
@@ -18,6 +21,7 @@ export default function Album({ content, isLoaded }) {
       <div
         className='lg:p-1 p-3 cursor-pointer h-full w-full'
         onClick={handleClick}
+        // href={`/albums/${content.album_upc}`}
       >
         <Skeleton
           className={`rounded-lg mb-1 bg-[#71717a] ${!isLoaded ? skeletonBaseClass : ''}`}
@@ -34,6 +38,7 @@ export default function Album({ content, isLoaded }) {
               // height={100}
               fill
               priority
+              loading='eager'
               className='object-cover w-full h-full'
             />
             {/* 광택 오버레이 */}

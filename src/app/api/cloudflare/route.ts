@@ -1,5 +1,3 @@
-// export const runtime = 'edge';
-
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -14,6 +12,7 @@ export async function GET(request: Request) {
         headers: {
           Authorization: `Bearer ${process.env.CF_API_TOKEN}`,
           'Content-Type': 'application/json',
+          'Cache-Control': 'public, max-age=86400, immutable',
         },
         body: JSON.stringify({
           sql: `SELECT * FROM album ORDER BY release_date DESC LIMIT ${limit} OFFSET ${start};`,
@@ -31,7 +30,14 @@ export async function GET(request: Request) {
     }
 
     // console.log(data.result[0]);
-    return Response.json(data.result[0], { status: 200 });
+    return Response.json(data.result[0], {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control':
+          'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
+      },
+    });
   } catch (error) {
     const errorMessage =
       error instanceof Error ? error.message : 'Unknown error occurred';

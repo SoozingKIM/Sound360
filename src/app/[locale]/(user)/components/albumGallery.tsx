@@ -11,6 +11,7 @@ export default function AlbumGallery() {
   const elementNum = 30;
 
   const { page } = usePagination();
+
   const [loaded, setIsLoaded] = useState(false);
   const [albums, setAlbums] = useState(
     Array.from({ length: 30 }, (_, index) => ({

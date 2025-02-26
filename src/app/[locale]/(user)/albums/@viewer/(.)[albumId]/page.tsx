@@ -9,7 +9,7 @@ export default async function AlbumDetailIntercept({
   params: { albumId: string };
 }) {
   const { album } = await getD1Detail(albumId);
-  console.log(album);
+  // console.log(album);
   if (!album) {
     return <div>앨범을 찾을 수 없습니다.</div>;
   }
@@ -28,6 +28,7 @@ export default async function AlbumDetailIntercept({
             alt={album.album_title}
             fill
             src={album.image_url}
+            loading='eager'
             className='rounded-lg object-contain border-1 border-[#00000012]'
           />
           <div className='absolute inset-0 rounded-lg bg-gradient-to-b from-white/5 to-transparent pointer-events-none' />

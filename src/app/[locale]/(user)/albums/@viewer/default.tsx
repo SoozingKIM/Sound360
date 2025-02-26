@@ -1,3 +1,3 @@
 export default function AlbumDefault() {
-  return <></>;
+  return null;
 }

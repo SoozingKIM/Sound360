@@ -25,7 +25,12 @@ export async function GET(_, { params }: { params: { upc: string } }) {
     }
 
     // console.log(data.result[0]);
-    return Response.json(data.result[0], { status: 200 });
+    return Response.json(data.result[0], {
+      status: 200,
+      headers: {
+        'Cache-Control': 'public, max-age=3600',
+      },
+    });
   } catch (error) {
     const errorMessage =
       error instanceof Error ? error.message : 'Unknown error occurred';
