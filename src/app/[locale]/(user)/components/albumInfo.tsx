@@ -2,7 +2,6 @@
 import Image from 'next/image';
 import { Skeleton } from '@heroui/react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 
 export default function Album({ content, isLoaded }) {
   const router = useRouter();
