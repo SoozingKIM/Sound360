@@ -64,7 +64,7 @@ export default function AlbumGallery() {
   }, [totalAlbums, elementNum]);
 
   return (
-    <div className='h-auto w-full flex justify-start items-center lg:px-[50px] md:px-[30px] px-[20px]'>
+    <div className='h-auto w-full flex justify-center items-center lg:px-[50px] md:px-[30px] px-[20px]'>
       <div className='h-auto w-full flex flex-col justify-between items-center max-w-[1400px] min-h-screen'>
         <div className='h-auto w-full'>
           <AlbumList albums={albums} isLoaded={loaded} />
