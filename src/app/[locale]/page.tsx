@@ -29,19 +29,6 @@ export default function ScrollAnimation() {
           // markers: true,
         },
       });
-      // gsap.from('.logo-mobile', {
-      //   y: '200vh',
-      //   scale: 3,
-      //   yPercent: -10,
-      //   scrollTrigger: {
-      //     trigger: '.js-ScrollAnime',
-      //     start: 'top bottom',
-      //     end: 'top center',
-      //     endTrigger: '.js-ScrollAnime',
-      //     scrub: 3,
-      //     // markers: true,
-      //   },
-      // });
 
       gsap
         .timeline({
@@ -68,7 +55,6 @@ export default function ScrollAnimation() {
             id: 'pin',
             trigger: '.js-ScrollAnime',
             start: 'top top',
-            // endTrigger: '.pin-end',
             end: '+=700%',
             scrub: 1,
             pin: true,
