@@ -1,7 +1,8 @@
 {
   "Home": {
-    "Intro1": "SOUND360 is\nEnglish blah blah.",
-    "Intro2": "Second content.",
+    "Intro1": "SOUND360 is the world's first\nimmersive audio distribution brand\nby Audioguy, bringing artists' musical visions\nto life through Dolby Atmos technology.",
+    "Intro2": "We push the boundaries of immersive sound\nto maximize the depth of music and\ndeliver new experiences to global fans, always\nprioritizing the success of artists and\nthe value of their music.\n",
+    "Intro3": "Discover new possibilities\nwith SOUND360.",
     "Summary1": "Spatial Audio Specialist\nMusic Distribution",
     "Summary2": "Various\nPromotions",
     "Summary3": "Advance Payment &\nInvestment-Based\nDistribution",
@@ -12,7 +13,7 @@
     "Content1_desc": "Extend SOUND360's expertise from spatial audio production to music distribution.",
     "Content1_studio": "Partner with SOUND360 for distribution\nand get free support for Dolby Atmos production at SOUND360 Studio,\nwhich collaborates with famous K-pop artists!",
     "Content1_btn": "Explore SOUND360 Studio ▶︎",
-    "Content2_desc": "We offer various promotions that consider artists' thoughts.",
+    "Content2_desc": "We carry out a variety of promotions to maximize revenue for artists and rights holders.",
     "Content2_promotion1": "Free Dolby Atmos\nProduction Support",
     "Content2_promotion2": "Referral System",
     "Content2_promotion3": "Music Platform Promotion",
@@ -20,7 +21,7 @@
     "Content2_promotion5": "YouTube Playlist",
     "Content2_more": "More promotions and\nmore details you want to know?",
     "Content2_btn": "More promotions ▶︎",
-    "Content3_desc": "We offer advance payment and investment-based distribution,\nalong with a content production support program—available year-round.\nThis opportunity is open to all artists, not just those using SOUND360's services!",
+    "Content3_desc": "We offer advance payment and <br>investment-based distribution,</br>\nalong with a content production support <br>program—available year-round.</br>\nThis opportunity is open to all artists, <br>not just those using SOUND360's services!</br>",
     "Content3_btn": "Click to Copy Email",
     "Content3_btn_copy": "Email address copied!",
     "Content3_btn_copy_desc": "Paste it into your email messenger."

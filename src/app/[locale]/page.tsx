@@ -29,20 +29,6 @@ export default function ScrollAnimation() {
           // markers: true,
         },
       });
-      // gsap.from('.logo-mobile', {
-      //   y: '200vh',
-      //   scale: 3,
-      //   yPercent: -10,
-      //   scrollTrigger: {
-      //     trigger: '.js-ScrollAnime',
-      //     start: 'top bottom',
-      //     end: 'top center',
-      //     endTrigger: '.js-ScrollAnime',
-      //     scrub: 3,
-      //     // markers: true,
-      //   },
-      // });
-
       gsap
         .timeline({
           scrollTrigger: {
@@ -148,11 +134,15 @@ export default function ScrollAnimation() {
       <div className='js-ScrollAnime _absolute w-screen h-screen flex justify-center items-center content z-[200] bg-black'>
         <div className='h-screen w-screen flex bg-black'>
           <div className='w-screen relative overflow-hidden mx-auto h-screen text-center'>
-            <h2 className='text-white w-screensm:text-[2rem] text-[1.5rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)]'>
+            <h2 className='text-white w-screen md:text-[2rem] sm:text-[1.5rem] text-[1rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)]'>
               {t('Intro1')}
             </h2>
-            <h2 className='text-white sm:text-[2rem] text-[1.5rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)]'>
+            <h2 className='text-white w-screen md:text-[2rem] sm:text-[1.5rem] text-[1rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)]'>
               {t('Intro2')}
+              <br />
+              <span className='text-white md:text-[2.3rem] sm:text-[1.8rem] text-[1.2rem] font-bold'>
+                {t('Intro3')}
+              </span>
             </h2>
             <div className='flex justify-center items-center summary opacity-0 absolute inset-0 w-screen h-auto'>
               <HomeSummary />

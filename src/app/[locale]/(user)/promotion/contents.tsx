@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import { FaYoutube } from 'react-icons/fa';
 import { SiDolby } from 'react-icons/si';
+import { LuDiscAlbum } from 'react-icons/lu';
+import { TbLivePhotoFilled } from 'react-icons/tb';
 
 const title =
   'text-[#858585] 2md:text-[24px] sm:text-[20px] text-[18px] _bg-black ';
@@ -45,7 +47,11 @@ export function DolbyPromotion({ t, locale }) {
 export function DolbyPromotionDetail({ t }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('dolby.detail')}</p>
+      <p className={`${detailText}`}>
+        {t.rich('dolby.detail', {
+          br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
+        })}
+      </p>
     </>
   );
 }
@@ -84,7 +90,16 @@ export function ReferralPromotionDetail({ t }) {
     <>
       <div className='flex flex-col'>
         <div className='w-full h-full flex flex-col justify-center items-center mb-3'>
-          <p className={`${detailText}`}>{t('referral.detail')}</p>
+          <p className={`${detailText}`}>
+            {t.rich('referral.detail', {
+              br: (chunks) => (
+                <span className='whitespace-nowrap'>{chunks}</span>
+              ),
+              sm: (chunks) => (
+                <span className='whitespace-nowrap text-[11px]'>{chunks}</span>
+              ),
+            })}
+          </p>
         </div>
       </div>
     </>
@@ -239,7 +254,11 @@ export function SnsPromotion({ t, locale }) {
 export function SnsPromotionDetail({ t }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('sns.detail')}</p>
+      <p className={`${detailText}`}>
+        {t.rich('sns.detail', {
+          br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
+        })}
+      </p>
     </>
   );
 }
@@ -395,7 +414,21 @@ export function AudiosphrPromotion({ t, locale }) {
 export function AudiosphrPromotionDetail({ t }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('audiosphr.detail')}</p>
+      <p className={`${detailText}`}>
+        {/* {t('audiosphr.detail')} */}
+        {t.rich('audiosphr.detail', {
+          a: (chunks) => (
+            <a
+              href='https://audiosphr.app'
+              className='text-zinc-300 underline cursor-pointer'
+              target='_blank'
+              rel='noreferrer'
+            >
+              {chunks}
+            </a>
+          ),
+        })}
+      </p>
     </>
   );
 }
@@ -405,7 +438,10 @@ export function LivecoverPromotion({ t, locale }) {
     <>
       <div className='w-full h-full flex flex-col text-black justify-center items-center py-20 sm:px-10 px-4 gap-3'>
         <div className={`${title} _bg-black `}>
-          <p>Live Album Art</p>
+          <p className='flex items-center'>
+            <TbLivePhotoFilled className='mr-2' />
+            Live Album Art
+          </p>
         </div>
         <div
           className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : '2md:text-[44px] text-[36px]'} leading-tight`}

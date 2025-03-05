@@ -25,7 +25,7 @@ export default function HomeContents() {
                   <HomePromotionList />
                 </div>
               </section>
-              <div className='h-screen flex justify-center items-center flex-col py-20 mb-32 '>
+              <div className='h-screen flex justify-center items-center flex-col mb-20 '>
                 <h1 className={`text-title mb-10`}>{t('Content3_title')}</h1>
                 <p className={`text-content font-thin`}>
                   {t.rich('Content3_desc', {
@@ -43,7 +43,7 @@ export default function HomeContents() {
         </section>
         <section>
           <div className='flex w-screen justify-center items-center'>
-            <div className='flex flex-col w-full max-w-[1440px] h-screen items-center pt-20'>
+            <div className='flex flex-col w-full max-w-[1440px] h-screen items-center pt-10'>
               <h1 className={`text-title text-center mb-20 sm:px-[60px] px-4`}>
                 {t.rich('Content4_title', {
                   br: (chunks) => (

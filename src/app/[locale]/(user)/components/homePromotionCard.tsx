@@ -16,8 +16,6 @@ export default function HomePromotionCard({
           <Image
             src={src}
             alt={name}
-            // width={100}
-            // height={100}
             fill
             className='rounded-b-xl'
             style={{ objectFit: 'cover', objectPosition: imgStyle }}
