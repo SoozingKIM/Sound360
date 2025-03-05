@@ -1,5 +1,10 @@
 import AlbumGallery from '@/app/[locale]/(user)/components/albumGallery';
 
+export const metadata: Metadata = {
+  title: 'Albums | SOUND360',
+  description: 'SOUND360 Music Albums',
+};
+
 export default function Album() {
   return (
     <>

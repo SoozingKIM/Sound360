@@ -2,6 +2,12 @@ import Image from 'next/image';
 import GoToDistribute from '@/app/[locale]/(user)/components/goToDistribute';
 import PromotionList from '@/app/[locale]/(user)/components/promotionList';
 import { useTranslations } from 'next-intl';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Promotion | SOUND360',
+  description: 'SOUND360 Music Promotion',
+};
 
 export default function Promotion() {
   const t = useTranslations('Promotion');
