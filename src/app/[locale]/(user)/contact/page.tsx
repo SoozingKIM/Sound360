@@ -2,8 +2,11 @@ import ContactForm from '@/app/[locale]/(user)/components/contactForm';
 import Faq from '@/app/[locale]/(user)/components/faq';
 import CompanyInfo from '@/app/[locale]/(user)/components/companyInfo';
 import ProcessList from '@/app/[locale]/(user)/components/processList';
-
-
+import { Metadata } from 'next';
+export const metadata: Metadata = {
+  title: 'Contact | SOUND360',
+  description: 'SOUND360 Music Contact',
+};
 
 export default function Contact() {
   return (
