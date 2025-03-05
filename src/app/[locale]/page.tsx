@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import HomeContents from './(user)/components/homeContents';
 import HomeSummary from './(user)/components/homeSummary';
+import Head from 'next/head';
 
 export default function ScrollAnimation() {
   gsap.registerPlugin(ScrollTrigger);
@@ -119,6 +120,9 @@ export default function ScrollAnimation() {
 
   return (
     <div ref={containerRef} className='w-screen h-auto relative bg-black '>
+      <Head>
+        <title>Home | SOUND360</title>
+      </Head>
       <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 _z-[60] _w-[800px] sm:h-[80px] h-[70px] sm:w-1/4 w-1/3 z-[200] '>
         <Link href={`/`}>
           <Image

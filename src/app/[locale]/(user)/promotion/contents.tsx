@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { FaYoutube } from 'react-icons/fa';
 import { SiDolby } from 'react-icons/si';
-import { LuDiscAlbum } from 'react-icons/lu';
 import { TbLivePhotoFilled } from 'react-icons/tb';
 
 const title =
