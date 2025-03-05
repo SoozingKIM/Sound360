@@ -53,7 +53,6 @@ export default function AlbumGallery() {
       setIsLoaded(true); // 로딩 종료
     }
   }, [page, elementNum]);
-  // [page, elementNum]);
 
   useEffect(() => {
     fetchAlbums();

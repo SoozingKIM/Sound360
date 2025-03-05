@@ -1,11 +1,7 @@
-import {
-  getAlbums,
-  updateAlbum,
-  deleteAlbum,
-} from '@/app/[locale]/(system)/utils/album';
+import { getAlbums } from '@/app/[locale]/(system)/utils/album';
 
 import Link from 'next/link';
-import DeleteBtn from '../components/button/\bdelete';
+import Button from '../components/data/button';
 
 export default async function AdminListPage() {
   const albums = await getAlbums();
@@ -58,24 +54,12 @@ export default async function AdminListPage() {
                 <td className={`${td} font-[10px]`}>{album.created_at}</td>
                 <td className={`${td} font-[10px]`}>{album.updated_at}</td>
                 <td className={`${td}`}>
-                  {/* <Button
-                    className='bg-blue-500 hover:bg-blue-600'
-                    handleClick={async () => {
-                      await updateAlbum();
-                    }}
-                  >
+                  <Button albumId={album.id} type='update'>
                     수정
-                  </Button> */}
-                  {/* <Button
-                    className='bg-red-500 hover:bg-red-600'
-                    handleClick={() => deleteAlbum(album.id)}
-                  >
+                  </Button>
+                  <Button albumId={album.id} type='delete'>
                     삭제
-                  </Button> */}
-
-                  <DeleteBtn albumId={album.id} type='delete'>
-                    삭제
-                  </DeleteBtn>
+                  </Button>
                 </td>
               </tr>
             ))}
