@@ -1,11 +1,11 @@
-import { getAlbums } from '@/app/[locale]/(system)/utils/album';
+import { getAllAlbums } from '@/app/[locale]/(system)/utils/album';
 
 import Link from 'next/link';
 import Button from '../components/data/button';
 import Image from 'next/image';
 
 export default async function AdminListPage() {
-  const { albums, totalCount } = await getAlbums();
+  const { albums, totalCount } = await getAllAlbums();
 
   const headers = [
     '순서',
@@ -22,7 +22,7 @@ export default async function AdminListPage() {
 
   return (
     <div className='flex flex-col justify-center items-center w-screen h-auto _bg-slate-500 text-white text-[14px]'>
-      <div className='max-w-[1500px] md:px-10 px-3 justify-center items-center w-screen h-screen pt-[40px]'>
+      <div className='max-w-[1500px] md:px-10 px-3 justify-center items-center w-screen h-auto pt-[40px]'>
         <h2 className='text-3xl font-bold mt-16 mb-5 text-center'>앨범 목록</h2>
         <div className='text-center text-sm mb-5'>전체 개수 : {totalCount}</div>
         <table className='min-w-full border h-auto border-gray-700 bg-zinc-900'>

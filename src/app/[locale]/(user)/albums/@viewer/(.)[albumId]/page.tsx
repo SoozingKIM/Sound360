@@ -1,5 +1,5 @@
 import Modal from '@/app/[locale]/(user)/components/modal';
-import { getD1Detail } from '@/lib/albumGallery';
+import { getAlbum } from '@/lib/album';
 
 import Image from 'next/image';
 
@@ -8,8 +8,8 @@ export default async function AlbumDetailIntercept({
 }: {
   params: { albumId: string };
 }) {
-  const { album } = await getD1Detail(albumId);
-  // console.log(album);
+  const { album } = await getAlbum(albumId);
+  console.log('albumId', albumId);
   if (!album) {
     return <div>앨범을 찾을 수 없습니다.</div>;
   }
@@ -27,7 +27,7 @@ export default async function AlbumDetailIntercept({
           <Image
             alt={album.album_title}
             fill
-            src={album.image_url}
+            src={album.image_path}
             loading='eager'
             className='rounded-lg object-contain border-1 border-[#00000012]'
           />

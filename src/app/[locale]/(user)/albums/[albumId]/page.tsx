@@ -1,4 +1,4 @@
-import { getD1Detail } from '@/lib/albumGallery';
+import { getAlbum } from '@/lib/album';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IoIosArrowRoundForward } from 'react-icons/io';
@@ -6,9 +6,10 @@ import { IoIosArrowRoundForward } from 'react-icons/io';
 export default async function AlbumDetail({
   params: { albumId },
 }: {
-  params: { albumId: number };
+  params: { albumId: string };
 }) {
-  const { album } = await getD1Detail(albumId);
+  const { album } = await getAlbum(albumId);
+  console.log('album', album);
   return (
     <>
       <div className='flex h-screen w-auto justify-center items-center '>
@@ -21,7 +22,7 @@ export default async function AlbumDetail({
                   style={{ aspectRatio: '1 / 1' }}
                 >
                   <Image
-                    src={album.image_url}
+                    src={album.image_path}
                     alt={album.album_title}
                     fill
                     priority

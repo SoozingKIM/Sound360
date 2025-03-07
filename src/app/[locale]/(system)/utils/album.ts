@@ -2,7 +2,7 @@
 
 import { R2 } from './storage';
 import { revalidatePath } from 'next/cache';
-import { query } from './db';
+import { query } from '@/lib/db';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
 
 type Album = {
@@ -71,12 +71,12 @@ export async function createAlbum(formData: FormData) {
   }
 }
 
-export async function getAlbums(): Promise<AlbumsResponse> {
+export async function getAllAlbums(): Promise<AlbumsResponse> {
   const result = await query(
     'SELECT *, COUNT(*) OVER() as total_count FROM albums ORDER BY created_at DESC',
     []
   );
-  const formattedDate = (date: string, time: boolean = true) => {
+  const formattedDate = (date: Date, time: boolean = true) => {
     if (time) {
       return (
         date.toISOString().split('T')[0] +

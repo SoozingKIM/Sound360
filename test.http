@@ -79,3 +79,14 @@ GET http://sound360music.com/api/cloudflare/199066084649
 GET http://localhost:3000/api/cloudflare?_start=30&_limit=30
 ### 응답 예시:
 # {
+
+
+###
+GET http://localhost:3000/api/album?page=1&limit=30
+
+###
+GET http://localhost:3000/api/album/b209a173-226d-4f22-8f20-1121dc1f586f
+
+###
+GET http://localhost:3000/api/album/b209a173-226d-4f22-8f20-1121dc1f586f?page=1
+
