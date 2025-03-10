@@ -25,7 +25,7 @@ export default function ScrollAnimation() {
           start: 'top bottom',
           end: '140% 60%',
           endTrigger: '.js-ScrollAnime',
-          scrub: 2,
+          scrub: 1,
           // markers: true,
         },
       });
@@ -38,7 +38,7 @@ export default function ScrollAnimation() {
             start: '40% top',
             endTrigger: '.js-ScrollAnime',
             end: 'center top',
-            scrub: 3,
+            scrub: 2,
             // markers: true,
           },
         })
