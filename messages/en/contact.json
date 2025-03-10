@@ -3,32 +3,32 @@
     "process1": "Submit Application",
     "process1_desc": {
       "1": "Fill out and submit",
-      "2": "'Apply for Music Distribution'."
+      "2": "the following 'Contact Letter'."
     },
     "process2": "Approval & Contract",
     "process2_desc": {
-      "1": "Review submission,",
-      "2": "approve release and sign contract."
+      "1": "Submission reviewed,",
+      "2": "then approved and signed."
     },
     "process3": "Prepare Materials",
     "process3_desc": {
-      "1": "Gather album materials,",
-      "2": "set release date and time."
+      "1": "Album materials gathered,",
+      "2": "release schedule to be discussed."
     },
     "process4": "Release Music",
     "process4_desc": {
-      "1": "After review,",
-      "2": "music is released."
+      "1": "Release materials reviewed,",
+      "2": "music release follows."
     },
     "process5": "Monitor Service",
     "process5_desc": {
-      "1": "Monitor service",
-      "2": "after release."
+      "1": "Post-release service progress",
+      "2": "is monitored."
     },
     "process6": "Settlement",
     "process6_desc": {
-      "1": "Guide provided on first settlement,",
-      "2": "subsequent payments are quarterly."
+      "1": "Settlement site on first payout,",
+      "2": "later settlements are quarterly."
     },
     "form": {
       "prPlaceholder": "Tell us about artist {name}!",

@@ -180,7 +180,7 @@ export default function ContactForm() {
                       className='w-4 h-4 accent-gray-800'
                     />
                     <label htmlFor='privacy-consent' className='text-sm'>
-                      개인정보 제공에 동의합니다.
+                      {t('form.privacy')}
                     </label>
                   </div>
                   <div className='relative group'>
