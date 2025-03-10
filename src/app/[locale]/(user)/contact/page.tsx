@@ -1,5 +1,5 @@
 import ContactForm from '@/app/[locale]/(user)/components/contactForm';
-import Faq from '@/app/[locale]/(user)/components/faq';
+// import Faq from '@/app/[locale]/(user)/components/faq';
 import CompanyInfo from '@/app/[locale]/(user)/components/companyInfo';
 import ProcessList from '@/app/[locale]/(user)/components/processList';
 import { Metadata } from 'next';
@@ -33,9 +33,9 @@ export default function Contact() {
           <CompanyInfo />
         </section>
 
-        <section className='w-screen h-full flex bg-[#101010] py-40 sm:px-10 px-4 mt-20 '>
+        {/* <section className='w-screen h-full flex bg-[#101010] py-40 sm:px-10 px-4 mt-20 '>
           <Faq />
-        </section>
+        </section> */}
       </div>
     </>
   );

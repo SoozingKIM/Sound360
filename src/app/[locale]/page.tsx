@@ -54,7 +54,6 @@ export default function ScrollAnimation() {
             id: 'pin',
             trigger: '.js-ScrollAnime',
             start: 'top top',
-            // endTrigger: '.pin-end',
             end: '+=700%',
             scrub: 1,
             pin: true,

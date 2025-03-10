@@ -9,7 +9,7 @@ export default function Album({ content, isLoaded }) {
   const handleClick = () => {
     const currentPage =
       new URLSearchParams(window.location.search).get('page') || '1';
-    router.push(`/albums/${content.album_upc}?page=${currentPage}`);
+    router.push(`/albums/${content.id}?page=${currentPage}`);
   };
 
   // 스켈레톤 스타일 명시적 지정
@@ -31,7 +31,7 @@ export default function Album({ content, isLoaded }) {
             style={{ aspectRatio: '1 / 1' }}
           >
             <Image
-              src={`${content.image_url}`}
+              src={`${content.image_path}`}
               alt={`${content.album_title}`}
               // width={100}
               // height={100}
