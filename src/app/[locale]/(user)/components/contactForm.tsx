@@ -104,7 +104,7 @@ export default function ContactForm() {
           <div className='flex justify-center items-center lg:max-w-[800px] w-[90vw] bg-[#11111115] backdrop-blur-4xl rounded-3xl p-5 z-20 border-1 border-neutral-100 border-opacity-60 '>
             <form
               onSubmit={(e) => askSubmit(e)}
-              className='w-full h-full flex flex-col justify-center items-center sm:px-16 px-10 py-10 bg-[#171717] text-[#f8f8f8] rounded-2xl '
+              className='w-full h-full flex flex-col justify-center items-center sm:px-16 px-6 py-10 bg-[#171717] text-[#f8f8f8] rounded-2xl '
             >
               <div className='flex flex-col w-full justify-center gap-4 pt-10'>
                 <div className='grid grid-cols-1 2sm:grid-cols-2 gap-x-8 gap-y-4 w-full'>
@@ -214,7 +214,10 @@ export default function ContactForm() {
                       required
                       className='w-4 h-4 accent-blue'
                     />
-                    <label htmlFor='privacy-consent' className='text-sm'>
+                    <label
+                      htmlFor='privacy-consent'
+                      className='sm:text-sm text-xs'
+                    >
                       {t('form.privacy')}
                     </label>
                   </div>

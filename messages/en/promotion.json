@@ -7,11 +7,11 @@
     },
     "referral": {
       "title": "Invite Your Peers and\nShare the Success.",
-      "detail": "SOUND360 operates a Referral Program to help artists and partners grow together by recommending new artists.\nThis program not only provides rewards to referrers but also aims to expand the music ecosystem through mutual collaboration among artists."
+      "detail": "SOUND360 operates a Referral Program to help artists and partners\ngrow together by recommending new artists.\n\nThis program not only provides rewards to referrers but also aims \nto expand the music ecosystem through mutual collaboration among artists."
     },
     "krPlatform": {
       "title": "Main\nBanner and\nPage Exposure\nProposal",
-      "detail": "Opportunities for banner and page exposure\non major Korean music platforms."
+      "detail": "Opportunities for banner <br>and page exposure</br>\non major Korean music platforms."
     },
     "magazine": {
       "title": "Magazine\nProposal",
@@ -19,11 +19,11 @@
     },
     "platform": {
       "title": "Playlist\nPitching",
-      "detail": "Playlist pitching tailored for major domestic and global platforms\nincluding Spotify, Apple Music, Melon, and Genie."
+      "detail": "Playlist pitching tailored\nfor major Korean and global platforms\nincluding Genie, Melon, Spotify,\nand Apple Music."
     },
     "sns": {
       "title": "Diversified\nPromotion\nthrough\nSocial Media",
-      "detail": "Promote your song across social media platforms\nsuch as Instagram, TikTok, and Facebook.\n\nMaximize viral effects through challenge events\nand hashtag campaigns."
+      "detail": "Promote your song across<br>social media platforms</br>\nsuch as Instagram, TikTok, and Facebook.\n\nMaximize viral effects<br>through challenge events</br>\nand hashtag campaigns."
     },
     "smartLink": {
       "title": "Shortcut to\nMy Album",
@@ -31,19 +31,19 @@
     },
     "press": {
       "title": "Share My\nRelease\nwith Press\nCoverage.",
-      "detail": " "
+      "detail": "Opportunities for press coverage\non major Korean news platforms."
     },
     "playlist": {
       "title": { "1": "My Songs on Popular ", "2": "Playlist Channels!" },
-      "detail": "Support for playlist inclusion through collaboration\nwith popular YouTube music playlist channels.\nUtilize YouTube’s vast user base to reach new audiences.\nIncrease both play counts and recognition through playlists."
+      "detail": "We support the inclusion of your tracks\n <br>in popular music playlist channels</br> <br>on YouTube through strategic collaborations.</br> \n\nBy leveraging YouTube’s <br>extensive user base,</br> \nwe help expand your reach <br>to new audiences and</br> \n <br>increase both play counts and recognition</br> through playlist exposure."
     },
     "audiosphr": {
       "title": "See My Music Come Alive.",
-      "detail": "Your song will be uploaded to Audiosphr,\nVision Pro’s spatial audio entertainment app.\n\n For more information about Audiosphr, visit our homepage.\n<a>Go to AUDIOSPHR website</a>"
+      "detail": "Your song will be uploaded to Audiosphr,\nVision Pro’s spatial audio <br>entertainment app.</br> \n\n For more information about Audiosphr, visit our homepage.\n<a>Go to AUDIOSPHR website</a>"
     },
     "livecover": {
       "title": "Live Album Art Creation",
-      "detail": "Enhance your music with a dynamic album cover.\nSupport for live album art creation is available."
+      "detail": "Enhance your music <br>with a dynamic album cover.</br> \nSupport for live album art <br>creation is available.</br>"
     }
   }
 }

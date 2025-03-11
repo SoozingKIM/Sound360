@@ -168,7 +168,11 @@ export function KrPlatformPromotion({ t, locale }) {
 export function KrPlatformPromotionDetail({ t }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('krPlatform.detail')}</p>
+      <p className={`${detailText}`}>
+        {t.rich('krPlatform.detail', {
+          br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
+        })}
+      </p>
     </>
   );
 }
@@ -311,14 +315,6 @@ export function PlaylistPromotion({ t, locale }) {
           {t('playlist.title.1')}
           <span className='whitespace-nowrap'>{t('playlist.title.2')}</span>
         </div>
-        {/* <div className=' w-[300px] _bg-black h-[430px] overflow-hidden'>
-          <Image
-            src='/image/smartlink-iphone.png'
-            width={300}
-            height={1000}
-            alt='smartlink'
-          />
-        </div> */}
       </div>
     </>
   );
@@ -327,7 +323,11 @@ export function PlaylistPromotion({ t, locale }) {
 export function PlaylistPromotionDetail({ t }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('playlist.detail')}</p>
+      <p className={`${detailText}`}>
+        {t.rich('playlist.detail', {
+          br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
+        })}
+      </p>
     </>
   );
 }
@@ -426,6 +426,7 @@ export function AudiosphrPromotionDetail({ t }) {
               {chunks}
             </a>
           ),
+          br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
         })}
       </p>
     </>
@@ -463,7 +464,11 @@ export function LivecoverPromotion({ t, locale }) {
 export function LivecoverPromotionDetail({ t }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('livecover.detail')}</p>
+      <p className={`${detailText}`}>
+        {t.rich('livecover.detail', {
+          br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
+        })}
+      </p>
     </>
   );
 }
