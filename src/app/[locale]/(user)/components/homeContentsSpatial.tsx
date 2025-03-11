@@ -33,7 +33,7 @@ export default function HomeContentsSpatial() {
               </div>
               <div className='w-full bg-[#f6f6f6] text-black text-content text-[13px] py-8 rounded-b-md px-1'>
                 <p>{t('Content1_studio')} 🎉</p>
-                <Link href={'https://www.sound360studio.com/'}>
+                <Link href={'https://www.sound360studio.com/'} target='_blank'>
                   <button className='px-8 py-3 border-1 text-content rounded-full cursor-pointer hover:animate-none hover:bg-purple transition-all duration-500 mt-5 text-white animate-buttonBlinkPurple'>
                     <p>{t('Content1_btn')}</p>
                   </button>
