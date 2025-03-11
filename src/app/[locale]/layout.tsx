@@ -10,6 +10,7 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import NavBar from './(user)/components/navbar';
+import Head from 'next/head';
 
 export const metadata: Metadata = {
   title: 'SOUND360 Music Distribution',
@@ -49,6 +50,12 @@ export default async function LocaleLayout({
       lang={locale}
       className={`w-auto h-auto ${getFontClasses()} whitespace-pre-line`}
     >
+      <Head>
+        <meta
+          name='naver-site-verification'
+          content='b36caf30b49cf42b3f15bf7fe4ef86f95b5fae26'
+        />
+      </Head>
       <body className='m-0 p-0 bg-black'>
         <NextIntlClientProvider messages={messages}>
           <Providers>
