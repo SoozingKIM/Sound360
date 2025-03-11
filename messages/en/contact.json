@@ -44,8 +44,13 @@
         "6": "Other"
       },
       "privacy": "I agree to provide personal information for distribution contact.",
-      "btn": "Submit"
+      "privacyAlert": "Please agree to the privacy policy.",
+      "btn": "Submit",
+      "confirm": "Send contact letter?",
+      "problem": "An error occurred while sending the email. Please try again.",
+      "success": "Sent successfully!",
+      "successDescription": "The contact letter has been sent. The representative will contact you within one week."
     },
-    "address": "6 Yulgok-ro, Jongno-gu, Seoul\nTwin Tree Tower A, 16F - L"
+    "address": "6 Yulgok-ro, Jongno-gu, Seoul\nTwin Tree Tower A, 17F - F"
   }
 }

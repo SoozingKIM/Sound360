@@ -45,7 +45,7 @@ export default function CompanyInfo() {
       >
         <div className={`${card} sm:border-r-1 border-b-1`}>
           <FaTelegramPlane />
-          <div>audioguy.sound360@gmail.com</div>
+          <div>support@audioguyrecords.com</div>
         </div>
         <div className={`${card} sm:border-r-1 border-b-1 text-center box`}>
           <MdLocationPin />

@@ -1,13 +1,14 @@
 'use client';
 
 import { sendEmail } from '@/lib/email';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useFormState } from 'react-dom';
 import FormInputBox from './formInputBox';
 import { RadioGroup, Radio } from '@heroui/radio';
 import { Tooltip } from '@heroui/tooltip';
 import { IoIosInformationCircle } from 'react-icons/io';
 import { useTranslations } from 'next-intl';
+import { addToast } from '@heroui/react';
 
 interface FormState {
   message?: string;
@@ -32,15 +33,49 @@ export default function ContactForm() {
     formData.append('path', selectedPath);
 
     try {
-      await formAction(formData);
-      if (actionState.success) {
-        alert('이메일 전송 완료');
-      }
+      formAction(formData);
     } catch (error) {
       console.log(error);
-      alert('이메일 전송 중 오류가 발생했습니다. 다시 시도해 주세요.');
+      alert(t('form.problem'));
     }
   };
+
+  useEffect(() => {
+    if (actionState.success) {
+      addToast({
+        hideIcon: true,
+        title: t('form.success'),
+        description: t('form.successDescription'),
+        timeout: 5000,
+        shouldShowTimeoutProgress: true,
+        variant: 'bordered',
+        color: 'success',
+        classNames: {
+          base: 'bg-black',
+          closeButton: 'opacity-100 absolute right-4 top-1/2 -translate-y-1/2',
+        },
+        closeIcon: (
+          <svg
+            fill='none'
+            height='32'
+            stroke='currentColor'
+            strokeLinecap='round'
+            strokeLinejoin='round'
+            strokeWidth='2'
+            viewBox='0 0 24 24'
+            width='32'
+          >
+            <path d='M18 6 6 18' />
+            <path d='m6 6 12 12' />
+          </svg>
+        ),
+      });
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 5000);
+    }
+  }, [actionState.success]);
 
   const askSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -49,9 +84,9 @@ export default function ContactForm() {
     ) as HTMLInputElement;
 
     if (!privacyConsent.checked) {
-      alert('개인정보 제공에 동의해주세요.');
+      alert(t('form.privacyAlert'));
     } else {
-      const isConfirmed = window.confirm('contact 요청을 보내시겠습니까?');
+      const isConfirmed = window.confirm(t('form.confirm'));
       if (isConfirmed) {
         handleSubmit(e);
       }
@@ -172,12 +207,12 @@ export default function ContactForm() {
                   </RadioGroup>
                 </div>
                 <div className='flex flex-col justify-center items-center w-full h-full _bg-slate-500 mt-5'>
-                  <div className='flex items-center gap-2 mb-4'>
+                  <div className='flex items-center gap-2 mb-8'>
                     <input
-                      type='radio'
+                      type='checkbox'
                       id='privacy-consent'
                       required
-                      className='w-4 h-4 accent-gray-800'
+                      className='w-4 h-4 accent-blue'
                     />
                     <label htmlFor='privacy-consent' className='text-sm'>
                       {t('form.privacy')}

@@ -4,7 +4,19 @@ import { useTranslations } from 'next-intl';
 import { addToast } from '@heroui/toast';
 import { Button } from '@heroui/react';
 
-const CustomToastComponent = ({ name, onClick, title, description }) => {
+interface CustomToastComponentProps {
+  name: string;
+  onClick: () => void | null;
+  title: string;
+  description: string;
+}
+
+const CustomToastComponent = ({
+  name,
+  onClick,
+  title,
+  description,
+}: CustomToastComponentProps) => {
   return (
     <Button
       // variant='flat'
@@ -46,7 +58,7 @@ const CustomToastComponent = ({ name, onClick, title, description }) => {
 export default function EmailCopyBtn() {
   const t = useTranslations('Home');
   const handleCopy = () => {
-    const textToCopy = 'audioguy.sound360@gmail.com';
+    const textToCopy = 'support@audioguyrecords.com';
     navigator.clipboard.writeText(textToCopy);
   };
   return (
