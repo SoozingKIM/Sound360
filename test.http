@@ -87,7 +87,7 @@ GET http://localhost:3000/api/album?offset=0&limit=30
 GET http://localhost:3000/api/album/b209a173-226d-4f22-8f20-1121dc1f586f
 
 ###
-GET http://sound360music.com/api/album/b209a173-226d-4f22-8f20-1121dc1f586f?page=1
+GET http://sound360music.com/api/album/b209a173-226d-4f22-8f20-1121dc1f586f
 
 ###
 GET http://localhost:3000/api/album/b209a173-226d-4f22-8f20-1121dc1f586f?page=1
@@ -95,4 +95,4 @@ GET http://localhost:3000/api/album/b209a173-226d-4f22-8f20-1121dc1f586f?page=1
 
 
 ###
-GET http://sound360music.com/api/album?offset=0&limit=30
+GET http://sound360music.com/api/album?offset=0&limit=10
