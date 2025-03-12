@@ -75,7 +75,7 @@ export default function ContactForm() {
         window.location.reload();
       }, 5000);
     }
-  }, [actionState.success]);
+  }, [actionState.success, t]);
 
   const askSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
