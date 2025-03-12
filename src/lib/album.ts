@@ -6,7 +6,7 @@ export async function getAlbums(start: number, limit: number) {
 }
 
 export async function getAlbum(id: string) {
-  const res = await fetch(`https://sound360music.com/api/album/${id}`);
+  const res = await fetch(`/api/album/${id}`);
   const album = await res.json();
   console.log('album', album);
   return { album: album[0] };
