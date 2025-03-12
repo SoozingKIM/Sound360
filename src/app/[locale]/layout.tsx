@@ -10,6 +10,7 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import NavBar from './(user)/components/navbar';
+import Head from 'next/head';
 
 export const metadata: Metadata = {
   title: 'SOUND360 | 사운드360 music distribution',
@@ -52,6 +53,14 @@ export default async function LocaleLayout({
       lang={locale}
       className={`w-auto h-auto ${getFontClasses()} whitespace-pre-line`}
     >
+      <Head>
+        <link
+          rel='preload'
+          as='image'
+          href='/logo/360_logo_wordmark_white.webp'
+          type='image/webp'
+        />
+      </Head>
       <body className='m-0 p-0 bg-black'>
         <NextIntlClientProvider messages={messages}>
           <Providers>
