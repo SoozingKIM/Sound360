@@ -123,9 +123,11 @@ export default function ScrollAnimation() {
           <Image
             src='/logo/360_logo_wordmark_white.webp'
             fill
-            alt='logo'
+            alt='sound360 logo'
             sizes=''
-            className='logo _logo-mobile sm:scale-[70%] scale-[100%] object-contain sm:w-auto w-screen h-auto'
+            className='logo sm:scale-[70%] scale-[100%] object-contain sm:w-auto w-screen h-auto'
+            priority // 즉시 로드되도록 설정 (LCP 최적화)
+            loading='eager' // lazy loading 방지
           />
         </Link>
       </div>

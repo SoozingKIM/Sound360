@@ -13,11 +13,6 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'via.placeholder.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
         hostname: 'fe1b6a9990e85f602977beb5a37bb602.r2.cloudflarestorage.com',
         pathname: '/**',
       },
