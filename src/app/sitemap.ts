@@ -2,10 +2,7 @@ import { query } from '@/lib/db';
 import type { MetadataRoute } from 'next';
 
 export async function getAllAlbums() {
-  const result = await query(
-    'SELECT * FROM albums ORDER BY created_at DESC',
-    []
-  );
+  const result = await query('SELECT * FROM albums WHERE is_public = true', []);
 
   const data = result.map((album) => ({
     id: album.id,
