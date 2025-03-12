@@ -12,8 +12,8 @@ import { routing } from '@/i18n/routing';
 import NavBar from './(user)/components/navbar';
 
 export const metadata: Metadata = {
-  title: 'SOUND360 Music Distribution',
-  description: 'SOUND360 Music Distribution',
+  title: 'SOUND360 | 사운드360 music distribution',
+  description: '공간음향 음원 전문 유통사 SOUND360',
   icons: {
     icon: '/fav.ico',
   },
