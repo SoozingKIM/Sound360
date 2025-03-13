@@ -11,6 +11,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import NavBar from './(user)/components/navbar';
 import Head from 'next/head';
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'SOUND360 | 사운드360 music distribution',
@@ -60,16 +61,25 @@ export default async function LocaleLayout({
       lang={locale}
       className={`w-auto h-auto ${getFontClasses()} whitespace-pre-line`}
     >
+      <Script
+        id='json-ld'
+        type='application/ld+json'
+        strategy='afterInteractive'
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://sound360music.com',
+            '@type': 'WebSite',
+            name: 'SOUND360',
+            url: 'https://sound360music.com',
+          }),
+        }}
+      />
       <Head>
         <link
           rel='preload'
           as='image'
           href='/logo/360_logo_wordmark_white.webp'
           type='image/webp'
-        />
-        <script
-          type='application/ld+json'
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </Head>
       <body className='m-0 p-0 bg-black'>
