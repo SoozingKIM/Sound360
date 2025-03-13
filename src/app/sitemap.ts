@@ -2,6 +2,12 @@ import { query } from '@/lib/db';
 import type { MetadataRoute } from 'next';
 
 const baseUrl = 'https://sound360music.com';
+const pages = [
+  { path: '', priority: 1.0 },
+  { path: 'promotion', priority: 0.8 },
+  { path: 'albums', priority: 0.8 },
+  { path: 'contact', priority: 0.8 },
+];
 
 export async function getAllAlbums() {
   const result = await query('SELECT * FROM albums WHERE is_public = true', []);
@@ -17,20 +23,15 @@ export async function getAllAlbums() {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const albums = await getAllAlbums();
 
-  const staticPages: MetadataRoute.Sitemap = [
-    { path: '', priority: 1.0 },
-    { path: 'promotion', priority: 0.8 },
-    { path: 'albums', priority: 0.8 },
-    { path: 'contact', priority: 0.8 },
-  ].flatMap(({ path, priority }) => ({
-    url: `${baseUrl}/${path}`,
+  const staticPages: MetadataRoute.Sitemap = pages.map((page) => ({
+    url: `${baseUrl}/${page.path}`,
     lastModified: new Date(),
-    priority,
+    priority: page.priority,
     alternates: {
       languages: {
-        ko: `${baseUrl}/ko/${path}`,
-        en: `${baseUrl}/en/${path}`,
-        'x-default': `${baseUrl}/${path}`,
+        ko: `${baseUrl}/ko/${page.path}`,
+        en: `${baseUrl}/en/${page.path}`,
+        'x-default': `${baseUrl}/${page.path}`,
       },
     },
   }));
@@ -47,5 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
     },
   }));
+
+  console.log(staticPages, albumsMap);
   return [...staticPages, ...albumsMap];
 }
