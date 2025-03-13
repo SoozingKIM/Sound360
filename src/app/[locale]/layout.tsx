@@ -63,7 +63,7 @@ export default async function LocaleLayout({
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'WebSite',
-            name: 'SOUND360',
+            name: 'SOUND360 음원 유통사',
             url: 'https://sound360music.com',
           }),
         }}

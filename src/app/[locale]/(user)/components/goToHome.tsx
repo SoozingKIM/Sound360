@@ -15,7 +15,7 @@ export default function GoToHome() {
             height={120}
             priority
             className='object-contain'
-            alt='로고'
+            alt='sound360 사운드360 유통사 로고'
           />
         </Link>
       </div>

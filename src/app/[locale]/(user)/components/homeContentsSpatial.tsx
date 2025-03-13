@@ -22,7 +22,7 @@ export default function HomeContentsSpatial() {
                 <div className='relative w-full h-auto aspect-[3.3/1] opacity-95 '>
                   <Image
                     src='/image/sound360-albums-shadow.webp'
-                    alt='sound360 casestudy'
+                    alt='sound360 사운드360 제작 앨범'
                     fill
                     style={{
                       objectFit: 'contain',
