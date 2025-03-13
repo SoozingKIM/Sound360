@@ -13,10 +13,13 @@ export default function HomeContents() {
         <section>
           <div className='flex w-screen justify-center items-center 2md:px-[60px] 2sm:px-8 px-4'>
             <div className='flex flex-col w-full max-w-[1200px] text-center mt-[10%]'>
-              <section className='h-screen flex justify-center items-center my-32 '>
+              <section
+                id='home-contents-spatial'
+                className='h-screen flex justify-center items-center my-32 '
+              >
                 <HomeContentsSpatial />
               </section>
-              <section className='w-full h-auto'>
+              <section id='home-contents-promotion' className='w-full h-auto'>
                 <div className='py-20 rounded-3xl _shadow-[10px_10px_18px_#363636,-10px_-10px_18px_#373737]'>
                   <h1 className={`text-title mb-10`}>{t('Content2_title')}</h1>
                   <p className={`text-content pb-12 font-thin`}>
@@ -25,7 +28,10 @@ export default function HomeContents() {
                   <HomePromotionList />
                 </div>
               </section>
-              <div className='h-screen flex justify-center items-center flex-col mb-20 '>
+              <div
+                id='home-contents-investment'
+                className='h-screen flex justify-center items-center flex-col mb-20 '
+              >
                 <h1 className={`text-title mb-10`}>{t('Content3_title')}</h1>
                 <p className={`text-content font-thin`}>
                   {t.rich('Content3_desc', {

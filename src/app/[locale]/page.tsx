@@ -91,14 +91,17 @@ export default function ScrollAnimation() {
           '.summary',
           {
             opacity: 0,
-            visibility: 'hidden',
+            // visibility: 'hidden',
+            // pointerEvents: 'auto',
+            // zIndex: 20,
             // duration: 1,
             immediateRender: false,
           },
           {
             opacity: 1,
-            visibility: 'visible',
             ease: 'power2.inOut',
+            // visibility: 'visible',
+            zIndex: 20,
             // scrub: 1,
             // duration: 1,
             immediateRender: false,
@@ -118,7 +121,7 @@ export default function ScrollAnimation() {
 
   return (
     <div ref={containerRef} className='w-screen h-auto relative bg-black '>
-      <div className='fixed left-1/2 transform -translate-x-1/2 _top-4 _z-[60] _w-[800px] sm:h-[80px] h-[70px] sm:w-1/4 w-1/3 z-[200] '>
+      <div className='absolute left-1/2 transform -translate-x-1/2 _top-4 _z-[60] _w-[800px] sm:h-[80px] h-[70px] sm:w-1/4 w-1/3 z-[200] '>
         <Link href={`/`}>
           <Image
             src='/logo/360_logo_wordmark_white.webp'
@@ -135,17 +138,17 @@ export default function ScrollAnimation() {
       <div className='js-ScrollAnime _absolute w-screen h-screen flex justify-center items-center content z-[200] bg-black'>
         <div className='h-screen w-screen flex bg-black'>
           <div className='w-screen relative overflow-hidden mx-auto h-screen text-center'>
-            <h2 className='text-white w-screen md:text-[2rem] sm:text-[1.5rem] text-[1rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)]'>
+            <h2 className='text-white w-screen md:text-[2rem] sm:text-[1.5rem] text-[1rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)] pointer-events-none'>
               {t('Intro1')}
             </h2>
-            <h2 className='text-white w-screen md:text-[2rem] sm:text-[1.5rem] text-[1rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)]'>
+            <h2 className='text-white w-screen md:text-[2rem] sm:text-[1.5rem] text-[1rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)] pointer-events-none'>
               {t('Intro2')}
               <br />
               <span className='text-white md:text-[2.3rem] sm:text-[1.8rem] text-[1.2rem] font-bold'>
                 {t('Intro3')}
               </span>
             </h2>
-            <div className='flex justify-center items-center summary opacity-0 absolute inset-0 w-screen h-auto'>
+            <div className='flex justify-center items-center summary opacity-0 absolute inset-0 w-screen h-auto _z-20 pointer-events-auto'>
               <HomeSummary />
             </div>
             <div className='w-full h-screen brightness-[40%]'>
