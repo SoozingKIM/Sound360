@@ -60,7 +60,7 @@ export default async function LocaleLayout({
         strategy='afterInteractive'
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            '@context': 'https://sound360music.com',
+            '@context': 'https://schema.org',
             '@type': 'WebSite',
             name: 'SOUND360',
             url: 'https://sound360music.com',
