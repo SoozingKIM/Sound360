@@ -1,7 +1,6 @@
 import { query } from '@/lib/db';
 import type { MetadataRoute } from 'next';
 
-const locales = ['ko', 'en']; // 다국어 지원 목록
 const baseUrl = 'https://sound360music.com';
 
 export async function getAllAlbums() {
@@ -23,29 +22,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: 'promotion', priority: 0.8 },
     { path: 'albums', priority: 0.8 },
     { path: 'contact', priority: 0.8 },
-  ].flatMap(({ path, priority }) =>
-    locales.map((locale) => ({
-      url: `${baseUrl}/${locale}/${path}`,
-      lastModified: new Date(),
-      priority,
-      alternateRefs: [
-        { href: `${baseUrl}/ko/${path}`, hreflang: 'ko' },
-        { href: `${baseUrl}/en/${path}`, hreflang: 'en' },
-        { href: `${baseUrl}/${path}`, hreflang: 'x-default' },
-      ],
-    }))
-  );
-  const albumsMap: MetadataRoute.Sitemap = albums.flatMap((album) =>
-    locales.map((locale) => ({
-      url: `${baseUrl}/${locale}/albums/${album.id}`,
-      lastModified: new Date(album.updated_at), // DB 업데이트 날짜 적용
-      priority: 0.8,
-      alternateRefs: [
-        { href: `${baseUrl}/ko/albums/${album.id}`, hreflang: 'ko' },
-        { href: `${baseUrl}/en/albums/${album.id}`, hreflang: 'en' },
-        { href: `${baseUrl}/albums/${album.id}`, hreflang: 'x-default' }, // 기본 URL 설정
-      ],
-    }))
-  );
+  ].flatMap(({ path, priority }) => ({
+    url: `${baseUrl}/${path}`,
+    lastModified: new Date(),
+    priority,
+    alternates: {
+      languages: {
+        ko: `${baseUrl}/ko/${path}`,
+        en: `${baseUrl}/en/${path}`,
+        'x-default': `${baseUrl}/${path}`,
+      },
+    },
+  }));
+
+  const albumsMap: MetadataRoute.Sitemap = albums.map((album) => ({
+    url: `${baseUrl}/albums/${album.id}`,
+    lastModified: new Date(album.updated_at), // DB 업데이트 날짜 적용
+    priority: 0.8,
+    alternates: {
+      languages: {
+        ko: `${baseUrl}/ko/albums/${album.id}`,
+        en: `${baseUrl}/en/albums/${album.id}`,
+        'x-default': `${baseUrl}/albums/${album.id}`, // 기본 URL 설정
+      },
+    },
+  }));
   return [...staticPages, ...albumsMap];
 }
