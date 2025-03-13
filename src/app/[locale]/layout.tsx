@@ -48,6 +48,13 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
 
+  const jsonLd = {
+    '@context': 'https://sound360music.com',
+    '@type': 'WebSite',
+    url: 'https://sound360music.com',
+    name: 'SOUND360',
+  };
+
   return (
     <html
       lang={locale}
@@ -59,6 +66,10 @@ export default async function LocaleLayout({
           as='image'
           href='/logo/360_logo_wordmark_white.webp'
           type='image/webp'
+        />
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </Head>
       <body className='m-0 p-0 bg-black'>
