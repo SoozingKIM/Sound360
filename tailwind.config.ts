@@ -69,6 +69,7 @@ const config: Config = {
           },
           '50%': {
             backgroundColor: '#00E9F5',
+            color: '#000000',
           },
         },
         buttonBlinkGreen: {
@@ -77,6 +78,7 @@ const config: Config = {
           },
           '50%': {
             backgroundColor: '#ADFF3E',
+            color: '#000000',
           },
         },
       },
