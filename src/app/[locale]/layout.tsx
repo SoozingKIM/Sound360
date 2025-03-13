@@ -49,13 +49,6 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
 
-  const jsonLd = {
-    '@context': 'https://sound360music.com',
-    '@type': 'WebSite',
-    url: 'https://sound360music.com',
-    name: 'SOUND360',
-  };
-
   return (
     <html
       lang={locale}
