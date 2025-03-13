@@ -12,6 +12,7 @@ import { routing } from '@/i18n/routing';
 import NavBar from './(user)/components/navbar';
 import Head from 'next/head';
 import Script from 'next/script';
+import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
   title: 'SOUND360 | 사운드360 music distribution',
@@ -84,6 +85,7 @@ export default async function LocaleLayout({
             </SmoothScroll>
           </Providers>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
