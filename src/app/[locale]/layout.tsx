@@ -16,8 +16,7 @@ import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
   title: 'SOUND360 Music',
-  description:
-    'SOUND360은 공간음향 음원을 전문으로 유통하는 음악 유통사입니다.',
+  description: '공간음향 음원을 전문으로 유통하는 음악 유통사 사운드360',
   icons: {
     icon: '/fav.ico',
   },
