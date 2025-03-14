@@ -15,8 +15,9 @@ import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
-  title: 'SOUND360 | 사운드360 music distribution',
-  description: '공간음향 음원 전문 유통사 SOUND360',
+  title: 'SOUND360 Music',
+  description:
+    'SOUND360은 공간음향 음원을 전문으로 유통하는 음악 유통사입니다.',
   icons: {
     icon: '/fav.ico',
   },
@@ -29,6 +30,9 @@ export const metadata: Metadata = {
         url: '/og.png',
       },
     ],
+    siteName: 'SOUND360 Music',
+    url: 'https://sound360music.com',
+    type: 'website',
   },
   other: {
     'naver-site-verification': 'b36caf30b49cf42b3f15bf7fe4ef86f95b5fae26',
@@ -63,8 +67,25 @@ export default async function LocaleLayout({
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'WebSite',
-            name: 'SOUND360 음원 유통사',
+            name: 'SOUND360 Music',
             url: 'https://sound360music.com',
+            hasPart: [
+              {
+                '@type': 'SiteNavigationElement',
+                name: 'Promotion',
+                url: 'https://sound360music.com/promotion',
+              },
+              {
+                '@type': 'SiteNavigationElement',
+                name: 'Albums',
+                url: 'https://sound360music.com/albums',
+              },
+              {
+                '@type': 'SiteNavigationElement',
+                name: 'Contact',
+                url: 'https://sound360music.com/contact',
+              },
+            ],
           }),
         }}
       />
