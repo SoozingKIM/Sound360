@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   icons: {
     icon: '/fav.ico',
   },
+  alternates: {
+    canonical: 'https://sound360music.com/ko',
+  },
   openGraph: {
     title: 'SOUND360 Music',
     description:
