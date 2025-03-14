@@ -10,8 +10,6 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import NavBar from './(user)/components/navbar';
-import Head from 'next/head';
-// import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
@@ -61,9 +59,8 @@ export default async function LocaleLayout({
       lang={locale}
       className={`w-auto h-auto ${getFontClasses()} whitespace-pre-line`}
     >
-      <Head>
+      <head>
         <script
-          id='json-ld'
           type='application/ld+json'
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -97,7 +94,7 @@ export default async function LocaleLayout({
           href='/logo/360_logo_wordmark_white.webp'
           type='image/webp'
         />
-      </Head>
+      </head>
       <body className='m-0 p-0 bg-black'>
         <NextIntlClientProvider messages={messages}>
           <Providers>
