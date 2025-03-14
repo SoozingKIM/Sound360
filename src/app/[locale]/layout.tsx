@@ -11,7 +11,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import NavBar from './(user)/components/navbar';
 import Head from 'next/head';
-import Script from 'next/script';
+// import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
@@ -59,37 +59,36 @@ export default async function LocaleLayout({
       lang={locale}
       className={`w-auto h-auto ${getFontClasses()} whitespace-pre-line`}
     >
-      <Script
-        id='json-ld'
-        type='application/ld+json'
-        strategy='afterInteractive'
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'WebSite',
-            name: 'SOUND360 Music',
-            url: 'https://sound360music.com',
-            hasPart: [
-              {
-                '@type': 'SiteNavigationElement',
-                name: 'Promotion',
-                url: 'https://sound360music.com/promotion',
-              },
-              {
-                '@type': 'SiteNavigationElement',
-                name: 'Albums',
-                url: 'https://sound360music.com/albums',
-              },
-              {
-                '@type': 'SiteNavigationElement',
-                name: 'Contact',
-                url: 'https://sound360music.com/contact',
-              },
-            ],
-          }),
-        }}
-      />
       <Head>
+        <script
+          id='json-ld'
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: 'SOUND360 Music',
+              url: 'https://sound360music.com',
+              hasPart: [
+                {
+                  '@type': 'SiteNavigationElement',
+                  name: 'Promotion',
+                  url: 'https://sound360music.com/promotion',
+                },
+                {
+                  '@type': 'SiteNavigationElement',
+                  name: 'Albums',
+                  url: 'https://sound360music.com/albums',
+                },
+                {
+                  '@type': 'SiteNavigationElement',
+                  name: 'Contact',
+                  url: 'https://sound360music.com/contact',
+                },
+              ],
+            }),
+          }}
+        />
         <link
           rel='preload'
           as='image'
