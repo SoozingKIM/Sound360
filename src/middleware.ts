@@ -5,5 +5,5 @@ export default createMiddleware(routing);
 
 export const config = {
   // Match only internationalized pathnames
-  matcher: ['/', '/((?!api|_next|.*\\..*).*)', '/(ko|en)/:path*'],
+  matcher: ['/', '/((?!api|_next|.*\\..*).*)', '/(ko|en|jp)/:path*'],
 };
