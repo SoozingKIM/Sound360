@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import HomeContents from './(user)/components/homeContents';
 import HomeSummary from './(user)/components/homeSummary';
+import GoToDistribute from './(user)/components/goToDistribute';
 
 export default function ScrollAnimation() {
   gsap.registerPlugin(ScrollTrigger);
@@ -119,7 +120,7 @@ export default function ScrollAnimation() {
 
   const t = useTranslations('Home');
 
-  return (
+  return ( 
     <div ref={containerRef} className='w-screen h-auto relative bg-black '>
       <div className='absolute left-1/2 transform -translate-x-1/2 _top-4 _z-[60] _w-[800px] sm:h-[80px] h-[70px] sm:w-1/4 w-1/3 z-[200] '>
         <Link href={`/`}>
@@ -134,7 +135,11 @@ export default function ScrollAnimation() {
           />
         </Link>
       </div>
-      <div className='relative w-screen sm:h-screen h-[70vh] bg-black video-start '></div>
+      <div className='relative w-screen sm:h-screen h-[70vh] bg-black video-start '>
+        <div className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-[50%] _z-[200] scale-75'>
+          <GoToDistribute />
+        </div>
+      </div>
       <div className='js-ScrollAnime _absolute w-screen h-screen flex justify-center items-center content z-[200] bg-black'>
         <div className='h-screen w-screen flex bg-black'>
           <div className='w-screen relative overflow-hidden mx-auto h-screen text-center'>
