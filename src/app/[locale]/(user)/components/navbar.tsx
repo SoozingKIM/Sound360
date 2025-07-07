@@ -11,8 +11,8 @@ import GoToHome from './goToHome';
 const menu = 'text-white mx-1 px-4 text-[14px] font-thin';
 const menu_md =
   'flex justify-center items-center w-screen h-14 _bg-red-500  cursor-pointer text-[12px]';
-const lang = 'border-1 px-4 py-1 text-[12px] rounded-full';
-const lang_md = 'border-1 px-4 py-1 text-[10px]';
+const lang = 'border-1 px-2 py-1 text-[11px] _rounded-full';
+const lang_md = 'border-1 px-3 py-1 text-[10px]';
 export default function NavBar() {
   const params = useParams();
   const pathname = usePathname();
@@ -75,7 +75,7 @@ export default function NavBar() {
           >
             CONTACT
           </Link>
-          <div className='flex items-center my-14 gap-5'>
+          <div className='flex items-center my-14 gap-4'>
             <button
               className={`${lang_md} ${params.locale === 'ko' ? '' : 'text-gray-600 border-gray-600'}`}
               onClick={() => changeLanguage('ko')}
@@ -87,6 +87,12 @@ export default function NavBar() {
               onClick={() => changeLanguage('en')}
             >
               EN
+            </button>
+            <button
+              className={`${lang_md} ${params.locale === 'jp' ? '' : 'text-gray-600 border-gray-600'}`}
+              onClick={() => changeLanguage('jp')}
+            >
+              JP
             </button>
           </div>
         </div>
@@ -105,16 +111,22 @@ export default function NavBar() {
             </Link>
             <div className='flex items-center mx-4'>
               <button
-                className={`${lang} rounded-r ${params.locale === 'ko' ? '' : 'text-gray-600 border-gray-600 border-r-0'}`}
+                className={`${lang} _rounded-r ${params.locale === 'ko' ? '' : 'text-gray-600 border-gray-600 _border-r-0'}`}
                 onClick={() => changeLanguage('ko')}
               >
                 KO
               </button>
               <button
-                className={`${lang} rounded-l ${params.locale === 'en' ? '' : 'text-gray-600 border-gray-600 border-l-0'}`}
+                className={`${lang} _rounded-l ${params.locale === 'en' ? '' : 'text-gray-600 border-gray-600 _åborder-l-0'}`}
                 onClick={() => changeLanguage('en')}
               >
                 EN
+              </button>
+              <button
+                className={`${lang} _rounded-r ${params.locale === 'jp' ? '' : 'text-gray-600 border-gray-600 _border-r-0 _border-l-0 '}`}
+                onClick={() => changeLanguage('jp')}
+              >
+                JP
               </button>
             </div>
           </div>
