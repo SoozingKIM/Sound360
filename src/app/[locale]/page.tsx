@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import HomeContents from './(user)/components/homeContents';
 import HomeSummary from './(user)/components/homeSummary';
-import GoToDistribute from './(user)/components/goToDistribute';
+// import GoToDistribute from './(user)/components/goToDistribute';
 
 export default function ScrollAnimation() {
   gsap.registerPlugin(ScrollTrigger);
