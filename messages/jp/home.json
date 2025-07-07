@@ -1,0 +1,33 @@
+{
+  "Home": {
+    "Intro1": "SOUND360は\n空間オーディオ専門の音楽配信プラットフォームです。",
+    "Intro2": "アーティストとリスナーを繋ぐ新しい体験を提供します。",
+    "Summary1": "空間オーディオ専門\n音楽配信",
+    "Summary2": "多様な\nプロモーション",
+    "Summary3": "前払い &\n投資型\n配信",
+    "Content1_title": "空間オーディオ専門\n音楽配信",
+    "Content2_title": "多様なプロモーション",
+    "Content3_title": "前払い & 投資型配信",
+    "Content4_title": "世界120以上のプラットフォームで配信！",
+    "Content1_desc": "SOUND360の空間オーディオ制作技術を音楽配信にも拡張。",
+    "Content1_studio": "SOUND360と提携し、配信と共に\nK-POPアーティストも利用するSOUND360 Studioでの\nDolby Atmos制作を無料でサポート！",
+    "Content1_btn": "SOUND360 Studioをもっと見る ▶︎",
+    "Content2_desc": "アーティストのニーズに寄り添った多彩なプロモーションを提供。",
+    "Content2_promotion1": "無料Dolby Atmos\n制作サポート",
+    "Content2_promotion2": "紹介制度",
+    "Content2_promotion3": "音楽プラットフォームプロモーション",
+    "Content2_promotion4": "SNSプロモーション",
+    "Content2_promotion5": "YouTubeプレイリスト",
+    "Content2_more": "さらに多くのプロモーションや\n詳細が気になる方はこちら",
+    "Content2_btn": "詳細を見る ▶︎",
+    "Content3_desc": "前払い・投資型配信とコンテンツ制作支援プログラムを\n年間を通して提供。\nSOUND360サービス利用者以外のアーティストも参加可能！",
+    "Content3_btn": "メールアドレスをコピー",
+    "Content3_btn_copy": "メールアドレスをコピーしました！",
+    "Content3_btn_copy_desc": "メールに貼り付けてご利用ください。"
+  },
+  "GoToDistribute": {
+    "title": "SOUND360で配信する",
+    "desc": "SOUND360と共にあなたの大切な作品を世界へ。",
+    "btn": "配信を\n申し込む"
+  }
+}
