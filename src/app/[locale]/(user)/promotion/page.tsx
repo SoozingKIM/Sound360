@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 
 export default function Promotion() {
   const t = useTranslations('Promotion');
-
   return (
     <>
       <div className='text-white m-0 p-0 flex flex-col w-full h-full justify-center items-center'>
@@ -25,7 +24,11 @@ export default function Promotion() {
             className='blur-sm z-10'
           />
           <div className='text-center xl:text-[48px] lg:text-[40px] 2md:text-[36px] md:text-[32px] sm:text-[28px] text-[24px] z-20 mb-24 2md:px-10 2sm:px-7 px-5 font-noto_sans_kr'>
-            <p className='whitespace-pre-wrap break-keep'>{t('title')}</p>
+            {t('lang') === 'jp' ? (
+              <p className='whitespace-pre-wrap'>{t('title')}</p>
+            ) : (
+              <p className='whitespace-pre-wrap break-keep'>{t('title')}</p>
+            )}
           </div>
         </section>
         <section className='flex flex-col w-screen items-center justify-center 2md:px-[60px] sm:px-[32px] px-4 z-30'>
