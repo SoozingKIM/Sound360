@@ -16,6 +16,8 @@ const card =
 export default function CompanyInfo() {
   const t = useTranslations('Contact');
   const container = useRef<HTMLDivElement>(null);
+  const bodyFontClass =
+  t('lang') === 'jp' ? 'font-noto_sans_jp' : 'font-dm_mono';
 
   gsap.registerPlugin(ScrollTrigger);
   useGSAP(
@@ -41,7 +43,7 @@ export default function CompanyInfo() {
     <>
       <div
         ref={container}
-        className='grid md:grid-cols-3  grid-cols-1 md:w-[1280px] w-[80%] 2lg:gap-[30px] 2md:gap-[15px] md:gap-[0px] gap-[40px] 2md:text-[14px] md:text-[12px] text-[14px] text-white font-dm_mono box'
+        className={`grid md:grid-cols-3  grid-cols-1 md:w-[1280px] w-[80%] 2lg:gap-[30px] 2md:gap-[15px] md:gap-[0px] gap-[40px] 2md:text-[14px] md:text-[12px] text-[14px] text-white ${bodyFontClass} box`}
       >
         <div className={`${card} sm:border-r-1 border-b-1`}>
           <FaTelegramPlane />
