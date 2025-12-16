@@ -50,7 +50,17 @@ a {
     @apply md:text-[48px] sm:text-[40px] text-[32px];
   }
 
+  html[lang="jp"] .text-title {
+    @apply md:text-[48px] sm:text-[40px] text-[32px];
+  }
+
   .text-content {
     @apply md:text-[16px] text-[14px];
   }
+
+  html[lang="jp"] .text-content {
+    @apply md:text-[16px] text-[12px];
+  }
+
+
 }

@@ -119,6 +119,10 @@ export default function ScrollAnimation() {
   );
 
   const t = useTranslations('Home');
+  const bodyFontClass_1 =
+  t('lang') === 'jp' ? 'md:text-[2rem] sm:text-[1.5rem] text-[0.7rem]' : 'md:text-[2rem] sm:text-[1.5rem] text-[1rem]';
+  const bodyFontClass_2 =
+  t('lang') === 'jp' ? 'md:text-[2.3rem] sm:text-[1.8rem] text-[0.9rem]' : 'md:text-[2.3rem] sm:text-[1.8rem] text-[1.2rem]';
 
   return (
     <div ref={containerRef} className='w-screen h-auto relative bg-black '>
@@ -143,13 +147,13 @@ export default function ScrollAnimation() {
       <div className='js-ScrollAnime _absolute w-screen h-screen flex justify-center items-center content z-[200] bg-black'>
         <div className='h-screen w-screen flex bg-black'>
           <div className='w-screen relative overflow-hidden mx-auto h-screen text-center'>
-            <h2 className='text-white w-screen md:text-[2rem] sm:text-[1.5rem] text-[1rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)] pointer-events-none'>
+            <h2 className={`text-white w-screen ${bodyFontClass_1} absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text opacity-0 [filter:blur(7px)_brightness(2.3)] pointer-events-none`}>
               {t('Intro1')}
             </h2>
-            <h2 className='text-white w-screen md:text-[2rem] sm:text-[1.5rem] text-[1rem] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)] pointer-events-none'>
+            <h2 className={`text-white w-screen ${bodyFontClass_1} absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 js-ScrollAnime-text-2 opacity-0 [filter:blur(7px)_brightness(2.3)] pointer-events-none`}>
               {t('Intro2')}
               <br />
-              <span className='text-white md:text-[2.3rem] sm:text-[1.8rem] text-[1.2rem] font-bold'>
+              <span className={`text-white ${bodyFontClass_2} font-bold`}>
                 {t('Intro3')}
               </span>
             </h2>

@@ -1,5 +1,6 @@
 {
   "Home": {
+    "lang": "en",
     "Intro1": "SOUND360 is the professional\nspatial audio distribution brand\nby Audioguy, bringing artists' musical visions\nto life through Dolby Atmos technology.",
     "Intro2": "We push the boundaries of immersive sound\nto maximize the depth of music and\ndeliver new experiences to global fans, always\nprioritizing the success of artists and\nthe value of their music.\n",
     "Intro3": "Discover new possibilities\nwith SOUND360.",
@@ -27,6 +28,7 @@
     "Content3_btn_copy_desc": "Paste it into your email messenger."
   },
   "GoToDistribute": {
+    "lang": "en",
     "title": "Distribute with SOUND360",
     "desc": "Partner with SOUND360 to distribute\nyour valuable work.",
     "btn": "Apply for\nDistribution"

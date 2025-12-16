@@ -17,7 +17,7 @@ export default function CompanyInfo() {
   const t = useTranslations('Contact');
   const container = useRef<HTMLDivElement>(null);
   const bodyFontClass =
-  t('lang') === 'jp' ? 'font-noto_sans_jp' : 'font-dm_mono';
+  t('lang') === 'jp' ? 'font-line_seed_jp' : 'font-dm_mono';
 
   gsap.registerPlugin(ScrollTrigger);
   useGSAP(

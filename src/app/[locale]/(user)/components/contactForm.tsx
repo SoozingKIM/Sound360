@@ -19,6 +19,8 @@ export default function ContactForm() {
   const t = useTranslations('Contact');
   const bodyFontClass =
     t('lang') === 'jp' ? 'font-noto_sans_jp' : 'font-noto_sans_kr';
+  const radioFontClass =
+    t('lang') === 'jp' ? 'text-[13px] text-left' : 'text-md';
 
   const [actionState, formAction] = useFormState<FormState, FormData>(
     sendEmail,
@@ -94,6 +96,7 @@ export default function ContactForm() {
       }
     }
   };
+
 
   return (
     <>
@@ -189,25 +192,29 @@ export default function ContactForm() {
                   </div>
                   <RadioGroup
                     label={`${t('form.pathQuestion')} *`}
-                    size='sm'
+                    size='xs'
                     name='path'
                     onChange={(e) => setSelectedPath(e.target.value)}
                     className='text-md text-center '
                   >
                     <Radio value='포털 검색'>
-                      <p className=''>{t('form.pathOption.1')}</p>
+                      <p className={`${radioFontClass}`}>{t('form.pathOption.1')}</p>
                     </Radio>
                     <Radio value='지인 추천'>
-                      <p className=''>{t('form.pathOption.2')}</p>
+                      <p className={`${radioFontClass}`}>{t('form.pathOption.2')}</p>
                     </Radio>
                     <Radio value='돌비 애트모스 무료 제작'>
-                      <p className=''>{t('form.pathOption.3')}</p>
+                      <p className={`${radioFontClass}`}>{t('form.pathOption.3')}</p>
                     </Radio>
-                    <Radio value='프로모션'>{t('form.pathOption.4')}</Radio>
+                    <Radio value='프로모션'>
+                      <p className={`${radioFontClass}`}>{t('form.pathOption.4')}</p>
+                    </Radio>
                     <Radio value='이전 이용 시 만족'>
-                      {t('form.pathOption.5')}
+                      <p className={`${radioFontClass}`}>{t('form.pathOption.5')}</p>
                     </Radio>
-                    <Radio value='기타'>{t('form.pathOption.6')}</Radio>
+                    <Radio value='기타'>
+                    <p className={`${radioFontClass}`}>{t('form.pathOption.6')}</p>
+                    </Radio>
                   </RadioGroup>
                 </div>
                 <div className='flex flex-col justify-center items-center w-full h-full _bg-slate-500 mt-5'>
@@ -220,7 +227,7 @@ export default function ContactForm() {
                     />
                     <label
                       htmlFor='privacy-consent'
-                      className='sm:text-sm text-xs'
+                      className='_sm:text-xm text-xs'
                     >
                       {t('form.privacy')}
                     </label>

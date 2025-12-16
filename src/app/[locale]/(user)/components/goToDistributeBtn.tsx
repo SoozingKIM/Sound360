@@ -15,7 +15,7 @@ export default function GoToDistributeBtn({ goTo }) {
             <div className='absolute inset-0 bg-gradient-to-r from-[#FF73E6] via-[#0074FD] to-[#00E8EA] opacity-0 group-hover:opacity-100 transition-opacity duration-500'></div>
 
             {/* 콘텐츠 */}
-            <div className='relative z-10 flex flex-col justify-center items-center w-[245px] h-[245px] bg-black rounded-full text-[#f2f2f2] text-center text-[20px] font-extralight'>
+            <div className='relative z-10 flex flex-col justify-center items-center w-[245px] h-[245px] bg-black rounded-full text-[#f2f2f2] text-center text-[20px] font-bold'>
               <span>{goTo}</span>
               <Image
                 src={'/icon/arrow-goto.svg'}
