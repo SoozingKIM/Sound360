@@ -118,11 +118,11 @@ export function PlatformPromotion({ t, locale }) {
           />
         </div>
         <div className='flex flex-col gap-3'>
-          <div className={`${title} _bg-black `}>
+          <div className={`${title} ${locale==='jp'?'2md:text-[20px]':''} _bg-black `}>
             <p>Platform Promotion</p>
           </div>
           <div
-            className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : '2md:text-[44px] text-[36px]'} leading-tight text-white`}
+            className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : locale==='en'? '2md:text-[44px] text-[36px]': 'xl:m-1 xl:text-[45px] 2lg:text-[30px] lg:text-[24px] 2md:text-[20px]'} leading-tight text-white`}
           >
             <p>{t('platform.title')}</p>
           </div>
@@ -149,14 +149,15 @@ export function PlatformPromotionDetail({ t }) {
 }
 
 export function KrPlatformPromotion({ t, locale }) {
+  
   return (
     <>
       <div className='w-full h-full flex flex-col text-black justify-center items-center py-20 gap-3'>
-        <div className={`${title} _bg-black `}>
+        <div className={`${title} ${locale==='jp'?'2md:text-[20px]':''} _bg-black `}>
           <p>Korean Platform</p>
         </div>
         <div
-          className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : '2md:text-[44px] text-[36px]'} leading-tight text-white`}
+          className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : locale==='en'? '2md:text-[44px] text-[36px]': 'xl:m-1 xl:text-[45px] 2lg:text-[30px] lg:text-[26px] 2md:text-[23px]'} leading-tight text-white`}
         >
           <p>{t('krPlatform.title')}</p>
         </div>
@@ -181,11 +182,11 @@ export function MagazinePromotion({ t, locale }) {
   return (
     <>
       <div className='w-full h-full flex flex-col text-black justify-center items-center py-20 gap-3'>
-        <div className={`${title} _bg-black `}>
+        <div className={`${title} ${locale==='jp'?'2md:text-[20px]':''} _bg-black `}>
           <p>Melon, Genie Music</p>
         </div>
         <div
-          className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : '2md:text-[44px] text-[36px]'} leading-tight`}
+          className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : locale==='en'? '2md:text-[44px] text-[36px]': 'xl:m-1 xl:text-[45px] 2lg:text-[30px] lg:text-[26px] 2md:text-[23px]'} leading-tight`}
         >
           <p>{t('magazine.title')}</p>
         </div>
@@ -206,11 +207,11 @@ export function SnsPromotion({ t, locale }) {
     <>
       <div className='w-full h-full flex flex-col text-black justify-center items-center px-3'>
         <div className='flex flex-col mb-10 gap-3'>
-          <div className={`${title} _bg-black `}>
+          <div className={`${title} ${locale==='jp'?'2md:text-[20px]':''}  _bg-black `}>
             <p>SNS & Event</p>
           </div>
           <div
-            className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : '2md:text-[44px] text-[36px]'} leading-tight  text-white`}
+            className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : locale==='en'? '2md:text-[44px] text-[36px]': 'xl:m-1 xl:text-[45px] 2lg:text-[30px] lg:text-[26px] 2md:text-[23px]'} leading-tight text-white`}
           >
             <p>{t('sns.title')}</p>
           </div>
@@ -270,11 +271,11 @@ export function PressPromotion({ t, locale }) {
   return (
     <>
       <div className='w-full h-full flex flex-col text-black justify-center items-center py-20 gap-3'>
-        <div className={`${title} _bg-black `}>
+        <div className={`${title} ${locale==='jp'?'2md:text-[20px]':''} _bg-black `}>
           <p>Press Release</p>
         </div>
         <div
-          className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : '2md:text-[44px] text-[36px]'} leading-tight`}
+          className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : locale==='en'? '2md:text-[44px] text-[36px]': 'xl:m-1 xl:text-[45px] 2lg:text-[30px] lg:text-[26px] 2md:text-[23px]'} leading-tight`}
         >
           <p>{t('press.title')}</p>
         </div>
@@ -303,7 +304,7 @@ export function PlaylistPromotion({ t, locale }) {
   return (
     <>
       <div className='w-full h-full flex flex-col text-black justify-center items-center py-20 sm:px-10 px-4 gap-3'>
-        <div className={`${title} _bg-black `}>
+        <div className={`${title} ${locale==='jp'?'2md:text-[20px]':''} _bg-black `}>
           <p className='flex items-center'>
             <FaYoutube className='mr-2' color='#ff0000' />
             Youtube Playlist
@@ -335,13 +336,13 @@ export function PlaylistPromotionDetail({ t }) {
 export function SmartlinkPromotion({ t, locale }) {
   return (
     <>
-      <div className='w-full h-full flex flex-col text-black justify-between items-center pt-20 '>
-        <div className='flex flex-col gap-3'>
-          <div className={`${title} _bg-black `}>
+      <div className={`w-full h-full flex flex-col text-black justify-between items-center pt-20  ${locale==='jp'?'xl:pt-20 md:pt-32 pt-20':'pt-20'} `}>
+        <div className={`flex flex-col gap-3`}>
+          <div className={`${title} ${locale==='jp'?'2md:text-[20px]':''} _bg-black `}>
             <p>Smart Link</p>
           </div>
           <div
-            className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : '2md:text-[44px] text-[36px]'} leading-tight`}
+            className={`${promotion} ${locale === 'ko' ? '2md:text-[48px] text-[36px]' : locale==='en'? '2md:text-[44px] text-[36px]': ' xl:mx-1 xl:text-[45px] 2lg:text-[30px] lg:text-[24px] 2md:text-[20px]'} leading-tight`}
           >
             <p>{t('smartLink.title')}</p>
           </div>
