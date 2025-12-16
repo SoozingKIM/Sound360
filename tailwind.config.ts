@@ -23,7 +23,9 @@ const config: Config = {
       fontFamily: {
         dm_mono: ['var(--font-dm-mono)', 'monospace'],
         line_seed: ['var(--font-line-seed)'],
+        line_seed_jp: ['var(--font-line-seed-jp)'],
         noto_sans_kr: ['var(--font-noto-sans-kr)'],
+        noto_sans_jp: ['var(--font-noto-sans-jp)'],
         polysans_bulky: ['var(--font-polysans-bulky)'],
         polysans_neutral: ['var(--font-polysans-neutral)'],
       },

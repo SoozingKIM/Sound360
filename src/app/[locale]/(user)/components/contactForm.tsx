@@ -17,6 +17,8 @@ interface FormState {
 
 export default function ContactForm() {
   const t = useTranslations('Contact');
+  const bodyFontClass =
+    t('lang') === 'jp' ? 'font-noto_sans_jp' : 'font-noto_sans_kr';
 
   const [actionState, formAction] = useFormState<FormState, FormData>(
     sendEmail,
@@ -95,7 +97,9 @@ export default function ContactForm() {
 
   return (
     <>
-      <div className='relative flex justify-center items-center w-screen h-full font-noto_sans_kr font-light _bg-red-300'>
+      <div
+        className={`relative flex justify-center items-center w-screen h-full ${bodyFontClass} font-light _bg-red-300`}
+      >
         <div className='absolute left-[50%] 2sm:top-[50%] top-5 2sm:w-[90vw] w-[100vw] 2sm:h-[90vh] h-[50vh] transform 2sm:-translate-y-[83%] -translate-y-[43%] -translate-x-1/2 bg-[radial-gradient(closest-corner,_#e6b7fe_20%,_#5049c2_40%,_rgba(58,55,255,0)_50%)] blur-[50px]'></div>
         <div className='absolute flex flex-col justify-end items-center w-full 2sm:top-12 top-0 translate-y-0 z-30'>
           <h1 className='md:text-5xl 2sm:text-4xl text-3xl font-polysans_neutral mb-10 '>

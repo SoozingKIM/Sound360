@@ -1,7 +1,9 @@
 import { IoIosArrowRoundForward } from 'react-icons/io';
+import { useTranslations } from 'next-intl';
 
 const hoverEvent = `group-hover:delay-[210ms] group-hover:translate-x-0 group-hover:translate-y-2 group-hover:opacity-100 group-hover:transition-all group-hover:duration-400 group-hover:ease-out`;
 export default function ProcessCard({ step, title, description, color }) {
+  const t = useTranslations('Contact');
   return (
     <div
       className={`relative text-black text-[13px] flex flex-col justify-between ${color} rounded-3xl transition-all duration-500 ease-in-out p-4 sm:h-[240px] h-[170px] group hover:flex-[2.5] flex-[1] shadow-card-inset font-dm_mono cursor-default`}
@@ -22,7 +24,7 @@ export default function ProcessCard({ step, title, description, color }) {
       <div className='m-0 pb-5'>
         {description.map((item, index) => (
           <div
-            className={`opacity-0 -translate-x-10 ${hoverEvent}  m-0 p-0  font-light`}
+            className={`opacity-0 -translate-x-10 ${hoverEvent} m-0 p-0 ${t('lang') === 'jp' ? 'font-noto_sans_jp font-thin' : 'font-light'}`}
             key={index}
           >
             <p>{item}</p>

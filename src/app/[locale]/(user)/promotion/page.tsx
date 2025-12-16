@@ -25,9 +25,13 @@ export default function Promotion() {
           />
           <div className='text-center xl:text-[48px] lg:text-[40px] 2md:text-[36px] md:text-[32px] sm:text-[28px] text-[24px] z-20 mb-24 2md:px-10 2sm:px-7 px-5 font-noto_sans_kr'>
             {t('lang') === 'jp' ? (
-              <p className='whitespace-pre-wrap'>{t('title')}</p>
+              <p className='whitespace-pre-wrap font-noto_sans_jp'>
+                {t('title')}
+              </p>
             ) : (
-              <p className='whitespace-pre-wrap break-keep'>{t('title')}</p>
+              <p className='whitespace-pre-wrap break-keep font-noto_sans_jp'>
+                {t('title')}
+              </p>
             )}
           </div>
         </section>

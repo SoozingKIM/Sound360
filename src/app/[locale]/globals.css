@@ -23,6 +23,10 @@ body {
   font-family: var(--font-line-seed), sans-serif, Arial, Helvetica;
 }
 
+html[lang='jp'] body {
+  font-family: var(--font-line-seed-jp), sans-serif, Arial, Helvetica;
+}
+
 Link,
 a {
   text-decoration: none;
