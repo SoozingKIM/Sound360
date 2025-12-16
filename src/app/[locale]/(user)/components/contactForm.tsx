@@ -192,7 +192,7 @@ export default function ContactForm() {
                   </div>
                   <RadioGroup
                     label={`${t('form.pathQuestion')} *`}
-                    size='xs'
+                    size='sm'
                     name='path'
                     onChange={(e) => setSelectedPath(e.target.value)}
                     className='text-md text-center '
