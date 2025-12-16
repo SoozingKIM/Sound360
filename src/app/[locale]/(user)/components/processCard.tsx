@@ -4,9 +4,11 @@ import { useTranslations } from 'next-intl';
 const hoverEvent = `group-hover:delay-[210ms] group-hover:translate-x-0 group-hover:translate-y-2 group-hover:opacity-100 group-hover:transition-all group-hover:duration-400 group-hover:ease-out`;
 export default function ProcessCard({ step, title, description, color }) {
   const t = useTranslations('Contact');
+  const bodyFontClass =
+  t('lang') === 'jp' ? 'font-noto_sans_jp' : 'font-dm_mono';
   return (
     <div
-      className={`relative text-black text-[13px] flex flex-col justify-between ${color} rounded-3xl transition-all duration-500 ease-in-out p-4 sm:h-[240px] h-[170px] group hover:flex-[2.5] flex-[1] shadow-card-inset font-dm_mono cursor-default`}
+      className={`relative text-black text-[13px] flex flex-col justify-between ${color} rounded-3xl transition-all duration-500 ease-in-out p-4 sm:h-[240px] h-[170px] group hover:flex-[2.5] flex-[1] shadow-card-inset ${bodyFontClass} cursor-default`}
     >
       <div className='flex flex-row items-center justify-between w-full'>
         <div className='flex'>
