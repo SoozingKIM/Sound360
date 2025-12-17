@@ -1,11 +1,11 @@
 import CarouselImg from './carouselImg';
 
 export default function DspCarousel() {
-  const gap = 'md:gap-28 sm:gap-24 gap-20';
+  const gap = 'md:gap-36 _md:gap-28 sm:gap-24 gap-20';
   return (
     <>
       <div
-        className={`relative flex ${gap} w-full md:h-[70px] sm:h-[60px] h-[50px] overflow-x-hidden whitespace-nowrap bg-[#dadada42] sm:py-4 py-3 group`}
+        className={`relative flex ${gap} w-full md:h-[140px] _md:h-[70px] sm:h-[60px] h-[50px] overflow-x-hidden whitespace-nowrap bg-[#dadada42] sm:py-4 py-3 group`}
       >
         <div
           className={`flex h-full ${gap} animate-loopScroll group-hover:paused min-w-max`}
