@@ -112,7 +112,7 @@ export function PlatformPromotion({ t, locale }) {
       <div className='w-full h-full flex flex-col text-black justify-between items-center md:py-16 py-3 gap-3'>
         <div className='relative w-full 2md:h-32 h-36 _bg-white'>
           <Image
-            src='/image/playlist-top.webp'
+            src='/image/playlist-top-long.webp'
             alt='instagram'
             fill
             style={{ objectFit: 'contain', objectPosition: 'right bottom' }}
