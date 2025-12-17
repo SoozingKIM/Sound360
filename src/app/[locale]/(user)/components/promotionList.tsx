@@ -69,7 +69,7 @@ export default function PromotionList() {
       <div className='box'>
         <PromotionCard
           promotion={<DolbyPromotion t={t} locale={locale} />}
-          detail={<DolbyPromotionDetail t={t} />}
+          detail={<DolbyPromotionDetail t={t} locale={locale}/>}
           promotionBg={'bg-white '}
           detailBg={'bg-purple border-1 border-[#ffffff6d]'}
         />
@@ -78,7 +78,7 @@ export default function PromotionList() {
         <PromotionCard
           promotion={<ReferralPromotion t={t} locale={locale} />}
           promotionBg={'bg-white'}
-          detail={<ReferralPromotionDetail t={t} />}
+          detail={<ReferralPromotionDetail t={t} locale={locale}/>}
           detailBg={'bg-purple border-1 border-[#ffffff6d]'}
         />
       </div>
@@ -86,7 +86,7 @@ export default function PromotionList() {
         <div className='box'>
           <PromotionCard
             promotion={<KrPlatformPromotion t={t} locale={locale} />}
-            detail={<KrPlatformPromotionDetail t={t} />}
+            detail={<KrPlatformPromotionDetail t={t} locale={locale}/>}
             promotionBg={'_bg-white bg-[#4325b2]'}
             detailBg={'bg-purple border-1 border-[#ffffff6d]'}
           />
@@ -94,7 +94,7 @@ export default function PromotionList() {
         <div className='box'>
           <PromotionCard
             promotion={<MagazinePromotion t={t} locale={locale} />}
-            detail={<MagazinePromotionDetail t={t} />}
+            detail={<MagazinePromotionDetail t={t} locale={locale}/>}
             promotionBg={'bg-white '}
             detailBg={'bg-purple border-1 border-[#ffffff6d]'}
           />
@@ -102,7 +102,7 @@ export default function PromotionList() {
         <div className='box'>
           <PromotionCard
             promotion={<PlatformPromotion t={t} locale={locale} />}
-            detail={<PlatformPromotionDetail t={t} />}
+            detail={<PlatformPromotionDetail t={t} locale={locale}/>}
             promotionBg={'bg-[#0E0E0E] border-1 border-[#ffffff6d]'}
             detailBg={'bg-purple border-1 border-[#ffffff6d]'}
           />
@@ -110,7 +110,7 @@ export default function PromotionList() {
         <div className='box'>
           <PromotionCard
             promotion={<SnsPromotion t={t} locale={locale} />}
-            detail={<SnsPromotionDetail t={t} />}
+            detail={<SnsPromotionDetail t={t} locale={locale}/>}
             promotionBg={'bg-[#0E0E0E] border-1 border-[#ffffff6d]'}
             detailBg={'bg-purple border-1 border-[#ffffff6d]'}
           />
@@ -118,7 +118,7 @@ export default function PromotionList() {
         <div className='box'>
           <PromotionCard
             promotion={<SmartlinkPromotion t={t} locale={locale} />}
-            detail={<SmartlinkPromotionDetail t={t} />}
+            detail={<SmartlinkPromotionDetail t={t} locale={locale}/>}
             promotionBg={'bg-white'}
             detailBg={'bg-purple border-1 border-[#ffffff6d]'}
           />
@@ -126,7 +126,7 @@ export default function PromotionList() {
         <div className='box'>
           <PromotionCard
             promotion={<PressPromotion t={t} locale={locale} />}
-            detail={<PressPromotionDetail t={t} />}
+            detail={<PressPromotionDetail t={t} locale={locale}/>}
             promotionBg={'_bg-white bg-mint'}
             detailBg={'bg-purple border-1 border-[#ffffff6d]'}
           />
@@ -135,7 +135,7 @@ export default function PromotionList() {
       <div className='box'>
         <PromotionCard
           promotion={<PlaylistPromotion t={t} locale={locale} />}
-          detail={<PlaylistPromotionDetail t={t} />}
+          detail={<PlaylistPromotionDetail t={t} locale={locale}/>}
           promotionBg={'bg-white'}
           detailBg={'bg-purple border-1 border-[#ffffff6d]'}
         />
@@ -143,7 +143,7 @@ export default function PromotionList() {
       <div className='box'>
         <PromotionCard
           promotion={<AudiosphrPromotion t={t} locale={locale} />}
-          detail={<AudiosphrPromotionDetail t={t} />}
+          detail={<AudiosphrPromotionDetail t={t} locale={locale}/>}
           promotionBg={'bg-[#000000]'}
           detailBg={'bg-purple border-1 border-[#ffffff6d]'}
         />
@@ -151,7 +151,7 @@ export default function PromotionList() {
       <div className='box'>
         <PromotionCard
           promotion={<LivecoverPromotion t={t} locale={locale} />}
-          detail={<LivecoverPromotionDetail t={t} />}
+          detail={<LivecoverPromotionDetail t={t} locale={locale}/>}
           promotionBg={'bg-white'}
           detailBg={'bg-purple border-1 border-[#ffffff6d]'}
         />

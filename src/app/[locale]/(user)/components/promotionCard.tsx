@@ -32,7 +32,7 @@ export default function PromotionCard({
       {/* Detail */}
       <div
         className={`absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${
-          isDetail ? 'opacity-100 px-10' : 'opacity-0'
+          isDetail ? 'opacity-100 px-4' : 'opacity-0'
         }`}
       >
         {detail}

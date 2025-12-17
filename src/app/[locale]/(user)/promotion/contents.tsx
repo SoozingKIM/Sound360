@@ -7,6 +7,7 @@ const title =
   'text-[#858585] 2md:text-[24px] sm:text-[20px] text-[18px] _bg-black ';
 const promotion = `text-black font-bold lg:text-[50px] 2md:text-[44px] sm:text-[40px] text-[32px] _font-noto_sans_kr }`;
 const detailText = 'text-[14px]';
+const detailText_jp = 'text-[19px]';
 
 export function DolbyPromotion({ t, locale }) {
   return (
@@ -43,10 +44,10 @@ export function DolbyPromotion({ t, locale }) {
   );
 }
 
-export function DolbyPromotionDetail({ t }) {
+export function DolbyPromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>
         {t.rich('dolby.detail', {
           br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
         })}
@@ -84,12 +85,12 @@ export function ReferralPromotion({ t, locale }) {
   );
 }
 
-export function ReferralPromotionDetail({ t }) {
+export function ReferralPromotionDetail({ t, locale }) {
   return (
     <>
       <div className='flex flex-col'>
         <div className='w-full h-full flex flex-col justify-center items-center mb-3'>
-          <p className={`${detailText}`}>
+          <p className={`${locale === 'jp'? detailText_jp : detailText}`}>
             {t.rich('referral.detail', {
               br: (chunks) => (
                 <span className='whitespace-nowrap'>{chunks}</span>
@@ -140,10 +141,10 @@ export function PlatformPromotion({ t, locale }) {
   );
 }
 
-export function PlatformPromotionDetail({ t }) {
+export function PlatformPromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('platform.detail')}</p>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>{t('platform.detail')}</p>
     </>
   );
 }
@@ -166,10 +167,10 @@ export function KrPlatformPromotion({ t, locale }) {
   );
 }
 
-export function KrPlatformPromotionDetail({ t }) {
+export function KrPlatformPromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>
         {t.rich('krPlatform.detail', {
           br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
         })}
@@ -195,10 +196,10 @@ export function MagazinePromotion({ t, locale }) {
   );
 }
 
-export function MagazinePromotionDetail({ t }) {
+export function MagazinePromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('magazine.detail')}</p>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>{t('magazine.detail')}</p>
     </>
   );
 }
@@ -255,10 +256,10 @@ export function SnsPromotion({ t, locale }) {
   );
 }
 
-export function SnsPromotionDetail({ t }) {
+export function SnsPromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>
         {t.rich('sns.detail', {
           br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
         })}
@@ -292,10 +293,10 @@ export function PressPromotion({ t, locale }) {
   );
 }
 
-export function PressPromotionDetail({ t }) {
+export function PressPromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('press.detail')}</p>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>{t('press.detail')}</p>
     </>
   );
 }
@@ -321,10 +322,10 @@ export function PlaylistPromotion({ t, locale }) {
   );
 }
 
-export function PlaylistPromotionDetail({ t }) {
+export function PlaylistPromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>
         {t.rich('playlist.detail', {
           br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
         })}
@@ -360,10 +361,10 @@ export function SmartlinkPromotion({ t, locale }) {
   );
 }
 
-export function SmartlinkPromotionDetail({ t }) {
+export function SmartlinkPromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>{t('smartLink.detail')}</p>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>{t('smartLink.detail')}</p>
     </>
   );
 }
@@ -411,10 +412,10 @@ export function AudiosphrPromotion({ t, locale }) {
   );
 }
 
-export function AudiosphrPromotionDetail({ t }) {
+export function AudiosphrPromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>
         {/* {t('audiosphr.detail')} */}
         {t.rich('audiosphr.detail', {
           a: (chunks) => (
@@ -462,10 +463,10 @@ export function LivecoverPromotion({ t, locale }) {
   );
 }
 
-export function LivecoverPromotionDetail({ t }) {
+export function LivecoverPromotionDetail({ t, locale }) {
   return (
     <>
-      <p className={`${detailText}`}>
+      <p className={`${locale === 'jp'? detailText_jp : detailText}`}>
         {t.rich('livecover.detail', {
           br: (chunks) => <span className='whitespace-nowrap'>{chunks}</span>,
         })}
