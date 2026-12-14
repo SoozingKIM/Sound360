@@ -60,6 +60,19 @@ export default async function LocaleLayout({
       className={`w-auto h-auto ${getFontClasses()} whitespace-pre-line`}
     >
       <head>
+        {/* Google tag (gtag.js) */}
+        <script
+          async
+          src='https://www.googletagmanager.com/gtag/js?id=G-E2LJ8ZNM2X'
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-E2LJ8ZNM2X');`,
+          }}
+        />
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{
